@@ -53,29 +53,29 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-purple-900/20 to-red-900/20">
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-black px-6 py-2 text-sm font-bold tracking-wider animate-pulse">
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-black px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold tracking-wider animate-pulse max-w-[90vw] text-center">
         Attention: Affiliates, Media Buyers & Agency Owners Tired of Renting Their Business
       </div>
 
-      <nav className="pt-20 pb-8 px-8 border-b border-gold-500/20">
+      <nav className="pt-20 pb-8 px-4 sm:px-8 border-b border-gold-500/20">
         <div className="max-w-7xl mx-auto">
           <Logo size="lg" />
         </div>
       </nav>
 
-      <section className="max-w-7xl mx-auto px-8 py-20 text-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 text-center">
         <div className="inline-block bg-purple-700/30 border border-purple-500 px-6 py-2 mb-8 text-purple-300 text-sm font-bold tracking-wider">
           SOVEREIGN AI MARKETING OS
         </div>
 
-        <h2 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+        <h2 className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
           How We Automated 500+ Marketing Assets
           <span className="block mt-4 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-gold-500 to-purple-600">
             Without Paying $7K/Month in Subscription Fees
           </span>
         </h2>
 
-        <p className="text-xl text-gray-300 mb-4 max-w-3xl mx-auto">
+        <p className="text-lg sm:text-xl text-gray-300 mb-4 max-w-3xl mx-auto">
           This software helped us generate unlimited VSLs, ad creatives, landing pages, and email sequences.
           Now you can own the same system forever — no recurring rental tax.
         </p>
@@ -155,11 +155,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-8 py-20 bg-black/30">
-        <h3 className="text-center text-4xl font-black text-white mb-4">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 bg-black/30">
+        <h3 className="text-center text-2xl sm:text-4xl font-black text-white mb-4">
           Inside The Platform: 4 Pillars of Marketing Dominance
         </h3>
-        <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+        <p className="text-center text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
           Real screenshots from our actual platform. This software generated these results for our agency.
         </p>
 
@@ -210,9 +210,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-8 py-16">
-        <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-8 rounded-2xl text-center">
-          <div className="text-2xl font-black mb-4">
+      <section className="max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+        <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
+          <div className="text-xl sm:text-2xl font-black mb-4">
             ⚡ KEEP THE ASSETS GUARANTEE
           </div>
           <p className="text-lg">
@@ -221,15 +221,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-8 py-20">
-        <h3 className="text-center text-4xl font-black text-gold-500 mb-4">
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-20">
+        <h3 className="text-center text-2xl sm:text-4xl font-black text-gold-500 mb-4">
           Choose Your Sovereign Plan
         </h3>
-        <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+        <p className="text-center text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
           All plans include unlimited generations across all 32 AI modules, full dashboard access, and priority support
         </p>
 
-        <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-6 mb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6 mb-12 sm:mb-16">
           <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl hover:border-purple-500 transition flex flex-col">
             <div className="text-purple-400 text-sm font-bold mb-2">APP BUILDER</div>
             <div className="text-3xl font-black text-white mb-1">$89</div>
@@ -418,11 +418,13 @@ export default function HomePage() {
             <div id="warriorplus-buy-button" className="inline-block">
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="bg-gradient-to-r from-red-600 to-purple-700 hover:from-red-500 hover:to-purple-600 text-white font-black px-16 py-6 rounded-xl uppercase tracking-wider transition text-xl shadow-2xl flex items-center gap-3 mx-auto"
+                className="bg-gradient-to-r from-red-600 to-purple-700 hover:from-red-500 hover:to-purple-600 text-white font-black px-6 sm:px-12 lg:px-16 py-4 sm:py-6 rounded-xl uppercase tracking-wider transition text-base sm:text-xl shadow-2xl flex items-center gap-2 sm:gap-3 mx-auto"
               >
-                <Zap size={28} />
-                Claim Your Marketing Empire Now
-                <ChevronRight size={28} />
+                <Zap className="hidden sm:block" size={28} />
+                <Zap className="sm:hidden" size={20} />
+                <span className="text-sm sm:text-base lg:text-xl">Claim Your Marketing Empire Now</span>
+                <ChevronRight className="hidden sm:block" size={28} />
+                <ChevronRight className="sm:hidden" size={20} />
               </button>
             </div>
             <p className="text-gray-400 text-sm mt-4">
@@ -432,9 +434,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-8 py-16">
-        <div className="bg-gradient-to-br from-purple-900/30 to-red-900/30 border border-gold-500 p-8 rounded-2xl">
-          <h3 className="text-3xl font-black text-gold-500 mb-6 text-center">
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+        <div className="bg-gradient-to-br from-purple-900/30 to-red-900/30 border border-gold-500 p-6 sm:p-8 rounded-2xl">
+          <h3 className="text-2xl sm:text-3xl font-black text-gold-500 mb-6 text-center">
             Ready to Stop Renting and Start Owning?
           </h3>
           <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
@@ -478,9 +480,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-gold-500/20 py-12">
-        <div className="max-w-6xl mx-auto px-8">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
+      <footer className="border-t border-gold-500/20 py-8 sm:py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
             <div>
               <Logo size="md" className="mb-4" />
               <p className="text-gray-400 text-sm">

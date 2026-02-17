@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X } from 'lucide-react'
 import AssetVault from '../components/AssetVault'
 import Logo from '../components/Logo'
 
@@ -10,6 +10,8 @@ export default function Dashboard() {
   const navigate = useNavigate()
   const [selectedPillar, setSelectedPillar] = useState('intelligence')
   const [exportLoading, setExportLoading] = useState(false)
+  const [showPillarMenu, setShowPillarMenu] = useState(false)
+  const [showModuleMenu, setShowModuleMenu] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -133,23 +135,49 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-purple-900/20 to-red-900/20 text-white">
-      <nav className="border-b border-gold-500/20 px-8 py-4 flex justify-between items-center">
-        <Logo size="md" />
+      <nav className="border-b border-gold-500/20 px-4 sm:px-8 py-4 flex justify-between items-center">
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => setShowPillarMenu(!showPillarMenu)}
+            className="lg:hidden text-gold-500 hover:text-gold-400 transition"
+          >
+            <Menu size={24} />
+          </button>
+          <Logo size="md" />
+        </div>
         <button
           onClick={handleSignOut}
           className="flex items-center gap-2 text-gray-400 hover:text-red-500 transition"
         >
           <LogOut size={20} />
-          <span className="text-sm">Sign Out</span>
+          <span className="text-sm hidden sm:inline">Sign Out</span>
         </button>
       </nav>
 
-      <div className="flex h-[calc(100vh-73px)]">
-        <aside className="w-20 bg-black/50 border-r border-gold-500/20 flex flex-col items-center py-8 gap-6">
+      <div className="flex h-[calc(100vh-73px)] relative">
+        {/* Mobile Pillar Menu Overlay */}
+        {showPillarMenu && (
+          <div
+            className="lg:hidden fixed inset-0 bg-black/80 z-40"
+            onClick={() => setShowPillarMenu(false)}
+          />
+        )}
+
+        {/* Pillar Sidebar */}
+        <aside className={`
+          ${showPillarMenu ? 'translate-x-0' : '-translate-x-full'}
+          lg:translate-x-0 transition-transform duration-300
+          fixed lg:static top-[73px] left-0 bottom-0 z-50
+          w-20 bg-black/50 border-r border-gold-500/20 flex flex-col items-center py-8 gap-6
+        `}>
           {Object.entries(pillars).map(([key, { icon: Icon }]) => (
             <button
               key={key}
-              onClick={() => setSelectedPillar(key)}
+              onClick={() => {
+                setSelectedPillar(key)
+                setShowPillarMenu(false)
+                setShowModuleMenu(true)
+              }}
               className={`p-4 rounded-xl transition ${
                 selectedPillar === key
                   ? 'bg-gradient-to-br from-red-600 to-purple-600 shadow-lg'
@@ -162,12 +190,34 @@ export default function Dashboard() {
           ))}
         </aside>
 
-        <aside className="w-80 bg-black/30 border-r border-gold-500/20 p-6 overflow-y-auto">
-          <div className="flex items-center gap-3 mb-6">
-            <PillarIcon size={28} className="text-gold-500" />
-            <h2 className="text-2xl font-bold capitalize text-gold-500">
-              {selectedPillar}
-            </h2>
+        {/* Mobile Module Menu Overlay */}
+        {showModuleMenu && (
+          <div
+            className="lg:hidden fixed inset-0 bg-black/80 z-40"
+            onClick={() => setShowModuleMenu(false)}
+          />
+        )}
+
+        {/* Module Sidebar */}
+        <aside className={`
+          ${showModuleMenu ? 'translate-x-0' : '-translate-x-full'}
+          lg:translate-x-0 transition-transform duration-300
+          fixed lg:static top-[73px] left-0 bottom-0 z-50
+          w-80 bg-black/30 border-r border-gold-500/20 p-6 overflow-y-auto
+        `}>
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <PillarIcon size={28} className="text-gold-500" />
+              <h2 className="text-2xl font-bold capitalize text-gold-500">
+                {selectedPillar}
+              </h2>
+            </div>
+            <button
+              onClick={() => setShowModuleMenu(false)}
+              className="lg:hidden text-gray-400 hover:text-white"
+            >
+              <X size={24} />
+            </button>
           </div>
 
           <div className="space-y-3">
@@ -175,6 +225,7 @@ export default function Dashboard() {
               <button
                 key={idx}
                 className="w-full text-left px-4 py-3 bg-purple-900/20 hover:bg-purple-800/30 border border-purple-500/20 hover:border-purple-500/40 rounded-lg transition text-sm"
+                onClick={() => setShowModuleMenu(false)}
               >
                 {mod}
               </button>
@@ -182,49 +233,56 @@ export default function Dashboard() {
           </div>
         </aside>
 
-        <main className="flex-1 p-8 overflow-y-auto">
+        <main className="flex-1 p-4 sm:p-8 overflow-y-auto">
+          <button
+            onClick={() => setShowModuleMenu(true)}
+            className="lg:hidden mb-4 bg-gold-500 hover:bg-gold-400 text-black font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition"
+          >
+            <Menu size={20} />
+            <span>Modules</span>
+          </button>
           <div className="max-w-5xl mx-auto">
-            <div className="bg-gradient-to-r from-gold-600 to-red-600 p-6 rounded-2xl mb-8">
-              <h1 className="text-3xl font-black text-black mb-2">
+            <div className="bg-gradient-to-r from-gold-600 to-red-600 p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
+              <h1 className="text-2xl sm:text-3xl font-black text-black mb-2">
                 Command Center
               </h1>
-              <div className="text-black/80 font-bold text-lg">
+              <div className="text-black/80 font-bold text-base sm:text-lg">
                 {profile?.is_sovereign ? '⚡ ABSOLUTE TITLE HOLDER' : '🔒 Sovereign Locked'}
               </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl">
-                <div className="text-gray-400 text-sm mb-2">Monthly Savings</div>
-                <div className="text-3xl font-black text-gold-500">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+              <div className="bg-black/50 border border-gold-500/30 p-4 sm:p-6 rounded-xl">
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Monthly Savings</div>
+                <div className="text-2xl sm:text-3xl font-black text-gold-500">
                   +$6,801.00
                 </div>
               </div>
 
-              <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl">
-                <div className="text-gray-400 text-sm mb-2">Batch Capacity</div>
-                <div className="text-3xl font-black text-purple-500">
+              <div className="bg-black/50 border border-purple-500/30 p-4 sm:p-6 rounded-xl">
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Batch Capacity</div>
+                <div className="text-2xl sm:text-3xl font-black text-purple-500">
                   50+ Unit Matrix
                 </div>
               </div>
 
-              <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl">
-                <div className="text-gray-400 text-sm mb-2">Title Status</div>
-                <div className="text-3xl font-black text-red-500">
+              <div className="bg-black/50 border border-red-500/30 p-4 sm:p-6 rounded-xl">
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Title Status</div>
+                <div className="text-2xl sm:text-3xl font-black text-red-500">
                   {profile?.is_sovereign ? 'ABSOLUTE' : 'LOCKED'}
                 </div>
               </div>
             </div>
 
             {selectedPillar === 'fortress' && (
-              <div className="bg-black/70 border-2 border-gold-500 p-8 rounded-2xl">
-                <h2 className="text-2xl font-black text-gold-500 mb-6">
+              <div className="bg-black/70 border-2 border-gold-500 p-4 sm:p-8 rounded-2xl">
+                <h2 className="text-xl sm:text-2xl font-black text-gold-500 mb-4 sm:mb-6">
                   🏰 Sovereign Export Terminal
                 </h2>
 
                 {profile?.is_sovereign ? (
                   <>
-                    <div className="bg-black p-6 rounded-xl mb-6 font-mono text-sm text-green-500 space-y-2">
+                    <div className="bg-black p-4 sm:p-6 rounded-xl mb-4 sm:mb-6 font-mono text-xs sm:text-sm text-green-500 space-y-2">
                       <div>&gt; Initiating Sovereign Protocol...</div>
                       <div>&gt; Bundling source code...</div>
                       <div>&gt; Generating Legal Deed ID: MA-OWN-{profile.id.slice(0, 8)}...</div>
@@ -234,25 +292,25 @@ export default function Dashboard() {
                     <button
                       onClick={handleExport}
                       disabled={exportLoading}
-                      className="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-black px-12 py-6 rounded-xl uppercase animate-pulse transition disabled:opacity-50"
+                      className="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-black px-6 sm:px-12 py-4 sm:py-6 rounded-xl uppercase animate-pulse transition disabled:opacity-50 text-sm sm:text-base"
                     >
                       {exportLoading ? 'Generating Export...' : 'Download Sovereign ZIP + Deed'}
                     </button>
 
-                    <div className="mt-4 text-center text-gray-400 text-sm">
+                    <div className="mt-4 text-center text-gray-400 text-xs sm:text-sm">
                       Total Exports: {profile.total_exports}
                     </div>
                   </>
                 ) : (
-                  <div className="text-center py-12">
-                    <div className="text-6xl mb-4">🔒</div>
-                    <h3 className="text-2xl font-bold text-red-500 mb-4">
+                  <div className="text-center py-8 sm:py-12">
+                    <div className="text-4xl sm:text-6xl mb-4">🔒</div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-red-500 mb-4">
                       Sovereign Access Required
                     </h3>
-                    <p className="text-gray-400 mb-6">
+                    <p className="text-sm sm:text-base text-gray-400 mb-6">
                       Upgrade to unlock permanent code ownership with legal deed.
                     </p>
-                    <button className="bg-gradient-to-r from-purple-600 to-red-600 hover:from-purple-500 hover:to-red-500 text-white font-bold px-8 py-4 rounded-xl uppercase transition">
+                    <button className="bg-gradient-to-r from-purple-600 to-red-600 hover:from-purple-500 hover:to-red-500 text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl uppercase transition text-sm sm:text-base">
                       Upgrade to Sovereign
                     </button>
                   </div>
@@ -265,9 +323,10 @@ export default function Dashboard() {
             )}
 
             {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && (
-              <div className="bg-black/50 border border-purple-500/20 p-12 rounded-2xl text-center">
-                <PillarIcon size={64} className="mx-auto mb-6 text-gold-500" />
-                <p className="text-xl text-gray-400">
+              <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
+                <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
+                <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
+                <p className="text-lg sm:text-xl text-gray-400">
                   Select a module from the sidebar to begin.
                 </p>
               </div>

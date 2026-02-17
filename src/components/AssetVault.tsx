@@ -116,28 +116,30 @@ MarketersAssets.com`
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black text-gold-500 flex items-center gap-3">
-            <Trophy size={32} />
+          <h2 className="text-2xl sm:text-3xl font-black text-gold-500 flex items-center gap-3">
+            <Trophy size={28} className="sm:hidden" />
+            <Trophy size={32} className="hidden sm:block" />
             Your Marketing Empire
           </h2>
-          <p className="text-gray-400 mt-2">
+          <p className="text-sm sm:text-base text-gray-400 mt-2">
             Track and share your verified marketing assets with authority
           </p>
         </div>
         <button
           onClick={() => setShowCreateForm(!showCreateForm)}
-          className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-bold px-6 py-3 rounded-xl flex items-center gap-2 transition"
+          className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-bold px-4 sm:px-6 py-2 sm:py-3 rounded-xl flex items-center gap-2 transition text-sm sm:text-base whitespace-nowrap"
         >
-          <Plus size={20} />
+          <Plus size={18} className="sm:hidden" />
+          <Plus size={20} className="hidden sm:block" />
           Add Asset
         </button>
       </div>
 
       {showCreateForm && (
-        <div className="bg-black/50 border-2 border-gold-500 p-6 rounded-xl">
-          <h3 className="text-xl font-bold text-white mb-4">Create New Asset</h3>
+        <div className="bg-black/50 border-2 border-gold-500 p-4 sm:p-6 rounded-xl">
+          <h3 className="text-lg sm:text-xl font-bold text-white mb-4">Create New Asset</h3>
           <div className="space-y-4">
             <div>
               <label className="block text-gray-400 text-sm mb-2">Asset Type</label>
