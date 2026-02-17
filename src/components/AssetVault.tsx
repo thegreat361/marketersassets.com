@@ -212,13 +212,14 @@ MarketersAssets.com`
       )}
 
       {assets.length === 0 ? (
-        <div className="bg-black/30 border border-purple-500/20 p-12 rounded-xl text-center">
-          <Trophy size={64} className="mx-auto mb-4 text-gray-600" />
-          <p className="text-xl text-gray-400 mb-4">
-            Your Asset Vault is empty
+        <div className="bg-black/30 border border-purple-500/20 p-8 sm:p-12 rounded-xl text-center">
+          <Trophy size={48} className="sm:hidden mx-auto mb-4 text-gray-600" />
+          <Trophy size={64} className="hidden sm:block mx-auto mb-4 text-gray-600" />
+          <p className="text-lg sm:text-xl text-gray-400 mb-4">
+            Your Asset Vault is Empty
           </p>
-          <p className="text-gray-500">
-            Start building your marketing empire by adding your first verified asset
+          <p className="text-sm sm:text-base text-gray-500">
+            Start tracking your marketing assets by adding your first entry
           </p>
         </div>
       ) : (

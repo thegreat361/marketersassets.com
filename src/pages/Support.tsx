@@ -102,32 +102,32 @@ export default function Support() {
               <div>
                 <h3 className="text-lg font-bold text-white mb-2">What is included in my purchase?</h3>
                 <p className="text-gray-300">
-                  You get immediate access to all 32 AI marketing modules, unlimited generation capabilities,
-                  and 3 sovereign exports per month (on the Sovereign plan).
+                  You get immediate access to all 32 AI marketing modules with unlimited content generation capabilities.
+                  Sovereign plans include monthly source code exports with legal ownership documentation.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-lg font-bold text-white mb-2">What does "Sovereign Export" mean?</h3>
                 <p className="text-gray-300">
-                  Sovereign Export gives you the complete source code with a legal deed of ownership.
-                  You can deploy it anywhere, modify it freely, and own it forever - no recurring fees required.
+                  Sovereign Export provides you with the complete platform source code along with legal ownership documentation.
+                  You can deploy it on any server, customize it as needed, and maintain full ownership without ongoing subscription fees.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-lg font-bold text-white mb-2">Can I get a refund?</h3>
                 <p className="text-gray-300">
-                  Yes! We offer a 30-day money-back guarantee. Even if you export the code, you can still
-                  request a full refund within 30 days and keep everything you built.
+                  Yes. We offer a 30-day money-back guarantee. Even if you download the source code export, you can request
+                  a full refund within 30 days and keep all materials you created.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-lg font-bold text-white mb-2">Do I need technical skills?</h3>
                 <p className="text-gray-300">
-                  No technical skills required to use the platform. For sovereign exports and custom deployments,
-                  basic web hosting knowledge is helpful, but we provide full documentation.
+                  No technical skills are required to use the platform. For source code exports and custom deployments,
+                  basic web hosting knowledge is helpful. Complete documentation is provided to guide you through the process.
                 </p>
               </div>
             </div>

@@ -247,7 +247,7 @@ export default function Dashboard() {
                 Command Center
               </h1>
               <div className="text-black/80 font-bold text-base sm:text-lg">
-                {profile?.is_sovereign ? '⚡ ABSOLUTE TITLE HOLDER' : '🔒 Sovereign Locked'}
+                {profile?.is_sovereign ? '⚡ COMPLETE OWNERSHIP ACTIVE' : '🔒 Ownership Locked'}
               </div>
             </div>
 
@@ -260,16 +260,16 @@ export default function Dashboard() {
               </div>
 
               <div className="bg-black/50 border border-purple-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-gray-400 text-xs sm:text-sm mb-2">Batch Capacity</div>
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Content Capacity</div>
                 <div className="text-2xl sm:text-3xl font-black text-purple-500">
-                  50+ Unit Matrix
+                  Unlimited
                 </div>
               </div>
 
               <div className="bg-black/50 border border-red-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-gray-400 text-xs sm:text-sm mb-2">Title Status</div>
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Ownership Status</div>
                 <div className="text-2xl sm:text-3xl font-black text-red-500">
-                  {profile?.is_sovereign ? 'ABSOLUTE' : 'LOCKED'}
+                  {profile?.is_sovereign ? 'OWNED' : 'LOCKED'}
                 </div>
               </div>
             </div>
@@ -283,10 +283,10 @@ export default function Dashboard() {
                 {profile?.is_sovereign ? (
                   <>
                     <div className="bg-black p-4 sm:p-6 rounded-xl mb-4 sm:mb-6 font-mono text-xs sm:text-sm text-green-500 space-y-2">
-                      <div>&gt; Initiating Sovereign Protocol...</div>
-                      <div>&gt; Bundling source code...</div>
-                      <div>&gt; Generating Legal Deed ID: MA-OWN-{profile.id.slice(0, 8)}...</div>
-                      <div>&gt; Archive complete — download ready</div>
+                      <div>&gt; Initiating ownership export...</div>
+                      <div>&gt; Packaging complete source code...</div>
+                      <div>&gt; Generating legal ownership deed ID: MA-OWN-{profile.id.slice(0, 8)}...</div>
+                      <div>&gt; Export package ready for download</div>
                     </div>
 
                     <button
@@ -294,7 +294,7 @@ export default function Dashboard() {
                       disabled={exportLoading}
                       className="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-black px-6 sm:px-12 py-4 sm:py-6 rounded-xl uppercase animate-pulse transition disabled:opacity-50 text-sm sm:text-base"
                     >
-                      {exportLoading ? 'Generating Export...' : 'Download Sovereign ZIP + Deed'}
+                      {exportLoading ? 'Generating Export Package...' : 'Download Source Code + Ownership Deed'}
                     </button>
 
                     <div className="mt-4 text-center text-gray-400 text-xs sm:text-sm">
@@ -308,7 +308,7 @@ export default function Dashboard() {
                       Sovereign Access Required
                     </h3>
                     <p className="text-sm sm:text-base text-gray-400 mb-6">
-                      Upgrade to unlock permanent code ownership with legal deed.
+                      Upgrade to unlock complete platform ownership with full source code access and legal documentation.
                     </p>
                     <button className="bg-gradient-to-r from-purple-600 to-red-600 hover:from-purple-500 hover:to-red-500 text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl uppercase transition text-sm sm:text-base">
                       Upgrade to Sovereign

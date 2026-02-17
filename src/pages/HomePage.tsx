@@ -76,11 +76,11 @@ export default function HomePage() {
         </h2>
 
         <p className="text-lg sm:text-xl text-gray-300 mb-4 max-w-3xl mx-auto">
-          This software helped us generate unlimited VSLs, ad creatives, landing pages, and email sequences.
-          Now you can own the same system forever — no recurring rental tax.
+          This software helped us generate unlimited video sales letters, ad creatives, landing pages, and email sequences.
+          Now you can own the same system forever with no recurring subscription fees.
         </p>
         <p className="text-lg text-gray-400 mb-8">
-          Export complete source code with legal deed. Deploy anywhere. Own forever.
+          Export complete source code with legal ownership deed. Deploy anywhere. Own it forever.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -168,7 +168,7 @@ export default function HomePage() {
             <Search className="text-purple-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Intelligence</h4>
             <p className="text-gray-400 text-sm mb-3">
-              Predictive saturation filters, research modules, and SEO optimization that helped us identify winning angles.
+              Market research tools, predictive trend analysis, and SEO optimization to help you identify winning marketing strategies.
             </p>
             <div className="text-purple-400 text-xs font-bold">8 MODULES</div>
           </div>
@@ -177,7 +177,7 @@ export default function HomePage() {
             <Zap className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Fabrication</h4>
             <p className="text-gray-400 text-sm mb-3">
-              Zero-fee batch engine that produced 50+ ad variations per campaign for our clients at no extra cost.
+              Unlimited content creation engine that produces multiple variations of ads, landing pages, and marketing materials with no additional costs.
             </p>
             <div className="text-gold-400 text-xs font-bold">12 MODULES</div>
           </div>
@@ -186,7 +186,7 @@ export default function HomePage() {
             <Radio className="text-red-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Distribution</h4>
             <p className="text-gray-400 text-sm mb-3">
-              Omnichannel automation that deployed our campaigns across email, social, and ads simultaneously.
+              Multi-channel marketing automation to deploy your campaigns across email, social media, and advertising platforms all at once.
             </p>
             <div className="text-red-400 text-xs font-bold">8 MODULES</div>
           </div>
@@ -195,7 +195,7 @@ export default function HomePage() {
             <Shield className="text-purple-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Fortress</h4>
             <p className="text-gray-400 text-sm mb-3">
-              Sovereign export system. This is how we kept full control and ownership of all our marketing tech.
+              Complete ownership system that lets you export your entire platform with full source code and legal documentation proving ownership.
             </p>
             <div className="text-purple-400 text-xs font-bold">4 MODULES</div>
           </div>
@@ -215,8 +215,8 @@ export default function HomePage() {
           <div className="text-xl sm:text-2xl font-black mb-4">
             ⚡ KEEP THE ASSETS GUARANTEE
           </div>
-          <p className="text-lg">
-            30 days. Export code. Not happy? Full refund — keep everything built.
+          <p className="text-base sm:text-lg">
+            30-day money-back guarantee. Export and keep all your code. Not satisfied? Get a full refund and keep everything you created.
           </p>
         </div>
       </section>
@@ -332,10 +332,10 @@ export default function HomePage() {
               <div className="text-4xl font-black text-purple-500 mb-3">$499</div>
               <div className="text-white font-bold mb-3">Source Code Package</div>
               <ul className="space-y-2 text-sm text-gray-400 mb-6">
-                <li>✓ Full source code ZIP</li>
-                <li>✓ All assets & files</li>
-                <li>✓ Legal Ownership Deed PDF</li>
-                <li>✓ Deploy anywhere forever</li>
+                <li>✓ Complete source code download</li>
+                <li>✓ All assets and files included</li>
+                <li>✓ Legal ownership deed document</li>
+                <li>✓ Deploy on any server forever</li>
               </ul>
               <button
                 onClick={() => handlePurchase('sovereign-499')}
@@ -349,10 +349,10 @@ export default function HomePage() {
               <div className="text-4xl font-black text-gold-500 mb-3">$999</div>
               <div className="text-white font-bold mb-3">Hosted + Ownership</div>
               <ul className="space-y-2 text-sm text-gray-300 mb-6">
-                <li>✓ Everything in $499</li>
-                <li>✓ 12 months managed hosting</li>
-                <li>✓ Custom domain setup</li>
-                <li>✓ SSL & CDN included</li>
+                <li>✓ Everything in source code package</li>
+                <li>✓ 12 months of managed hosting</li>
+                <li>✓ Custom domain configuration</li>
+                <li>✓ SSL security and CDN included</li>
               </ul>
               <button
                 onClick={() => handlePurchase('sovereign-999')}
@@ -366,10 +366,10 @@ export default function HomePage() {
               <div className="text-4xl font-black text-red-500 mb-3">$1,999</div>
               <div className="text-white font-bold mb-3">Lifetime Enterprise</div>
               <ul className="space-y-2 text-sm text-gray-400 mb-6">
-                <li>✓ Everything in $999</li>
-                <li>✓ Lifetime updates</li>
-                <li>✓ Priority support</li>
-                <li>✓ Migration assistance</li>
+                <li>✓ Everything in hosted package</li>
+                <li>✓ Lifetime software updates</li>
+                <li>✓ Priority customer support</li>
+                <li>✓ Full migration assistance</li>
               </ul>
               <button
                 onClick={() => handlePurchase('sovereign-1999')}
@@ -382,33 +382,33 @@ export default function HomePage() {
 
           <div className="mt-6 text-center">
             <p className="text-gray-500 text-sm">
-              Optional: Managed Hosting $49-$149/mo per project (auto-scaling, backups, monitoring)
+              Optional: Managed hosting available for $49-$149 per month per project (includes automatic scaling, backups, and monitoring)
             </p>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="bg-red-900/20 border-2 border-red-500 p-8 rounded-xl">
-            <div className="text-red-400 text-xl font-bold mb-4">
-              Traditional Savage Model
+          <div className="bg-red-900/20 border-2 border-red-500 p-6 sm:p-8 rounded-xl">
+            <div className="text-red-400 text-lg sm:text-xl font-bold mb-4">
+              Traditional Subscription Model
             </div>
-            <div className="text-5xl font-black text-red-500 mb-2">
+            <div className="text-4xl sm:text-5xl font-black text-red-500 mb-2">
               $7,000/mo
             </div>
-            <div className="text-gray-400">
-              50 ads/week × $35 editor fee = rental tax forever
+            <div className="text-sm sm:text-base text-gray-400">
+              Paying per asset or monthly fees forever with no ownership
             </div>
           </div>
 
-          <div className="bg-gold-900/20 border-2 border-gold-500 p-8 rounded-xl animate-pulse">
-            <div className="text-gold-400 text-xl font-bold mb-4">
+          <div className="bg-gold-900/20 border-2 border-gold-500 p-6 sm:p-8 rounded-xl animate-pulse">
+            <div className="text-gold-400 text-lg sm:text-xl font-bold mb-4">
               Sovereign Professional Plan
             </div>
-            <div className="text-5xl font-black text-gold-500 mb-2">
+            <div className="text-4xl sm:text-5xl font-black text-gold-500 mb-2">
               $149/mo
             </div>
-            <div className="text-gray-300">
-              Unlimited everything + true ownership option
+            <div className="text-sm sm:text-base text-gray-300">
+              Unlimited usage with the option to own your platform completely
             </div>
           </div>
         </div>
@@ -428,7 +428,7 @@ export default function HomePage() {
               </button>
             </div>
             <p className="text-gray-400 text-sm mt-4">
-              One-time payment. Instant access. 30-day guarantee.
+              One-time payment. Immediate access. 30-day money-back guarantee.
             </p>
           </div>
         </div>
@@ -446,18 +446,20 @@ export default function HomePage() {
 
           <div className="text-center">
             <div id="warriorplus-checkout-integration" className="mb-6">
-              <div className="bg-black/50 border border-gold-500/50 p-6 rounded-xl inline-block">
-                <p className="text-gray-400 text-sm mb-2">WarriorPlus Buy Button Integration Area</p>
+              <div className="bg-black/50 border border-gold-500/50 p-4 sm:p-6 rounded-xl inline-block">
+                <p className="text-gray-400 text-xs sm:text-sm mb-2">WarriorPlus Buy Button Integration Area</p>
                 <p className="text-gray-500 text-xs mb-4">
-                  Paste your WarriorPlus "Get Code" button HTML here
+                  Secure payment processing through WarriorPlus
                 </p>
                 <button
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                  className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-black px-12 py-4 rounded-xl uppercase tracking-wider transition flex items-center gap-2 mx-auto"
+                  className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-black px-6 sm:px-12 py-3 sm:py-4 rounded-xl uppercase tracking-wider transition flex items-center gap-2 mx-auto text-sm sm:text-base"
                 >
-                  <Shield size={24} />
+                  <Shield size={20} className="sm:hidden" />
+                  <Shield size={24} className="hidden sm:block" />
                   Secure Checkout via WarriorPlus
-                  <ChevronRight size={24} />
+                  <ChevronRight size={20} className="sm:hidden" />
+                  <ChevronRight size={24} className="hidden sm:block" />
                 </button>
               </div>
             </div>
