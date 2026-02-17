@@ -1,0 +1,57 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import Dashboard from './pages/Dashboard'
+import Success from './pages/Success'
+import Support from './pages/Support'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsOfService from './pages/TermsOfService'
+import AssetVerification from './pages/AssetVerification'
+import { useAuth } from './context/AuthContext'
+
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-gold-500 text-2xl font-bold animate-pulse">
+          Loading Command Center...
+        </div>
+      </div>
+    )
+  }
+
+  return user ? <>{children}</> : <Navigate to="/" replace />
+}
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/support" element={<Support />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/verify/:assetId" element={<AssetVerification />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/success"
+          element={
+            <ProtectedRoute>
+              <Success />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </Router>
+  )
+}
+
+export default App;
