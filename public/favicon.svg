@@ -1,0 +1,55 @@
+<svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="purpleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Shield base -->
+  <path
+    d="M50 5 L85 20 L85 45 Q85 75 50 95 Q15 75 15 45 L15 20 Z"
+    fill="url(#purpleGradient)"
+    opacity="0.3"
+    stroke="url(#goldGradient)"
+    stroke-width="2"
+  />
+
+  <!-- Inner shield -->
+  <path
+    d="M50 15 L75 25 L75 45 Q75 65 50 80 Q25 65 25 45 L25 25 Z"
+    fill="rgba(0,0,0,0.8)"
+    stroke="url(#goldGradient)"
+    stroke-width="2.5"
+  />
+
+  <!-- Letter M stylized as fortress towers -->
+  <g fill="url(#goldGradient)">
+    <!-- Left tower -->
+    <rect x="32" y="35" width="8" height="30" rx="1" />
+    <rect x="32" y="32" width="8" height="5" rx="1" />
+
+    <!-- Center peak -->
+    <polygon points="45,30 50,25 55,30 53,65 47,65" />
+
+    <!-- Right tower -->
+    <rect x="60" y="35" width="8" height="30" rx="1" />
+    <rect x="60" y="32" width="8" height="5" rx="1" />
+
+    <!-- Connecting elements -->
+    <rect x="38" y="45" width="9" height="3" />
+    <rect x="53" y="45" width="9" height="3" />
+  </g>
+
+  <!-- Crown accent on top -->
+  <circle cx="50" cy="25" r="3" fill="#fbbf24" />
+
+  <!-- Corner accents -->
+  <circle cx="30" cy="30" r="2" fill="#ef4444" opacity="0.8" />
+  <circle cx="70" cy="30" r="2" fill="#ef4444" opacity="0.8" />
+</svg>

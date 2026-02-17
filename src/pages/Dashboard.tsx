@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { Search, Zap, Radio, Shield, LogOut, Trophy } from 'lucide-react'
 import AssetVault from '../components/AssetVault'
+import Logo from '../components/Logo'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -125,9 +126,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-purple-900/20 to-red-900/20 text-white">
       <nav className="border-b border-gold-500/20 px-8 py-4 flex justify-between items-center">
-        <h1 className="text-gold-500 text-xl font-black tracking-widest">
-          MARKETERSASSETS.COM
-        </h1>
+        <Logo size="md" />
         <button
           onClick={handleSignOut}
           className="flex items-center gap-2 text-gray-400 hover:text-red-500 transition"

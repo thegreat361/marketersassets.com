@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient'
 import { useNavigate, Link } from 'react-router-dom'
 import { Search, Zap, Radio, Shield, ChevronRight } from 'lucide-react'
 import Footer from '../components/Footer'
+import Logo from '../components/Logo'
 
 export default function HomePage() {
   const [email, setEmail] = useState('')
@@ -62,9 +63,7 @@ export default function HomePage() {
 
       <nav className="pt-20 pb-8 px-8 border-b border-gold-500/20">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-gold-500 text-2xl font-black tracking-widest">
-            MARKETERSASSETS.COM
-          </h1>
+          <Logo size="lg" />
         </div>
       </nav>
 
@@ -487,7 +486,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-8">
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h4 className="text-gold-500 font-black mb-4">MARKETERSASSETS.COM</h4>
+              <Logo size="md" className="mb-4" />
               <p className="text-gray-400 text-sm">
                 Sovereign AI Marketing OS — Built by operators, for operators who refuse to rent their business.
               </p>
