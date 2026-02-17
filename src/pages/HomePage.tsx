@@ -159,45 +159,45 @@ export default function HomePage() {
         <h3 className="text-center text-2xl sm:text-4xl font-black text-white mb-4">
           Inside The Platform: 4 Pillars of Marketing Dominance
         </h3>
-        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
+        <p className="text-center text-white mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
           Real screenshots from our actual platform. This software generated these results for our agency.
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-gradient-to-br from-purple-900/40 to-black border border-purple-500/30 p-6 rounded-xl hover:border-purple-500/60 transition">
-            <Search className="text-purple-500 mb-4" size={40} />
+          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
+            <Search className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Intelligence</h4>
-            <p className="text-black text-sm mb-3">
+            <p className="text-gray-300 text-sm mb-3">
               Market research tools, predictive trend analysis, and SEO optimization to help you identify winning marketing strategies.
             </p>
-            <div className="text-purple-400 text-xs font-bold">8 MODULES</div>
+            <div className="text-gold-400 text-xs font-bold">8 MODULES</div>
           </div>
 
-          <div className="bg-gradient-to-br from-gold-900/40 to-black border border-gold-500/30 p-6 rounded-xl hover:border-gold-500/60 transition">
+          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
             <Zap className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Fabrication</h4>
-            <p className="text-black text-sm mb-3">
+            <p className="text-gray-300 text-sm mb-3">
               Unlimited content creation engine that produces multiple variations of ads, landing pages, and marketing materials with no additional costs.
             </p>
             <div className="text-gold-400 text-xs font-bold">12 MODULES</div>
           </div>
 
-          <div className="bg-gradient-to-br from-red-900/40 to-black border border-red-500/30 p-6 rounded-xl hover:border-red-500/60 transition">
-            <Radio className="text-red-500 mb-4" size={40} />
+          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
+            <Radio className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Distribution</h4>
-            <p className="text-black text-sm mb-3">
+            <p className="text-gray-300 text-sm mb-3">
               Multi-channel marketing automation to deploy your campaigns across email, social media, and advertising platforms all at once.
             </p>
-            <div className="text-red-400 text-xs font-bold">8 MODULES</div>
+            <div className="text-gold-400 text-xs font-bold">8 MODULES</div>
           </div>
 
-          <div className="bg-gradient-to-br from-purple-900/40 to-black border border-purple-500/30 p-6 rounded-xl hover:border-purple-500/60 transition animate-pulse">
-            <Shield className="text-purple-500 mb-4" size={40} />
+          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition animate-pulse">
+            <Shield className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Fortress</h4>
-            <p className="text-black text-sm mb-3">
+            <p className="text-gray-300 text-sm mb-3">
               Complete ownership system that lets you export your entire platform with full source code and legal documentation proving ownership.
             </p>
-            <div className="text-purple-400 text-xs font-bold">4 MODULES</div>
+            <div className="text-gold-400 text-xs font-bold">4 MODULES</div>
           </div>
         </div>
 
@@ -319,19 +319,19 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-900/30 to-black border-2 border-gold-500 p-8 rounded-2xl mb-16">
+        <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-8 rounded-2xl mb-16">
           <h4 className="text-2xl font-black text-gold-500 mb-6 text-center">
-            🏰 Sovereign Ownership (One-Time Purchase)
+            Sovereign Ownership (One-Time Purchase)
           </h4>
-          <p className="text-black text-center mb-8">
+          <p className="text-white text-center mb-8 text-base">
             Available on ANY plan — pay once and own the asset forever
           </p>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl flex flex-col">
-              <div className="text-4xl font-black text-purple-500 mb-3">$499</div>
+            <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
+              <div className="text-4xl font-black text-gold-500 mb-3">$499</div>
               <div className="text-white font-bold mb-3">Source Code Package</div>
-              <ul className="space-y-2 text-sm text-black mb-6">
+              <ul className="space-y-2 text-sm text-gray-300 mb-6">
                 <li>✓ Complete source code download</li>
                 <li>✓ All assets and files included</li>
                 <li>✓ Legal ownership deed document</li>
@@ -339,16 +339,16 @@ export default function HomePage() {
               </ul>
               <button
                 onClick={() => handlePurchase('sovereign-499')}
-                className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition"
+                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition"
               >
                 Buy Now
               </button>
             </div>
 
-            <div className="bg-gradient-to-br from-gold-900/40 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
+            <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
               <div className="text-4xl font-black text-gold-500 mb-3">$999</div>
               <div className="text-white font-bold mb-3">Hosted + Ownership</div>
-              <ul className="space-y-2 text-sm text-black mb-6">
+              <ul className="space-y-2 text-sm text-gray-300 mb-6">
                 <li>✓ Everything in source code package</li>
                 <li>✓ 12 months of managed hosting</li>
                 <li>✓ Custom domain configuration</li>
@@ -362,10 +362,10 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl flex flex-col">
-              <div className="text-4xl font-black text-red-500 mb-3">$1,999</div>
+            <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
+              <div className="text-4xl font-black text-gold-500 mb-3">$1,999</div>
               <div className="text-white font-bold mb-3">Lifetime Enterprise</div>
-              <ul className="space-y-2 text-sm text-black mb-6">
+              <ul className="space-y-2 text-sm text-gray-300 mb-6">
                 <li>✓ Everything in hosted package</li>
                 <li>✓ Lifetime software updates</li>
                 <li>✓ Priority customer support</li>
@@ -373,7 +373,7 @@ export default function HomePage() {
               </ul>
               <button
                 onClick={() => handlePurchase('sovereign-1999')}
-                className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition"
+                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition"
               >
                 Buy Now
               </button>
