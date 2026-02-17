@@ -75,11 +75,11 @@ export default function HomePage() {
           </span>
         </h2>
 
-        <p className="text-lg sm:text-xl text-black mb-4 max-w-3xl mx-auto bg-white/90 px-4 py-2 rounded-lg">
+        <p className="text-lg sm:text-xl text-black mb-4 max-w-3xl mx-auto">
           This software helped us generate unlimited video sales letters, ad creatives, landing pages, and email sequences.
           Now you can own the same system forever with no recurring subscription fees.
         </p>
-        <p className="text-lg text-black mb-8 bg-white/90 px-4 py-2 rounded-lg inline-block">
+        <p className="text-lg text-black mb-8">
           Export complete source code with legal ownership deed. Deploy anywhere. Own it forever.
         </p>
 
@@ -159,7 +159,7 @@ export default function HomePage() {
         <h3 className="text-center text-2xl sm:text-4xl font-black text-white mb-4">
           Inside The Platform: 4 Pillars of Marketing Dominance
         </h3>
-        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base bg-white/90 px-4 py-2 rounded-lg inline-block">
+        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
           Real screenshots from our actual platform. This software generated these results for our agency.
         </p>
 
@@ -225,7 +225,7 @@ export default function HomePage() {
         <h3 className="text-center text-2xl sm:text-4xl font-black text-gold-500 mb-4">
           Choose Your Sovereign Plan
         </h3>
-        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base bg-white/90 px-4 py-2 rounded-lg inline-block">
+        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
           All plans include unlimited generations across all 32 AI modules, full dashboard access, and priority support
         </p>
 
@@ -323,7 +323,7 @@ export default function HomePage() {
           <h4 className="text-2xl font-black text-gold-500 mb-6 text-center">
             🏰 Sovereign Ownership (One-Time Purchase)
           </h4>
-          <p className="text-black text-center mb-8 bg-white/90 px-4 py-2 rounded-lg inline-block">
+          <p className="text-black text-center mb-8">
             Available on ANY plan — pay once and own the asset forever
           </p>
 
@@ -439,7 +439,7 @@ export default function HomePage() {
           <h3 className="text-2xl sm:text-3xl font-black text-gold-500 mb-6 text-center">
             Ready to Stop Renting and Start Owning?
           </h3>
-          <p className="text-black text-center mb-8 max-w-2xl mx-auto bg-white/90 px-4 py-2 rounded-lg">
+          <p className="text-black text-center mb-8 max-w-2xl mx-auto">
             Join the operators who are building sovereign marketing empires. Get immediate access to all 32 modules
             and start generating unlimited marketing assets today.
           </p>
