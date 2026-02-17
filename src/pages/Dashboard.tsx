@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { Search, Zap, Radio, Shield, LogOut, Trophy } from 'lucide-react'
@@ -10,6 +10,14 @@ export default function Dashboard() {
   const navigate = useNavigate()
   const [selectedPillar, setSelectedPillar] = useState('intelligence')
   const [exportLoading, setExportLoading] = useState(false)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('status') === 'success') {
+      navigate('/success')
+      window.history.replaceState({}, '', '/dashboard')
+    }
+  }, [])
 
   const pillars = {
     intelligence: {

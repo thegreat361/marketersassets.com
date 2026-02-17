@@ -16,7 +16,7 @@ export default function HomePage() {
   const handlePurchase = (planId: string) => {
     // Only the main $149 Professional plan requires purchase via WarriorPlus
     if (planId === 'professional') {
-      window.location.href = 'https://warriorplus.com/o2/buy/YOUR_PRODUCT_ID'
+      window.location.href = 'https://warriorplus.com/o2/buy/XXXXXX/YYYYYY/ZZZZZZ'
       return
     }
     // All other plans are free - scroll to signup

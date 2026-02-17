@@ -6,6 +6,7 @@ import Support from './pages/Support'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import AssetVerification from './pages/AssetVerification'
+import TestAdmin from './pages/TestAdmin'
 import { useAuth } from './context/AuthContext'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -33,6 +34,7 @@ function App() {
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
         <Route path="/verify/:assetId" element={<AssetVerification />} />
+        <Route path="/test-admin" element={<TestAdmin />} />
         <Route
           path="/dashboard"
           element={
