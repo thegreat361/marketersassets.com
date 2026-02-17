@@ -14,8 +14,17 @@ export default function HomePage() {
   const navigate = useNavigate()
 
   const handlePurchase = (planId: string) => {
-    alert('Subscription system coming soon! For now, please sign up for free access.')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const wPlusLinks: Record<string, string> = {
+      'app-builder': 'https://warriorplus.com/o2/buy/YOUR_APP_BUILDER_ID',
+      'video-creator': 'https://warriorplus.com/o2/buy/YOUR_VIDEO_CREATOR_ID',
+      'professional': 'https://warriorplus.com/o2/buy/YOUR_PROFESSIONAL_ID',
+      'empire': 'https://warriorplus.com/o2/buy/YOUR_EMPIRE_ID',
+      'agency': 'https://warriorplus.com/o2/buy/YOUR_AGENCY_ID',
+      'sovereign-499': 'https://warriorplus.com/o2/buy/YOUR_SOVEREIGN_499_ID',
+      'sovereign-999': 'https://warriorplus.com/o2/buy/YOUR_SOVEREIGN_999_ID',
+      'sovereign-1999': 'https://warriorplus.com/o2/buy/YOUR_SOVEREIGN_1999_ID'
+    }
+    window.location.href = wPlusLinks[planId]
   }
 
   async function handleAuth(e: React.FormEvent) {
