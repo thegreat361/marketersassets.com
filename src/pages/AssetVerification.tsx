@@ -56,7 +56,7 @@ export default function AssetVerification() {
           <h1 className="text-3xl font-black text-red-500 mb-4">
             Asset Not Found
           </h1>
-          <p className="text-gray-400 mb-6">
+          <p className="text-black mb-6 bg-white/90 px-4 py-2 rounded-lg inline-block">
             The asset you're looking for doesn't exist or has been removed.
           </p>
           <button
@@ -120,7 +120,7 @@ export default function AssetVerification() {
           {asset.description && (
             <div className="mb-6 pb-6 border-b border-gold-500/20">
               <h3 className="text-lg font-bold text-white mb-2">Description</h3>
-              <p className="text-gray-300">{asset.description}</p>
+              <p className="text-black bg-white/90 px-4 py-2 rounded-lg">{asset.description}</p>
             </div>
           )}
 
@@ -166,7 +166,7 @@ export default function AssetVerification() {
           <h3 className="text-2xl font-black text-gold-500 mb-4">
             Want to Build Your Own Asset Vault?
           </h3>
-          <p className="text-gray-300 mb-6">
+          <p className="text-black mb-6 bg-white/90 px-4 py-2 rounded-lg">
             Join operators who are building sovereign marketing empires with verified performance tracking
             and WhatsApp authority protocol.
           </p>

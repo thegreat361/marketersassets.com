@@ -253,21 +253,21 @@ export default function Dashboard() {
 
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
               <div className="bg-black/50 border border-gold-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-gray-400 text-xs sm:text-sm mb-2">Monthly Savings</div>
+                <div className="text-black text-xs sm:text-sm mb-2">Monthly Savings</div>
                 <div className="text-2xl sm:text-3xl font-black text-gold-500">
                   +$6,801.00
                 </div>
               </div>
 
               <div className="bg-black/50 border border-purple-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-gray-400 text-xs sm:text-sm mb-2">Content Capacity</div>
+                <div className="text-black text-xs sm:text-sm mb-2">Content Capacity</div>
                 <div className="text-2xl sm:text-3xl font-black text-purple-500">
                   Unlimited
                 </div>
               </div>
 
               <div className="bg-black/50 border border-red-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-gray-400 text-xs sm:text-sm mb-2">Ownership Status</div>
+                <div className="text-black text-xs sm:text-sm mb-2">Ownership Status</div>
                 <div className="text-2xl sm:text-3xl font-black text-red-500">
                   {profile?.is_sovereign ? 'OWNED' : 'LOCKED'}
                 </div>
@@ -307,7 +307,7 @@ export default function Dashboard() {
                     <h3 className="text-xl sm:text-2xl font-bold text-red-500 mb-4">
                       Sovereign Access Required
                     </h3>
-                    <p className="text-sm sm:text-base text-gray-400 mb-6">
+                    <p className="text-sm sm:text-base text-black mb-6">
                       Upgrade to unlock complete platform ownership with full source code access and legal documentation.
                     </p>
                     <button className="bg-gradient-to-r from-purple-600 to-red-600 hover:from-purple-500 hover:to-red-500 text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl uppercase transition text-sm sm:text-base">

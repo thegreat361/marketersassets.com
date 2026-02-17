@@ -75,11 +75,11 @@ export default function HomePage() {
           </span>
         </h2>
 
-        <p className="text-lg sm:text-xl text-gray-300 mb-4 max-w-3xl mx-auto">
+        <p className="text-lg sm:text-xl text-black mb-4 max-w-3xl mx-auto bg-white/90 px-4 py-2 rounded-lg">
           This software helped us generate unlimited video sales letters, ad creatives, landing pages, and email sequences.
           Now you can own the same system forever with no recurring subscription fees.
         </p>
-        <p className="text-lg text-gray-400 mb-8">
+        <p className="text-lg text-black mb-8 bg-white/90 px-4 py-2 rounded-lg inline-block">
           Export complete source code with legal ownership deed. Deploy anywhere. Own it forever.
         </p>
 
@@ -159,7 +159,7 @@ export default function HomePage() {
         <h3 className="text-center text-2xl sm:text-4xl font-black text-white mb-4">
           Inside The Platform: 4 Pillars of Marketing Dominance
         </h3>
-        <p className="text-center text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
+        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base bg-white/90 px-4 py-2 rounded-lg inline-block">
           Real screenshots from our actual platform. This software generated these results for our agency.
         </p>
 
@@ -167,7 +167,7 @@ export default function HomePage() {
           <div className="bg-gradient-to-br from-purple-900/40 to-black border border-purple-500/30 p-6 rounded-xl hover:border-purple-500/60 transition">
             <Search className="text-purple-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Intelligence</h4>
-            <p className="text-gray-400 text-sm mb-3">
+            <p className="text-black text-sm mb-3">
               Market research tools, predictive trend analysis, and SEO optimization to help you identify winning marketing strategies.
             </p>
             <div className="text-purple-400 text-xs font-bold">8 MODULES</div>
@@ -176,7 +176,7 @@ export default function HomePage() {
           <div className="bg-gradient-to-br from-gold-900/40 to-black border border-gold-500/30 p-6 rounded-xl hover:border-gold-500/60 transition">
             <Zap className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Fabrication</h4>
-            <p className="text-gray-400 text-sm mb-3">
+            <p className="text-black text-sm mb-3">
               Unlimited content creation engine that produces multiple variations of ads, landing pages, and marketing materials with no additional costs.
             </p>
             <div className="text-gold-400 text-xs font-bold">12 MODULES</div>
@@ -185,7 +185,7 @@ export default function HomePage() {
           <div className="bg-gradient-to-br from-red-900/40 to-black border border-red-500/30 p-6 rounded-xl hover:border-red-500/60 transition">
             <Radio className="text-red-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Distribution</h4>
-            <p className="text-gray-400 text-sm mb-3">
+            <p className="text-black text-sm mb-3">
               Multi-channel marketing automation to deploy your campaigns across email, social media, and advertising platforms all at once.
             </p>
             <div className="text-red-400 text-xs font-bold">8 MODULES</div>
@@ -194,7 +194,7 @@ export default function HomePage() {
           <div className="bg-gradient-to-br from-purple-900/40 to-black border border-purple-500/30 p-6 rounded-xl hover:border-purple-500/60 transition animate-pulse">
             <Shield className="text-purple-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Fortress</h4>
-            <p className="text-gray-400 text-sm mb-3">
+            <p className="text-black text-sm mb-3">
               Complete ownership system that lets you export your entire platform with full source code and legal documentation proving ownership.
             </p>
             <div className="text-purple-400 text-xs font-bold">4 MODULES</div>
@@ -225,7 +225,7 @@ export default function HomePage() {
         <h3 className="text-center text-2xl sm:text-4xl font-black text-gold-500 mb-4">
           Choose Your Sovereign Plan
         </h3>
-        <p className="text-center text-gray-400 mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
+        <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base bg-white/90 px-4 py-2 rounded-lg inline-block">
           All plans include unlimited generations across all 32 AI modules, full dashboard access, and priority support
         </p>
 
@@ -235,7 +235,7 @@ export default function HomePage() {
             <div className="text-3xl font-black text-white mb-1">$89</div>
             <div className="text-gray-500 text-sm mb-4">/month</div>
             <div className="text-gold-500 text-sm font-bold mb-4">or $855/year</div>
-            <p className="text-gray-400 text-sm mb-4">
+            <p className="text-black text-sm mb-4">
               Perfect for entrepreneurs building websites & apps
             </p>
             <div className="text-xs text-gray-500 mb-4">~$71/mo yearly</div>
@@ -252,7 +252,7 @@ export default function HomePage() {
             <div className="text-3xl font-black text-white mb-1">$99</div>
             <div className="text-gray-500 text-sm mb-4">/month</div>
             <div className="text-gold-500 text-sm font-bold mb-4">or $950/year</div>
-            <p className="text-gray-400 text-sm mb-4">
+            <p className="text-black text-sm mb-4">
               For content creators & video marketers
             </p>
             <div className="text-xs text-gray-500 mb-4">~$79/mo yearly</div>
@@ -272,7 +272,7 @@ export default function HomePage() {
             <div className="text-4xl font-black text-gold-500 mb-1">$149</div>
             <div className="text-gray-400 text-sm mb-4">/month</div>
             <div className="text-gold-500 text-sm font-bold mb-4">or $1,430/year</div>
-            <p className="text-gray-300 text-sm mb-4">
+            <p className="text-black text-sm mb-4">
               Growing teams & agencies. Everything included.
             </p>
             <div className="text-xs text-gray-500 mb-4">~$119/mo yearly</div>
@@ -289,7 +289,7 @@ export default function HomePage() {
             <div className="text-3xl font-black text-white mb-1">$799</div>
             <div className="text-gray-500 text-sm mb-4">/month</div>
             <div className="text-gold-500 text-sm font-bold mb-4">or $7,670/year</div>
-            <p className="text-gray-400 text-sm mb-4">
+            <p className="text-black text-sm mb-4">
               High-output businesses & serial entrepreneurs
             </p>
             <div className="text-xs text-gray-500 mb-4">~$639/mo yearly</div>
@@ -306,7 +306,7 @@ export default function HomePage() {
             <div className="text-3xl font-black text-white mb-1">$2,999</div>
             <div className="text-gray-500 text-sm mb-4">/month</div>
             <div className="text-gold-500 text-sm font-bold mb-4">or $28,790/year</div>
-            <p className="text-gray-400 text-sm mb-4">
+            <p className="text-black text-sm mb-4">
               Mid-large agencies & enterprises
             </p>
             <div className="text-xs text-gray-500 mb-4">~$2,399/mo yearly</div>
@@ -323,7 +323,7 @@ export default function HomePage() {
           <h4 className="text-2xl font-black text-gold-500 mb-6 text-center">
             🏰 Sovereign Ownership (One-Time Purchase)
           </h4>
-          <p className="text-gray-400 text-center mb-8">
+          <p className="text-black text-center mb-8 bg-white/90 px-4 py-2 rounded-lg inline-block">
             Available on ANY plan — pay once and own the asset forever
           </p>
 
@@ -331,7 +331,7 @@ export default function HomePage() {
             <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl flex flex-col">
               <div className="text-4xl font-black text-purple-500 mb-3">$499</div>
               <div className="text-white font-bold mb-3">Source Code Package</div>
-              <ul className="space-y-2 text-sm text-gray-400 mb-6">
+              <ul className="space-y-2 text-sm text-black mb-6">
                 <li>✓ Complete source code download</li>
                 <li>✓ All assets and files included</li>
                 <li>✓ Legal ownership deed document</li>
@@ -348,7 +348,7 @@ export default function HomePage() {
             <div className="bg-gradient-to-br from-gold-900/40 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
               <div className="text-4xl font-black text-gold-500 mb-3">$999</div>
               <div className="text-white font-bold mb-3">Hosted + Ownership</div>
-              <ul className="space-y-2 text-sm text-gray-300 mb-6">
+              <ul className="space-y-2 text-sm text-black mb-6">
                 <li>✓ Everything in source code package</li>
                 <li>✓ 12 months of managed hosting</li>
                 <li>✓ Custom domain configuration</li>
@@ -365,7 +365,7 @@ export default function HomePage() {
             <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl flex flex-col">
               <div className="text-4xl font-black text-red-500 mb-3">$1,999</div>
               <div className="text-white font-bold mb-3">Lifetime Enterprise</div>
-              <ul className="space-y-2 text-sm text-gray-400 mb-6">
+              <ul className="space-y-2 text-sm text-black mb-6">
                 <li>✓ Everything in hosted package</li>
                 <li>✓ Lifetime software updates</li>
                 <li>✓ Priority customer support</li>
@@ -395,7 +395,7 @@ export default function HomePage() {
             <div className="text-4xl sm:text-5xl font-black text-red-500 mb-2">
               $7,000/mo
             </div>
-            <div className="text-sm sm:text-base text-gray-400">
+            <div className="text-sm sm:text-base text-black">
               Paying per asset or monthly fees forever with no ownership
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function HomePage() {
             <div className="text-4xl sm:text-5xl font-black text-gold-500 mb-2">
               $149/mo
             </div>
-            <div className="text-sm sm:text-base text-gray-300">
+            <div className="text-sm sm:text-base text-black">
               Unlimited usage with the option to own your platform completely
             </div>
           </div>
@@ -439,7 +439,7 @@ export default function HomePage() {
           <h3 className="text-2xl sm:text-3xl font-black text-gold-500 mb-6 text-center">
             Ready to Stop Renting and Start Owning?
           </h3>
-          <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
+          <p className="text-black text-center mb-8 max-w-2xl mx-auto bg-white/90 px-4 py-2 rounded-lg">
             Join the operators who are building sovereign marketing empires. Get immediate access to all 32 modules
             and start generating unlimited marketing assets today.
           </p>
