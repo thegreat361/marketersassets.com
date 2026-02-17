@@ -145,13 +145,24 @@ export default function Dashboard() {
           </button>
           <Logo size="md" />
         </div>
-        <button
-          onClick={handleSignOut}
-          className="flex items-center gap-2 text-gray-400 hover:text-red-500 transition"
-        >
-          <LogOut size={20} />
-          <span className="text-sm hidden sm:inline">Sign Out</span>
-        </button>
+        <div className="flex items-center gap-4">
+          {profile?.is_affiliate && (
+            <button
+              onClick={() => navigate('/affiliate')}
+              className="flex items-center gap-2 text-gold-500 hover:text-gold-400 transition text-sm font-bold"
+            >
+              <Trophy size={20} />
+              <span className="hidden sm:inline">Affiliate Dashboard</span>
+            </button>
+          )}
+          <button
+            onClick={handleSignOut}
+            className="flex items-center gap-2 text-gray-400 hover:text-red-500 transition"
+          >
+            <LogOut size={20} />
+            <span className="text-sm hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
       </nav>
 
       <div className="flex h-[calc(100vh-73px)] relative">

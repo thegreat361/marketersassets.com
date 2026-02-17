@@ -7,6 +7,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import AssetVerification from './pages/AssetVerification'
 import TestAdmin from './pages/TestAdmin'
+import AffiliateDashboard from './pages/AffiliateDashboard'
 import { useAuth } from './context/AuthContext'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -48,6 +49,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Success />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/affiliate"
+          element={
+            <ProtectedRoute>
+              <AffiliateDashboard />
             </ProtectedRoute>
           }
         />
