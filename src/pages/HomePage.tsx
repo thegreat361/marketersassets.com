@@ -414,18 +414,9 @@ export default function HomePage() {
             <div className="text-4xl font-black text-gold-500 mb-6">
               $149/month
             </div>
-            <div id="warriorplus-buy-button" className="inline-block">
-              <a
-                href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gradient-to-r from-red-600 to-purple-700 hover:from-red-500 hover:to-purple-600 text-white font-black px-6 sm:px-12 lg:px-16 py-4 sm:py-6 rounded-xl uppercase tracking-wider transition text-base sm:text-xl shadow-2xl flex items-center gap-2 sm:gap-3 mx-auto"
-              >
-                <Zap className="hidden sm:block" size={28} />
-                <Zap className="sm:hidden" size={20} />
-                <span className="text-sm sm:text-base lg:text-xl">Claim Your Marketing Empire Now</span>
-                <ChevronRight className="hidden sm:block" size={28} />
-                <ChevronRight className="sm:hidden" size={20} />
+            <div className="inline-block">
+              <a href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k" target="_blank" rel="noopener noreferrer">
+                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Buy Now" />
               </a>
             </div>
             <p className="text-gray-400 text-sm mt-4">
@@ -446,25 +437,10 @@ export default function HomePage() {
           </p>
 
           <div className="text-center">
-            <div id="warriorplus-checkout-integration" className="mb-6">
-              <div className="bg-black/50 border border-gold-500/50 p-4 sm:p-6 rounded-xl inline-block">
-                <p className="text-gray-400 text-xs sm:text-sm mb-2">WarriorPlus Buy Button Integration Area</p>
-                <p className="text-gray-500 text-xs mb-4">
-                  Secure payment processing through WarriorPlus
-                </p>
-                <a
-                  href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-black px-6 sm:px-12 py-3 sm:py-4 rounded-xl uppercase tracking-wider transition flex items-center gap-2 mx-auto text-sm sm:text-base"
-                >
-                  <Shield size={20} className="sm:hidden" />
-                  <Shield size={24} className="hidden sm:block" />
-                  Secure Checkout via WarriorPlus
-                  <ChevronRight size={20} className="sm:hidden" />
-                  <ChevronRight size={24} className="hidden sm:block" />
-                </a>
-              </div>
+            <div className="mb-6 inline-block">
+              <a href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k" target="_blank" rel="noopener noreferrer">
+                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Buy Now" />
+              </a>
             </div>
 
             <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
