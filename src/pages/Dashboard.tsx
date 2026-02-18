@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone } from 'lucide-react'
+import { QRCodeCanvas } from 'qrcode.react'
 import AssetVault from '../components/AssetVault'
 import Logo from '../components/Logo'
 
@@ -12,6 +13,9 @@ export default function Dashboard() {
   const [exportLoading, setExportLoading] = useState(false)
   const [showPillarMenu, setShowPillarMenu] = useState(false)
   const [showModuleMenu, setShowModuleMenu] = useState(false)
+  const [showQR, setShowQR] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const [generatedContent, setGeneratedContent] = useState('')
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -128,6 +132,25 @@ export default function Dashboard() {
     } finally {
       setExportLoading(false)
     }
+  }
+
+  const getWhatsAppUrl = () => {
+    const text = generatedContent || "Check out this Sovereign Asset!"
+    return `https://wa.me/?text=${encodeURIComponent("🚀 Sovereign Asset Generated:\n\n" + text)}`
+  }
+
+  const piggybackWhatsApp = () => {
+    window.open(getWhatsAppUrl(), '_blank')
+  }
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(generatedContent)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  const syncToMarketplace = () => {
+    alert("📡 Syncing asset to Dubizzle/Gumtree API...\n\nPiggybacking on high-traffic organic search.")
   }
 
   const currentPillar = pillars[selectedPillar as keyof typeof pillars]
@@ -333,7 +356,115 @@ export default function Dashboard() {
               <AssetVault />
             )}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && (
+            {selectedPillar === 'distribution' && (
+              <div className="mt-8 bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white rounded-xl p-6 shadow-xl border border-blue-700 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500 opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <h2 className="text-xl font-bold flex items-center gap-2">
+                        <Zap className="text-yellow-400" size={24} />
+                        Viral Distribution Engine
+                      </h2>
+                      <p className="text-blue-200 text-sm mt-1">
+                        Zero-ad-spend growth. Piggyback on existing social infrastructure.
+                      </p>
+                    </div>
+                    {generatedContent && (
+                      <span className="bg-green-500/20 text-green-300 text-xs px-3 py-1 rounded-full border border-green-500/30">
+                        Asset Ready
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mb-4">
+                    <textarea
+                      placeholder="Generate or paste your marketing asset here..."
+                      value={generatedContent}
+                      onChange={(e) => setGeneratedContent(e.target.value)}
+                      className="w-full bg-black/50 border border-blue-500/30 rounded-lg p-4 text-white placeholder-gray-500 min-h-[120px] focus:border-blue-500 focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button
+                      onClick={piggybackWhatsApp}
+                      disabled={!generatedContent}
+                      className="group flex flex-col items-center justify-center p-4 bg-green-600 hover:bg-green-500 rounded-lg transition-all shadow-lg hover:shadow-green-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <MessageCircle size={20} />
+                        <span className="font-bold">WhatsApp Blast</span>
+                      </div>
+                      <span className="text-xs text-green-100 opacity-80 group-hover:opacity-100">
+                        Direct to Contacts/Status
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={syncToMarketplace}
+                      disabled={!generatedContent}
+                      className="group flex flex-col items-center justify-center p-4 bg-red-600 hover:bg-red-500 rounded-lg transition-all shadow-lg hover:shadow-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <Share2 size={20} />
+                        <span className="font-bold">Sync to Dubizzle</span>
+                      </div>
+                      <span className="text-xs text-red-100 opacity-80 group-hover:opacity-100">
+                        Piggyback Organic Traffic
+                      </span>
+                    </button>
+
+                    <div className="flex gap-2">
+                      <button
+                        onClick={copyToClipboard}
+                        disabled={!generatedContent}
+                        className="flex-1 flex flex-col items-center justify-center p-4 bg-gray-700 hover:bg-gray-600 rounded-lg transition-all disabled:opacity-50"
+                      >
+                        {copied ? <Check className="text-green-400" size={20} /> : <Copy size={20} />}
+                        <span className="text-xs mt-1">{copied ? "Copied" : "Copy Text"}</span>
+                      </button>
+
+                      <button
+                        onClick={() => setShowQR(!showQR)}
+                        disabled={!generatedContent}
+                        className={`flex-1 flex flex-col items-center justify-center p-4 rounded-lg transition-all disabled:opacity-50 ${showQR ? 'bg-indigo-600 ring-2 ring-indigo-400' : 'bg-gray-700 hover:bg-gray-600'}`}
+                      >
+                        <Smartphone size={20} />
+                        <span className="text-xs mt-1">Mobile QR</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {showQR && generatedContent && (
+                    <div className="mt-6 p-4 bg-white rounded-lg flex flex-col sm:flex-row items-center gap-6">
+                      <div className="bg-white p-2 rounded shadow-inner">
+                        <QRCodeCanvas
+                          value={getWhatsAppUrl()}
+                          size={120}
+                          level={"H"}
+                          includeMargin={true}
+                        />
+                      </div>
+                      <div className="text-gray-800 flex-1">
+                        <h3 className="font-bold text-lg mb-1">Scan to Blast</h3>
+                        <p className="text-sm text-gray-600 mb-2">
+                          1. Open Camera on your phone.<br/>
+                          2. Scan code.<br/>
+                          3. Instantly opens WhatsApp with your asset pre-loaded.
+                        </p>
+                        <div className="text-xs text-indigo-600 font-semibold bg-indigo-50 px-2 py-1 rounded inline-block">
+                          Perfect for posting to Status/Stories from mobile.
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
