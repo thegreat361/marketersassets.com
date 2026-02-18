@@ -411,9 +411,14 @@ export default function HomePage() {
 
         <div className="text-center mt-12">
           <div className="mb-8">
+            <div className="text-4xl font-black text-gold-500 mb-6">
+              $149/month
+            </div>
             <div id="warriorplus-buy-button" className="inline-block">
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              <a
+                href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-gradient-to-r from-red-600 to-purple-700 hover:from-red-500 hover:to-purple-600 text-white font-black px-6 sm:px-12 lg:px-16 py-4 sm:py-6 rounded-xl uppercase tracking-wider transition text-base sm:text-xl shadow-2xl flex items-center gap-2 sm:gap-3 mx-auto"
               >
                 <Zap className="hidden sm:block" size={28} />
@@ -421,7 +426,7 @@ export default function HomePage() {
                 <span className="text-sm sm:text-base lg:text-xl">Claim Your Marketing Empire Now</span>
                 <ChevronRight className="hidden sm:block" size={28} />
                 <ChevronRight className="sm:hidden" size={20} />
-              </button>
+              </a>
             </div>
             <p className="text-gray-400 text-sm mt-4">
               One-time payment. Immediate access. 30-day money-back guarantee.
@@ -447,8 +452,10 @@ export default function HomePage() {
                 <p className="text-gray-500 text-xs mb-4">
                   Secure payment processing through WarriorPlus
                 </p>
-                <button
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                <a
+                  href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-black px-6 sm:px-12 py-3 sm:py-4 rounded-xl uppercase tracking-wider transition flex items-center gap-2 mx-auto text-sm sm:text-base"
                 >
                   <Shield size={20} className="sm:hidden" />
@@ -456,7 +463,7 @@ export default function HomePage() {
                   Secure Checkout via WarriorPlus
                   <ChevronRight size={20} className="sm:hidden" />
                   <ChevronRight size={24} className="hidden sm:block" />
-                </button>
+                </a>
               </div>
             </div>
 
