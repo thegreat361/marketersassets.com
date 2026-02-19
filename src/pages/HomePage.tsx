@@ -448,12 +448,15 @@ export default function HomePage() {
             <div className="text-4xl font-black text-gold-500 mb-6">
               $149/month
             </div>
-            <div className="inline-block">
-              <a href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k" target="_blank" rel="noopener noreferrer">
-                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Get Started" />
-              </a>
-            </div>
-            <p className="text-gray-400 text-sm mt-4">
+            <a
+              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
+            >
+              Get Instant Access <ChevronRight size={22} />
+            </a>
+            <p className="text-gray-300 text-sm mt-4 font-medium">
               One-time payment. Immediate access. 30-day money-back guarantee.
             </p>
           </div>
@@ -471,13 +474,18 @@ export default function HomePage() {
           </p>
 
           <div className="text-center">
-            <div className="mb-6 inline-block">
-              <a href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k" target="_blank" rel="noopener noreferrer">
-                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Get Started" />
+            <div className="mb-6">
+              <a
+                href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
+              >
+                Get Instant Access <ChevronRight size={22} />
               </a>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-200 font-medium">
               <div className="flex items-center gap-2">
                 <Shield size={16} className="text-gold-500" />
                 <span>Secure Payment</span>
