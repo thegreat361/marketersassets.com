@@ -7,7 +7,6 @@ import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
 import AssetVault from '../components/AssetVault'
 import Logo from '../components/Logo'
-import BoltTeamsUpgrade from '../components/BoltTeamsUpgrade'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -626,8 +625,6 @@ export default function Dashboard() {
                     <p className="text-xs text-gray-400">Alternative models: nous-hermes3, mistral-nemo, or any uncensored model from Ollama library</p>
                   </div>
                 </div>
-
-                <BoltTeamsUpgrade />
 
                 <div className="mb-6">
                   <label className="block text-gold-500 font-bold mb-2">Preset Style</label>
