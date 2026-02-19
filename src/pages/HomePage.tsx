@@ -81,7 +81,7 @@ export default function HomePage() {
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
-            <div className="text-gold-500 font-black text-2xl">32</div>
+            <div className="text-gold-500 font-black text-2xl">41</div>
             <div className="text-gray-400 text-sm">AI Modules</div>
           </div>
           <div className="bg-black/50 border border-purple-500/30 px-6 py-3 rounded-lg">
@@ -153,13 +153,13 @@ export default function HomePage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 bg-black/30">
         <h3 className="text-center text-2xl sm:text-4xl font-black text-white mb-4">
-          Inside The Platform: 4 Pillars of Marketing Dominance
+          Inside The Platform: 6 Pillars of Marketing Dominance
         </h3>
         <p className="text-center text-white mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
           Real screenshots from our actual platform. This software generated these results for our agency.
         </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
             <Search className="text-gold-500 mb-4" size={40} />
             <h4 className="text-xl font-bold text-white mb-2">Intelligence</h4>
@@ -195,6 +195,24 @@ export default function HomePage() {
             </p>
             <div className="text-gold-400 text-xs font-bold">4 MODULES</div>
           </div>
+
+          <div className="bg-gradient-to-br from-red-900/30 to-black border-2 border-red-500 p-6 rounded-xl hover:border-red-400 transition">
+            <Zap className="text-red-500 mb-4" size={40} />
+            <h4 className="text-xl font-bold text-white mb-2">Uncensored AI 🔥</h4>
+            <p className="text-gray-300 text-sm mb-3">
+              No-filter text generation engine. Create savage direct response copy, controversial affiliate promos, and NSFW marketing materials without restrictions.
+            </p>
+            <div className="text-red-400 text-xs font-bold">5 MODULES</div>
+          </div>
+
+          <div className="bg-gradient-to-br from-purple-900/30 to-black border-2 border-purple-500 p-6 rounded-xl hover:border-purple-400 transition">
+            <Radio className="text-purple-500 mb-4" size={40} />
+            <h4 className="text-xl font-bold text-white mb-2">Reaction Forge 📹</h4>
+            <p className="text-gray-300 text-sm mb-3">
+              HD reaction video creator with PiP overlay. Record live reactions to any media, edit in-browser, and export sovereign MP4 files with ownership deed.
+            </p>
+            <div className="text-purple-400 text-xs font-bold">4 MODULES</div>
+          </div>
         </div>
 
         <div className="mt-12 text-center">
@@ -206,7 +224,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+        <div className="bg-gradient-to-br from-cyan-900/30 to-purple-900/30 border-2 border-cyan-500/50 p-8 rounded-2xl mb-8">
+          <h3 className="text-3xl font-black text-cyan-400 mb-4 text-center">
+            🚀 Bolt Teams Power-Ups — Now Live in Your Sovereign OS
+          </h3>
+          <p className="text-white text-center mb-8 max-w-3xl mx-auto">
+            We've integrated the latest Bolt.new Teams features directly into MarketersAssets.
+            This means your 6-pillar empire is even more secure, collaborative, and production-ready —
+            without ever leaving your sovereign dashboard.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <div className="bg-black/50 border border-cyan-500/30 p-6 rounded-xl hover:border-cyan-500 transition">
+              <h4 className="text-xl font-bold text-white mb-2">Team Templates</h4>
+              <p className="text-gray-300 text-sm">
+                Save any project as a locked foundation. Your team (or family office partners) builds from the same perfect starting point every time. Pure efficiency for scaling empires.
+              </p>
+            </div>
+
+            <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl hover:border-purple-500 transition">
+              <h4 className="text-xl font-bold text-white mb-2">Security Audit Tab</h4>
+              <p className="text-gray-300 text-sm">
+                Full Supabase-powered audit flags missing RLS, weak auth, mutable paths — fix with one click. Your sovereign exports stay hardened and compliant.
+              </p>
+            </div>
+
+            <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl hover:border-gold-500 transition">
+              <h4 className="text-xl font-bold text-white mb-2">Bring Your Own Supabase DB</h4>
+              <p className="text-gray-300 text-sm">
+                Connect existing databases instantly. Row management, CSV/JSON export, Google SSO — all inside your sovereign dashboard. Your infrastructure, fully sovereign.
+              </p>
+            </div>
+
+            <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition">
+              <h4 className="text-xl font-bold text-white mb-2">Deploy Controls</h4>
+              <p className="text-gray-300 text-sm">
+                Lock deployments to Bolt Cloud or Netlify across your entire org. You decide exactly where your sovereign code lives. Total control, zero surprises.
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center text-gray-400 text-sm">
+            These upgrades are live for all MarketersAssets users. Your empire just got stronger.
+          </div>
+        </div>
+
         <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
           <div className="text-xl sm:text-2xl font-black mb-4">
             ⚡ KEEP THE ASSETS GUARANTEE
@@ -222,7 +285,7 @@ export default function HomePage() {
           Choose Your Sovereign Plan
         </h3>
         <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
-          All plans include unlimited generations across all 32 AI modules, full dashboard access, and priority support
+          All plans include unlimited generations across all 41 AI modules, full dashboard access, and priority support
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6 mb-12 sm:mb-16">
@@ -432,7 +495,7 @@ export default function HomePage() {
             Ready to Stop Renting and Start Owning?
           </h3>
           <p className="text-black text-center mb-8 max-w-2xl mx-auto">
-            Join the operators who are building sovereign marketing empires. Get immediate access to all 32 modules
+            Join the operators who are building sovereign marketing empires. Get immediate access to all 41 modules
             and start generating unlimited marketing assets today.
           </p>
 
