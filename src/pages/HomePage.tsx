@@ -81,7 +81,7 @@ export default function HomePage() {
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
-            <div className="text-gold-500 font-black text-2xl">41</div>
+            <div className="text-gold-500 font-black text-2xl">34</div>
             <div className="text-gray-400 text-sm">AI Modules</div>
           </div>
           <div className="bg-black/50 border border-purple-500/30 px-6 py-3 rounded-lg">
@@ -285,7 +285,7 @@ export default function HomePage() {
           Choose Your Sovereign Plan
         </h3>
         <p className="text-center text-black mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base">
-          All plans include unlimited generations across all 41 AI modules, full dashboard access, and priority support
+          All plans include unlimited generations across all 34 AI modules, full dashboard access, and priority support
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6 mb-12 sm:mb-16">
@@ -495,7 +495,7 @@ export default function HomePage() {
             Ready to Stop Renting and Start Owning?
           </h3>
           <p className="text-black text-center mb-8 max-w-2xl mx-auto">
-            Join the operators who are building sovereign marketing empires. Get immediate access to all 41 modules
+            Join the operators who are building sovereign marketing empires. Get immediate access to all 34 modules
             and start generating unlimited marketing assets today.
           </p>
 
