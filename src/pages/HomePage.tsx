@@ -225,51 +225,6 @@ export default function HomePage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
-        <div className="bg-gradient-to-br from-cyan-900/30 to-purple-900/30 border-2 border-cyan-500/50 p-8 rounded-2xl mb-8">
-          <h3 className="text-3xl font-black text-cyan-400 mb-4 text-center">
-            🚀 Bolt Teams Power-Ups — Now Live in Your Sovereign OS
-          </h3>
-          <p className="text-white text-center mb-8 max-w-3xl mx-auto">
-            We've integrated the latest Bolt.new Teams features directly into MarketersAssets.
-            This means your 6-pillar empire is even more secure, collaborative, and production-ready —
-            without ever leaving your sovereign dashboard.
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-black/50 border border-cyan-500/30 p-6 rounded-xl hover:border-cyan-500 transition">
-              <h4 className="text-xl font-bold text-white mb-2">Team Templates</h4>
-              <p className="text-gray-300 text-sm">
-                Save any project as a locked foundation. Your team (or family office partners) builds from the same perfect starting point every time. Pure efficiency for scaling empires.
-              </p>
-            </div>
-
-            <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl hover:border-purple-500 transition">
-              <h4 className="text-xl font-bold text-white mb-2">Security Audit Tab</h4>
-              <p className="text-gray-300 text-sm">
-                Full Supabase-powered audit flags missing RLS, weak auth, mutable paths — fix with one click. Your sovereign exports stay hardened and compliant.
-              </p>
-            </div>
-
-            <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl hover:border-gold-500 transition">
-              <h4 className="text-xl font-bold text-white mb-2">Bring Your Own Supabase DB</h4>
-              <p className="text-gray-300 text-sm">
-                Connect existing databases instantly. Row management, CSV/JSON export, Google SSO — all inside your sovereign dashboard. Your infrastructure, fully sovereign.
-              </p>
-            </div>
-
-            <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition">
-              <h4 className="text-xl font-bold text-white mb-2">Deploy Controls</h4>
-              <p className="text-gray-300 text-sm">
-                Lock deployments to Bolt Cloud or Netlify across your entire org. You decide exactly where your sovereign code lives. Total control, zero surprises.
-              </p>
-            </div>
-          </div>
-
-          <div className="text-center text-gray-400 text-sm">
-            These upgrades are live for all MarketersAssets users. Your empire just got stronger.
-          </div>
-        </div>
-
         <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
           <div className="text-xl sm:text-2xl font-black mb-4">
             ⚡ KEEP THE ASSETS GUARANTEE
