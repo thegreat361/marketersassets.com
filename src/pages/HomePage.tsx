@@ -253,12 +253,14 @@ export default function HomePage() {
               Perfect for entrepreneurs building websites & apps
             </p>
             <div className="text-xs text-gray-500 mb-4">~$71/mo yearly</div>
-            <button
-              onClick={() => handlePurchase('app-builder')}
-              className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition"
+            <a
+              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
-            </button>
+            </a>
           </div>
 
           <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl hover:border-purple-500 transition flex flex-col">
@@ -270,12 +272,14 @@ export default function HomePage() {
               For content creators & video marketers
             </p>
             <div className="text-xs text-gray-500 mb-4">~$79/mo yearly</div>
-            <button
-              onClick={() => handlePurchase('video-creator')}
-              className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition"
+            <a
+              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
-            </button>
+            </a>
           </div>
 
           <div className="bg-gradient-to-br from-gold-900/40 to-black border-2 border-gold-500 p-6 rounded-xl relative flex flex-col">
@@ -290,12 +294,14 @@ export default function HomePage() {
               Growing teams & agencies. Everything included.
             </p>
             <div className="text-xs text-gray-500 mb-4">~$119/mo yearly</div>
-            <button
-              onClick={() => handlePurchase('professional')}
-              className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition"
+            <a
+              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
-            </button>
+            </a>
           </div>
 
           <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition flex flex-col">
@@ -307,12 +313,14 @@ export default function HomePage() {
               High-output businesses & serial entrepreneurs
             </p>
             <div className="text-xs text-gray-500 mb-4">~$639/mo yearly</div>
-            <button
-              onClick={() => handlePurchase('empire')}
-              className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition"
+            <a
+              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
-            </button>
+            </a>
           </div>
 
           <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition flex flex-col">
@@ -324,12 +332,14 @@ export default function HomePage() {
               Mid-large agencies & enterprises
             </p>
             <div className="text-xs text-gray-500 mb-4">~$2,399/mo yearly</div>
-            <button
-              onClick={() => handlePurchase('agency')}
-              className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition"
+            <a
+              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
-            </button>
+            </a>
           </div>
         </div>
 
@@ -351,12 +361,14 @@ export default function HomePage() {
                 <li>✓ Legal ownership deed document</li>
                 <li>✓ Deploy on any server forever</li>
               </ul>
-              <button
-                onClick={() => handlePurchase('sovereign-499')}
-                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition"
+              <a
+                href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
               >
                 Buy Now
-              </button>
+              </a>
             </div>
 
             <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
@@ -368,12 +380,14 @@ export default function HomePage() {
                 <li>✓ Custom domain configuration</li>
                 <li>✓ SSL security and CDN included</li>
               </ul>
-              <button
-                onClick={() => handlePurchase('sovereign-999')}
-                className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition"
+              <a
+                href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block"
               >
                 Buy Now
-              </button>
+              </a>
             </div>
 
             <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
@@ -385,12 +399,14 @@ export default function HomePage() {
                 <li>✓ Priority customer support</li>
                 <li>✓ Full migration assistance</li>
               </ul>
-              <button
-                onClick={() => handlePurchase('sovereign-1999')}
-                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition"
+              <a
+                href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
               >
                 Buy Now
-              </button>
+              </a>
             </div>
           </div>
 
