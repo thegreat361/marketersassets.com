@@ -479,7 +479,7 @@ export default function HomePage() {
             </div>
             <div className="inline-block">
               <a href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k" target="_blank" rel="noopener noreferrer">
-                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Buy Now" />
+                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Get Started" />
               </a>
             </div>
             <p className="text-gray-400 text-sm mt-4">
@@ -502,7 +502,7 @@ export default function HomePage() {
           <div className="text-center">
             <div className="mb-6 inline-block">
               <a href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k" target="_blank" rel="noopener noreferrer">
-                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Buy Now" />
+                <img src="https://warriorplus.com/o2/btn/cn200011000/xtw3k7/q6tc8j/178218" alt="Get Started" />
               </a>
             </div>
 
