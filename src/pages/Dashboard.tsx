@@ -1,12 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
 import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
 import AssetVault from '../components/AssetVault'
 import Logo from '../components/Logo'
+import ImageGeneratorPillar from '../components/pillars/ImageGeneratorPillar'
+import VoiceTTSPillar from '../components/pillars/VoiceTTSPillar'
+import VideoEditorPillar from '../components/pillars/VideoEditorPillar'
+import AdLauncherPillar from '../components/pillars/AdLauncherPillar'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -137,6 +141,50 @@ export default function Dashboard() {
         'Platinum Deed',
         'Family Office Protocol',
         'Royal Sovereign Export'
+      ]
+    },
+    imagegen: {
+      icon: Image,
+      modules: [
+        'Flux.1 Image Forge',
+        'Style Presets',
+        'Aspect Ratio Control',
+        'Seed Control',
+        'Batch Generation',
+        'Ad Creative Export'
+      ]
+    },
+    voicetts: {
+      icon: Mic,
+      modules: [
+        'XTTS-v2 Engine',
+        'Voice Cloning',
+        'Multilingual TTS',
+        'Arabic Voice Mode',
+        'Speed Control',
+        'WAV Export'
+      ]
+    },
+    videoeditor: {
+      icon: Film,
+      modules: [
+        'Caption Overlay',
+        'Trim & Cut',
+        'Background Music',
+        'Auto Captions',
+        'WebM Export',
+        'Sovereign Video Deed'
+      ]
+    },
+    adlauncher: {
+      icon: Rocket,
+      modules: [
+        'Meta Ads',
+        'Google Ads',
+        'TikTok Ads',
+        'Campaign Brief Generator',
+        'Budget Planner',
+        'Launch Tracker'
       ]
     }
   }
@@ -953,7 +1001,12 @@ export default function Dashboard() {
               </div>
             )}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && (
+            {selectedPillar === 'imagegen' && <ImageGeneratorPillar />}
+            {selectedPillar === 'voicetts' && <VoiceTTSPillar />}
+            {selectedPillar === 'videoeditor' && <VideoEditorPillar />}
+            {selectedPillar === 'adlauncher' && <AdLauncherPillar />}
+
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
