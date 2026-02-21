@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Upload } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
 import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
@@ -126,6 +126,17 @@ export default function Dashboard() {
         'PiP React Mode',
         'HD Recording Studio',
         'Sovereign Export'
+      ]
+    },
+    royal: {
+      icon: Crown,
+      modules: [
+        'Majlis Mode',
+        'Legacy Vault',
+        'Arabic & Gulf Tuning',
+        'Platinum Deed',
+        'Family Office Protocol',
+        'Royal Sovereign Export'
       ]
     }
   }
@@ -337,24 +348,32 @@ export default function Dashboard() {
           fixed lg:static top-[73px] left-0 bottom-0 z-50
           w-20 bg-black/50 border-r border-gold-500/20 flex flex-col items-center py-8 gap-6
         `}>
-          {Object.entries(pillars).map(([key, { icon: Icon }]) => (
-            <button
-              key={key}
-              onClick={() => {
-                setSelectedPillar(key)
-                setShowPillarMenu(false)
-                setShowModuleMenu(true)
-              }}
-              className={`p-4 rounded-xl transition ${
-                selectedPillar === key
-                  ? 'bg-gradient-to-br from-red-600 to-purple-600 shadow-lg'
-                  : 'bg-gray-800/50 hover:bg-gray-700/50'
-              }`}
-              title={key}
-            >
-              <Icon size={24} />
-            </button>
-          ))}
+          {Object.entries(pillars).map(([key, { icon: Icon }]) => {
+            const isRoyal = key === 'royal'
+            const isActive = selectedPillar === key
+            return (
+              <button
+                key={key}
+                onClick={() => {
+                  setSelectedPillar(key)
+                  setShowPillarMenu(false)
+                  setShowModuleMenu(true)
+                }}
+                className={`p-4 rounded-xl transition ${
+                  isActive
+                    ? isRoyal
+                      ? 'bg-gradient-to-br from-yellow-500 to-amber-600 shadow-lg shadow-yellow-500/30'
+                      : 'bg-gradient-to-br from-red-600 to-blue-700 shadow-lg'
+                    : isRoyal
+                      ? 'bg-yellow-900/30 hover:bg-yellow-800/40 border border-yellow-500/20'
+                      : 'bg-gray-800/50 hover:bg-gray-700/50'
+                }`}
+                title={key}
+              >
+                <Icon size={24} className={isRoyal && !isActive ? 'text-yellow-400' : ''} />
+              </button>
+            )
+          })}
         </aside>
 
         {/* Mobile Module Menu Overlay */}
@@ -409,33 +428,43 @@ export default function Dashboard() {
             <span>Modules</span>
           </button>
           <div className="max-w-5xl mx-auto">
-            <div className="bg-gradient-to-r from-gold-600 to-red-600 p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8">
-              <h1 className="text-2xl sm:text-3xl font-black text-black mb-2">
-                Command Center
-              </h1>
-              <div className="text-black/80 font-bold text-base sm:text-lg">
-                {profile?.is_sovereign ? '⚡ COMPLETE OWNERSHIP ACTIVE' : '🔒 Ownership Locked'}
+            <div className={`p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8 ${profile?.is_sovereign ? 'bg-gradient-to-r from-yellow-600 via-amber-500 to-yellow-600' : 'bg-gradient-to-r from-gray-700 to-gray-600'}`}>
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <h1 className="text-2xl sm:text-3xl font-black text-black mb-1">
+                    Command Center
+                  </h1>
+                  <div className="text-black/80 font-bold text-base sm:text-lg">
+                    {profile?.is_sovereign ? 'COMPLETE OWNERSHIP ACTIVE' : 'Ownership Locked'}
+                  </div>
+                </div>
+                {profile?.is_sovereign && (
+                  <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-xl">
+                    <Crown size={20} className="text-black" />
+                    <span className="text-black font-black text-sm uppercase tracking-wide">Royal Tier</span>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-              <div className="bg-black/50 border border-gold-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-black text-xs sm:text-sm mb-2">Monthly Savings</div>
-                <div className="text-2xl sm:text-3xl font-black text-gold-500">
+              <div className="bg-black/50 border border-yellow-500/30 p-4 sm:p-6 rounded-xl">
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Monthly Savings</div>
+                <div className="text-2xl sm:text-3xl font-black text-yellow-400">
                   +$6,801.00
                 </div>
               </div>
 
-              <div className="bg-black/50 border border-purple-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-black text-xs sm:text-sm mb-2">Content Capacity</div>
-                <div className="text-2xl sm:text-3xl font-black text-purple-500">
+              <div className="bg-black/50 border border-blue-500/30 p-4 sm:p-6 rounded-xl">
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Content Capacity</div>
+                <div className="text-2xl sm:text-3xl font-black text-blue-400">
                   Unlimited
                 </div>
               </div>
 
-              <div className="bg-black/50 border border-red-500/30 p-4 sm:p-6 rounded-xl">
-                <div className="text-black text-xs sm:text-sm mb-2">Ownership Status</div>
-                <div className="text-2xl sm:text-3xl font-black text-red-500">
+              <div className="bg-black/50 border border-green-500/30 p-4 sm:p-6 rounded-xl">
+                <div className="text-gray-400 text-xs sm:text-sm mb-2">Ownership Status</div>
+                <div className={`text-2xl sm:text-3xl font-black ${profile?.is_sovereign ? 'text-green-400' : 'text-red-500'}`}>
                   {profile?.is_sovereign ? 'OWNED' : 'LOCKED'}
                 </div>
               </div>
@@ -786,7 +815,145 @@ export default function Dashboard() {
               </div>
             )}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && (
+            {selectedPillar === 'royal' && (
+              <div className="space-y-6">
+                {!profile?.is_sovereign ? (
+                  <div className="bg-black/70 border-2 border-yellow-600/50 p-12 rounded-2xl text-center">
+                    <Crown size={64} className="mx-auto mb-6 text-yellow-600/50" />
+                    <h3 className="text-2xl font-bold text-yellow-600 mb-4">Royal Tier — Restricted Access</h3>
+                    <p className="text-gray-400">This tier is exclusively available to Sovereign owners.</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="bg-gradient-to-r from-yellow-900/60 via-amber-900/40 to-yellow-900/60 border-2 border-yellow-500 p-6 sm:p-8 rounded-2xl">
+                      <div className="flex items-center gap-4 mb-2">
+                        <Crown size={36} className="text-yellow-400" />
+                        <div>
+                          <h2 className="text-2xl sm:text-3xl font-black text-yellow-400 tracking-wide">ROYAL TIER UNLOCKED</h2>
+                          <p className="text-yellow-200/70 text-sm mt-1">Exclusive access — UAE Family Office & Principal Protocol</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div className="bg-black/60 border border-yellow-500/40 p-6 rounded-2xl hover:border-yellow-400/70 transition group">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="p-2 bg-yellow-500/10 rounded-lg group-hover:bg-yellow-500/20 transition">
+                            <Star size={28} className="text-yellow-400" />
+                          </div>
+                          <h3 className="text-xl font-black text-yellow-400">Majlis Mode</h3>
+                        </div>
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          Arabic-first presentation layer. Optimized layout, RTL copy engine, and Gulf-culture framing for high-trust sovereign deals.
+                        </p>
+                        <div className="space-y-2 text-xs text-gray-400">
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>RTL copy generation</div>
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>Gulf dialect tuning</div>
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>High-trust Majlis framing</div>
+                        </div>
+                        <button className="mt-6 w-full bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 hover:border-yellow-400/60 text-yellow-300 font-bold py-3 rounded-xl transition text-sm uppercase tracking-wide">
+                          Enter Majlis Mode
+                        </button>
+                      </div>
+
+                      <div className="bg-black/60 border border-yellow-500/40 p-6 rounded-2xl hover:border-yellow-400/70 transition group">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="p-2 bg-yellow-500/10 rounded-lg group-hover:bg-yellow-500/20 transition">
+                            <BookOpen size={28} className="text-yellow-400" />
+                          </div>
+                          <h3 className="text-xl font-black text-yellow-400">Legacy Vault</h3>
+                        </div>
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          Permanent encrypted asset archive. Store marketing OS modules, ownership deeds, and campaign archives for multi-generational family office use.
+                        </p>
+                        <div className="space-y-2 text-xs text-gray-400">
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>Encrypted sovereign storage</div>
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>Multi-generational access protocol</div>
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>Full audit trail</div>
+                        </div>
+                        <button className="mt-6 w-full bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 hover:border-yellow-400/60 text-yellow-300 font-bold py-3 rounded-xl transition text-sm uppercase tracking-wide">
+                          Open Legacy Vault
+                        </button>
+                      </div>
+
+                      <div className="bg-black/60 border border-yellow-500/40 p-6 rounded-2xl hover:border-yellow-400/70 transition group">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="p-2 bg-yellow-500/10 rounded-lg group-hover:bg-yellow-500/20 transition">
+                            <Gem size={28} className="text-yellow-400" />
+                          </div>
+                          <h3 className="text-xl font-black text-yellow-400">Platinum Deed</h3>
+                        </div>
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          Notarized digital ownership certificate with unique Royal ID. Platinum-tier sovereign deed with full legal documentation package.
+                        </p>
+                        <div className="bg-black/50 border border-yellow-500/20 p-4 rounded-xl font-mono text-xs text-yellow-300 space-y-1 mb-4">
+                          <div>DEED CLASS: PLATINUM-ROYAL</div>
+                          <div>OWNER: {profile.email}</div>
+                          <div>ROYAL ID: MA-ROYAL-{profile.id.slice(0, 8).toUpperCase()}</div>
+                          <div>STATUS: VERIFIED SOVEREIGN</div>
+                        </div>
+                        <button
+                          onClick={() => {
+                            const deed = `MARKETERS ASSETS — PLATINUM ROYAL DEED\n\nDEED CLASS: PLATINUM-ROYAL\nOWNER: ${profile.email}\nROYAL ID: MA-ROYAL-${profile.id.slice(0, 8).toUpperCase()}\nISSUED: ${new Date().toISOString()}\nSTATUS: VERIFIED SOVEREIGN\n\nThis certifies full sovereign ownership of the Marketers Assets AI Marketing OS platform with all Royal Tier privileges including Majlis Mode, Legacy Vault, Arabic/Gulf Tuning, and Family Office Protocol.\n\nMarketersAssets.com`
+                            navigator.clipboard.writeText(deed)
+                            alert('Platinum Deed copied to clipboard.')
+                          }}
+                          className="w-full bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 hover:border-yellow-400/60 text-yellow-300 font-bold py-3 rounded-xl transition text-sm uppercase tracking-wide"
+                        >
+                          Copy Platinum Deed
+                        </button>
+                      </div>
+
+                      <div className="bg-black/60 border border-yellow-500/40 p-6 rounded-2xl hover:border-yellow-400/70 transition group">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="p-2 bg-yellow-500/10 rounded-lg group-hover:bg-yellow-500/20 transition">
+                            <Crown size={28} className="text-yellow-400" />
+                          </div>
+                          <h3 className="text-xl font-black text-yellow-400">Arabic & Gulf Tuning</h3>
+                        </div>
+                        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+                          AI copy engine tuned for Gulf markets — UAE, KSA, Qatar, Kuwait. Leverages local cultural context, trusted tone-of-voice, and high-authority framing.
+                        </p>
+                        <div className="space-y-2 text-xs text-gray-400">
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>MSA + Gulf dialect modes</div>
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>Localized for UAE, KSA, QA, KW</div>
+                          <div className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block"></span>Authority & trust signaling</div>
+                        </div>
+                        <button className="mt-6 w-full bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/30 hover:border-yellow-400/60 text-yellow-300 font-bold py-3 rounded-xl transition text-sm uppercase tracking-wide">
+                          Activate Gulf Tuning
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-r from-yellow-900/30 to-amber-900/20 border border-yellow-500/30 p-6 rounded-2xl">
+                      <h3 className="text-lg font-black text-yellow-400 mb-4 flex items-center gap-2">
+                        <Trophy size={22} />
+                        Family Office Protocol
+                      </h3>
+                      <p className="text-gray-300 text-sm mb-4">
+                        Full-stack marketing infrastructure deployed under your family office or principal entity. Includes white-glove onboarding, sovereign asset transfer, and dedicated support channel.
+                      </p>
+                      <div className="grid sm:grid-cols-3 gap-4 text-center">
+                        <div className="bg-black/40 p-4 rounded-xl border border-yellow-500/20">
+                          <div className="text-2xl font-black text-yellow-400">34</div>
+                          <div className="text-xs text-gray-400 mt-1">AI Modules Active</div>
+                        </div>
+                        <div className="bg-black/40 p-4 rounded-xl border border-yellow-500/20">
+                          <div className="text-2xl font-black text-yellow-400">100%</div>
+                          <div className="text-xs text-gray-400 mt-1">Sovereign Ownership</div>
+                        </div>
+                        <div className="bg-black/40 p-4 rounded-xl border border-yellow-500/20">
+                          <div className="text-2xl font-black text-yellow-400">Lifetime</div>
+                          <div className="text-xs text-gray-400 mt-1">Royal Access</div>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />

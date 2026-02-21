@@ -6,9 +6,12 @@ interface Profile {
   id: string
   email: string
   is_sovereign: boolean
+  is_affiliate: boolean
   stripe_customer_id: string | null
   subscription_status: string
   total_exports: number
+  affiliate_code: string | null
+  total_commission: number
 }
 
 interface AuthContextType {
