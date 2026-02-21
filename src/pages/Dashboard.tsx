@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket, AudioLines } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
 import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
@@ -11,6 +11,7 @@ import ImageGeneratorPillar from '../components/pillars/ImageGeneratorPillar'
 import VoiceTTSPillar from '../components/pillars/VoiceTTSPillar'
 import VideoEditorPillar from '../components/pillars/VideoEditorPillar'
 import AdLauncherPillar from '../components/pillars/AdLauncherPillar'
+import SovereignVocalPillar from '../components/pillars/SovereignVocalPillar'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -185,6 +186,19 @@ export default function Dashboard() {
         'Campaign Brief Generator',
         'Budget Planner',
         'Launch Tracker'
+      ]
+    },
+    sovereignvocal: {
+      icon: AudioLines,
+      modules: [
+        'Khaleeji Voice Coaching',
+        'Fusha Arabic Mode',
+        'Clarity Analysis',
+        'Confidence Scoring',
+        'Tone Stability',
+        'XTTS-v2 Synthesis',
+        'Voice Clone Reference',
+        'Arabic Dialect Selector'
       ]
     }
   }
@@ -1005,8 +1019,9 @@ export default function Dashboard() {
             {selectedPillar === 'voicetts' && <VoiceTTSPillar />}
             {selectedPillar === 'videoeditor' && <VideoEditorPillar />}
             {selectedPillar === 'adlauncher' && <AdLauncherPillar />}
+            {selectedPillar === 'sovereignvocal' && <SovereignVocalPillar />}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && (
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
