@@ -12,6 +12,7 @@ import VoiceTTSPillar from '../components/pillars/VoiceTTSPillar'
 import VideoEditorPillar from '../components/pillars/VideoEditorPillar'
 import AdLauncherPillar from '../components/pillars/AdLauncherPillar'
 import SovereignVocalPillar from '../components/pillars/SovereignVocalPillar'
+import AdAutopilotPillar from '../components/pillars/AdAutopilotPillar'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -199,6 +200,19 @@ export default function Dashboard() {
         'XTTS-v2 Synthesis',
         'Voice Clone Reference',
         'Arabic Dialect Selector'
+      ]
+    },
+    adautopilot: {
+      icon: Zap,
+      modules: [
+        '100 Ads Batch Generation',
+        'English + Arabic Toggle',
+        'Khaleeji / Fusha Mode',
+        'Multi-Platform Scripts',
+        'Hook Generator',
+        'Voice Synthesis Ready',
+        'Wav2Lip Integration',
+        'ZIP Batch Export'
       ]
     }
   }
@@ -1020,8 +1034,9 @@ export default function Dashboard() {
             {selectedPillar === 'videoeditor' && <VideoEditorPillar />}
             {selectedPillar === 'adlauncher' && <AdLauncherPillar />}
             {selectedPillar === 'sovereignvocal' && <SovereignVocalPillar />}
+            {selectedPillar === 'adautopilot' && <AdAutopilotPillar />}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && (
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && selectedPillar !== 'adautopilot' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
