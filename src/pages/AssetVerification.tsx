@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { supabase } from '../lib/supabaseClient'
 import { CheckCircle, TrendingUp, Calendar, User, ArrowLeft } from 'lucide-react'
 
 interface Asset {
@@ -26,16 +25,19 @@ export default function AssetVerification() {
   async function loadAsset() {
     if (!assetId) return
 
-    const { data, error } = await supabase
-      .from('assets')
-      .select('*')
-      .eq('asset_id', assetId)
-      .maybeSingle()
-
-    if (data) {
-      setAsset(data)
+    try {
+      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/verify-asset?asset_id=${encodeURIComponent(assetId)}`
+      const res = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}` }
+      })
+      const json = await res.json()
+      if (json.asset) {
+        setAsset(json.asset)
+      }
+    } catch (_err) {
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   if (loading) {
