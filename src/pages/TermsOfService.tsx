@@ -73,7 +73,7 @@ export default function TermsOfService() {
                 <strong>Pricing:</strong> Service fees are listed on our website and may be updated from time to time.
               </p>
               <p>
-                <strong>Payment:</strong> All payments are processed securely through our payment processor (WarriorPlus or authorized partners).
+                <strong>Payment:</strong> All payments are processed securely through our payment processor.
               </p>
               <p>
                 <strong>Refund Policy:</strong> We offer a 30-day money-back guarantee. Even if you export code during

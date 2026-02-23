@@ -254,9 +254,7 @@ export default function HomePage() {
             </p>
             <div className="text-xs text-gray-500 mb-4">~$71/mo yearly</div>
             <a
-              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
@@ -273,9 +271,7 @@ export default function HomePage() {
             </p>
             <div className="text-xs text-gray-500 mb-4">~$79/mo yearly</div>
             <a
-              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
@@ -295,9 +291,7 @@ export default function HomePage() {
             </p>
             <div className="text-xs text-gray-500 mb-4">~$119/mo yearly</div>
             <a
-              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
@@ -314,9 +308,7 @@ export default function HomePage() {
             </p>
             <div className="text-xs text-gray-500 mb-4">~$639/mo yearly</div>
             <a
-              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
@@ -333,9 +325,7 @@ export default function HomePage() {
             </p>
             <div className="text-xs text-gray-500 mb-4">~$2,399/mo yearly</div>
             <a
-              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
             >
               Get Started
@@ -449,9 +439,7 @@ export default function HomePage() {
               $149/month
             </div>
             <a
-              href="https://warriorplus.com/o2/buy/xtw3k7/q6tc8j/hs487k"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
             >
               Get Instant Access <ChevronRight size={22} />
