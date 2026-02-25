@@ -426,6 +426,48 @@ export default function HomePage() {
               Optional: Managed hosting available for $49-$149 per month per project (includes automatic scaling, backups, and monitoring)
             </p>
           </div>
+
+          <div className="mt-10 bg-gradient-to-br from-black/60 to-red-900/20 border border-gold-500/40 p-6 sm:p-8 rounded-2xl">
+            <h3 className="text-2xl sm:text-3xl font-black text-gold-500 mb-4 text-center">
+              Ready to Stop Renting and Start Owning?
+            </h3>
+            <p className="text-white text-center mb-8 max-w-2xl mx-auto">
+              Join the operators who are building sovereign marketing empires. Get immediate access to all 34 modules and start generating unlimited marketing assets today.
+            </p>
+
+            <div className="text-center mb-6">
+              <a
+                href="#"
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
+              >
+                Get Instant Access <ChevronRight size={22} />
+              </a>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-200 font-medium mb-8">
+              <div className="flex items-center gap-2">
+                <Shield size={16} className="text-gold-500" />
+                <span>Secure Payment</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield size={16} className="text-gold-500" />
+                <span>30-Day Guarantee</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield size={16} className="text-gold-500" />
+                <span>Instant Access</span>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
+              <div className="text-xl sm:text-2xl font-black mb-4">
+                KEEP THE ASSETS GUARANTEE
+              </div>
+              <p className="text-base sm:text-lg">
+                30-day money-back guarantee. Export and keep all your code. Not satisfied? Get a full refund and keep everything you created.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="py-24 sm:py-32 mb-4">
@@ -460,53 +502,6 @@ export default function HomePage() {
           </div>
         </div>
 
-      </section>
-
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
-        <div className="bg-gradient-to-br from-purple-900/30 to-red-900/30 border border-gold-500 p-6 sm:p-8 rounded-2xl">
-          <h3 className="text-2xl sm:text-3xl font-black text-gold-500 mb-6 text-center">
-            Ready to Stop Renting and Start Owning?
-          </h3>
-          <p className="text-white text-center mb-8 max-w-2xl mx-auto">
-            Join the operators who are building sovereign marketing empires. Get immediate access to all 34 modules
-            and start generating unlimited marketing assets today.
-          </p>
-
-          <div className="text-center">
-            <div className="mb-6">
-              <a
-                href="#"
-                className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
-              >
-                Get Instant Access <ChevronRight size={22} />
-              </a>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-200 font-medium">
-              <div className="flex items-center gap-2">
-                <Shield size={16} className="text-gold-500" />
-                <span>Secure Payment</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield size={16} className="text-gold-500" />
-                <span>30-Day Guarantee</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield size={16} className="text-gold-500" />
-                <span>Instant Access</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
-            <div className="text-xl sm:text-2xl font-black mb-4">
-              ⚡ KEEP THE ASSETS GUARANTEE
-            </div>
-            <p className="text-base sm:text-lg">
-              30-day money-back guarantee. Export and keep all your code. Not satisfied? Get a full refund and keep everything you created.
-            </p>
-          </div>
-        </div>
       </section>
 
       <footer className="border-t border-gold-500/20 py-8 sm:py-12">
