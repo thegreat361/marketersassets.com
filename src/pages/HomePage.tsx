@@ -244,91 +244,85 @@ export default function HomePage() {
           All plans include unlimited generations across all 34 AI modules, full dashboard access, and priority support
         </p>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6 mb-12 sm:mb-16">
-          <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl hover:border-purple-500 transition flex flex-col">
-            <div className="text-purple-400 text-sm font-bold mb-2">APP BUILDER</div>
-            <div className="text-3xl font-black text-white mb-1">$89</div>
-            <div className="text-gray-500 text-sm mb-4">/month</div>
-            <div className="text-gold-500 text-sm font-bold mb-4">or $855/year</div>
-            <p className="text-gray-300 text-sm mb-4">
-              Perfect for entrepreneurs building websites & apps
-            </p>
-            <div className="text-xs text-gray-500 mb-4">~$71/mo yearly</div>
-            <a
-              href="#"
-              className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
-            >
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
+          {/* Starter */}
+          <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl hover:border-gold-500 transition flex flex-col">
+            <div className="text-gold-400 text-sm font-bold mb-2 tracking-widest uppercase">Starter</div>
+            <div className="text-3xl font-black text-white mb-1">$120</div>
+            <div className="text-gray-500 text-sm mb-1">USD / month</div>
+            <p className="text-gray-400 text-xs mb-4">The Creative Engine for solo architects.</p>
+            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1">
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>AI Image Generator (Ultra-HD)</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>AI Video Creator (Sovereign Engine)</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>AI Script Writer (Conversion-Optimized)</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Unlimited Ghost Protocols</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Standard Support</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>1 User Seat</li>
+            </ul>
+            <a href="#" className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
               Get Started
             </a>
           </div>
 
-          <div className="bg-black/50 border border-purple-500/30 p-6 rounded-xl hover:border-purple-500 transition flex flex-col">
-            <div className="text-purple-400 text-sm font-bold mb-2">VIDEO CREATOR</div>
-            <div className="text-3xl font-black text-white mb-1">$99</div>
-            <div className="text-gray-500 text-sm mb-4">/month</div>
-            <div className="text-gold-500 text-sm font-bold mb-4">or $950/year</div>
-            <p className="text-gray-300 text-sm mb-4">
-              For content creators & video marketers
-            </p>
-            <div className="text-xs text-gray-500 mb-4">~$79/mo yearly</div>
-            <a
-              href="#"
-              className="mt-auto w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
-            >
+          {/* Pro */}
+          <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl hover:border-gold-500 transition flex flex-col relative">
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-black tracking-widest">
+              VALUE KING
+            </div>
+            <div className="text-gold-400 text-sm font-bold mb-2 tracking-widest uppercase">Pro</div>
+            <div className="text-3xl font-black text-white mb-1">$179</div>
+            <div className="text-gray-500 text-sm mb-1">USD / month</div>
+            <p className="text-gray-400 text-xs mb-4">Full creative suite with on-site CRM integration.</p>
+            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1">
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Everything in Starter</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Built-in Sovereign CRM</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Lead Capture &amp; Pipeline Tracking</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>On-site Marketing Automation</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Priority Rendering Queue</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>1 User Seat</li>
+            </ul>
+            <a href="#" className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
               Get Started
             </a>
           </div>
 
+          {/* Elite */}
           <div className="bg-gradient-to-br from-gold-900/40 to-black border-2 border-gold-500 p-6 rounded-xl relative flex flex-col">
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gold-500 text-black px-3 py-1 rounded-full text-xs font-black">
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gold-500 text-black px-3 py-1 rounded-full text-xs font-black tracking-widest">
               MOST POPULAR
             </div>
-            <div className="text-gold-400 text-sm font-bold mb-2">PROFESSIONAL</div>
-            <div className="text-4xl font-black text-gold-500 mb-1">$149</div>
-            <div className="text-gray-400 text-sm mb-4">/month</div>
-            <div className="text-gold-500 text-sm font-bold mb-4">or $1,430/year</div>
-            <p className="text-gray-300 text-sm mb-4">
-              Growing teams & agencies. Everything included.
-            </p>
-            <div className="text-xs text-gray-500 mb-4">~$119/mo yearly</div>
-            <a
-              href="#"
-              className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block"
-            >
+            <div className="text-gold-400 text-sm font-bold mb-2 tracking-widest uppercase">Elite</div>
+            <div className="text-4xl font-black text-gold-500 mb-1">$220</div>
+            <div className="text-gray-400 text-sm mb-1">USD / month</div>
+            <p className="text-gray-400 text-xs mb-4">The complete Sovereign OS for power users.</p>
+            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1">
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Everything in Pro</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Unlimited Active Intelligence</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Predictive Content Engine</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Custom Domain Integration</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>The Vault (Anti-Spyware Security)</li>
+              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Single User (Unrestricted)</li>
+            </ul>
+            <a href="#" className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
               Get Started
             </a>
           </div>
 
+          {/* Agency */}
           <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition flex flex-col">
-            <div className="text-red-400 text-sm font-bold mb-2">EMPIRE</div>
-            <div className="text-3xl font-black text-white mb-1">$799</div>
-            <div className="text-gray-500 text-sm mb-4">/month</div>
-            <div className="text-gold-500 text-sm font-bold mb-4">or $7,670/year</div>
-            <p className="text-gray-300 text-sm mb-4">
-              High-output businesses & serial entrepreneurs
-            </p>
-            <div className="text-xs text-gray-500 mb-4">~$639/mo yearly</div>
-            <a
-              href="#"
-              className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
-            >
-              Get Started
-            </a>
-          </div>
-
-          <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition flex flex-col">
-            <div className="text-red-400 text-sm font-bold mb-2">AGENCY</div>
-            <div className="text-3xl font-black text-white mb-1">$2,999</div>
-            <div className="text-gray-500 text-sm mb-4">/month</div>
-            <div className="text-gold-500 text-sm font-bold mb-4">or $28,790/year</div>
-            <p className="text-gray-300 text-sm mb-4">
-              Mid-large agencies & enterprises
-            </p>
-            <div className="text-xs text-gray-500 mb-4">~$2,399/mo yearly</div>
-            <a
-              href="#"
-              className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
-            >
+            <div className="text-red-400 text-sm font-bold mb-2 tracking-widest uppercase">Agency</div>
+            <div className="text-3xl font-black text-white mb-1">$500</div>
+            <div className="text-gray-500 text-sm mb-1">USD / month</div>
+            <p className="text-gray-400 text-xs mb-4">Institutional scale for multi-client Houses.</p>
+            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1">
+              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Everything in Elite</li>
+              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>White-Label Sub-Accounts</li>
+              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Team Collaboration Tools</li>
+              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>API Access for Custom Builds</li>
+              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Dedicated Account Architect</li>
+              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Unlimited User Seats</li>
+            </ul>
+            <a href="#" className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
               Get Started
             </a>
           </div>
@@ -399,6 +393,35 @@ export default function HomePage() {
             <p className="text-gray-500 text-sm">
               Optional: Managed hosting available for $49-$149 per month per project (includes automatic scaling, backups, and monitoring)
             </p>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-br from-black via-red-950/20 to-black border border-gold-500/40 p-8 sm:p-12 rounded-2xl mb-16 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,170,50,0.06),transparent_60%)]" />
+          <div className="relative z-10">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-500/40" />
+              <span className="text-gold-500/60 text-xs font-black tracking-[0.3em] uppercase">Private Access</span>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-500/40" />
+            </div>
+            <h4 className="text-2xl sm:text-3xl font-black text-gold-500 mb-4 text-center tracking-wide">
+              Institutional Alignment
+            </h4>
+            <p className="text-gray-300 text-center max-w-2xl mx-auto mb-3 text-sm sm:text-base leading-relaxed">
+              For Houses seeking white-label exclusivity or regional territory rights, private partnership discussions are available upon review by the Architect.
+            </p>
+            <p className="text-gray-500 text-center text-xs sm:text-sm mb-8 max-w-xl mx-auto">
+              One territory. One House. Reviewed by invitation only.
+            </p>
+            <div className="flex justify-center">
+              <a
+                href="mailto:architect@marketersassets.com"
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-black py-4 px-10 rounded-xl uppercase tracking-wider text-sm transition-all duration-200 shadow-lg shadow-gold-900/40 hover:shadow-gold-900/60 hover:scale-105"
+              >
+                <Shield size={18} />
+                Request Alignment Review
+              </a>
+            </div>
           </div>
         </div>
 
