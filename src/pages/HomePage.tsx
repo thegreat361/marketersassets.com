@@ -428,49 +428,34 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative mb-16">
-          <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-gold-500/60 via-gold-400/20 to-gold-500/60 blur-sm" />
-          <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-br from-gold-500 via-transparent to-gold-500 opacity-30" />
-          <div className="relative bg-gradient-to-br from-[#0a0700] via-[#110d00] to-[#0a0700] border border-gold-500/70 p-10 sm:p-14 rounded-2xl overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,170,50,0.10),transparent_65%)]" />
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/80 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent" />
-            <div className="absolute top-6 left-6 w-16 h-16 border-t border-l border-gold-500/40 rounded-tl-lg" />
-            <div className="absolute top-6 right-6 w-16 h-16 border-t border-r border-gold-500/40 rounded-tr-lg" />
-            <div className="absolute bottom-6 left-6 w-16 h-16 border-b border-l border-gold-500/40 rounded-bl-lg" />
-            <div className="absolute bottom-6 right-6 w-16 h-16 border-b border-r border-gold-500/40 rounded-br-lg" />
-            <div className="relative z-10">
-              <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-500/60 to-gold-500/80" />
-                <div className="flex items-center gap-2 bg-gold-500/10 border border-gold-500/40 px-4 py-1.5 rounded-full">
-                  <div className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                  <span className="text-gold-400 text-xs font-black tracking-[0.35em] uppercase">Private Access</span>
-                  <div className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                </div>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-gold-500/60 to-gold-500/80" />
+        <div className="py-24 sm:py-32 mb-4">
+          <div className="institutional-card">
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-500/60 to-gold-500/80" />
+              <div className="flex items-center gap-2 bg-gold-500/10 border border-gold-500/40 px-4 py-1.5 rounded-full">
+                <div className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
+                <span className="text-gold-400 text-xs font-black tracking-[0.35em] uppercase">Private Access</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
               </div>
-              <h4 className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-gold-300 to-gold-600 mb-5 text-center tracking-wide drop-shadow-[0_0_30px_rgba(212,170,50,0.4)]">
-                Institutional Alignment
-              </h4>
-              <p className="text-gray-200 text-center max-w-2xl mx-auto mb-4 text-sm sm:text-base leading-relaxed">
-                For Houses seeking white-label exclusivity or regional territory rights, private partnership discussions are available upon review by the Architect.
-              </p>
-              <p className="text-gold-500/60 text-center text-xs sm:text-sm mb-10 max-w-xl mx-auto font-semibold tracking-wide uppercase">
-                One territory. One House. Reviewed by invitation only.
-              </p>
-              <div className="flex justify-center">
-                <a
-                  href="mailto:architect@marketersassets.com"
-                  className="group relative inline-flex items-center gap-3 font-black py-5 px-12 rounded-xl uppercase tracking-wider text-sm transition-all duration-300 hover:scale-105"
-                >
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 opacity-100 group-hover:opacity-90 transition-opacity" />
-                  <div className="absolute inset-0 rounded-xl shadow-[0_0_40px_rgba(212,170,50,0.5)] group-hover:shadow-[0_0_60px_rgba(212,170,50,0.7)] transition-shadow" />
-                  <div className="relative flex items-center gap-3 text-black">
-                    <Shield size={18} />
-                    Request Alignment Review
-                  </div>
-                </a>
-              </div>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-gold-500/60 to-gold-500/80" />
+            </div>
+            <h4 className="sovereign-header text-3xl sm:text-4xl font-black mb-6 text-center">
+              Institutional Alignment
+            </h4>
+            <p className="text-gray-200 text-center max-w-2xl mx-auto mb-4 text-sm sm:text-base leading-relaxed">
+              For Houses seeking white-label exclusivity or regional territory rights, private partnership discussions are available upon review by the Architect.
+            </p>
+            <p className="text-gold-500/60 text-center text-xs sm:text-sm mb-12 max-w-xl mx-auto font-semibold tracking-wide uppercase">
+              One territory. One House. Reviewed by invitation only.
+            </p>
+            <div className="flex justify-center">
+              <a
+                href="mailto:architect@marketersassets.com"
+                className="alignment-button font-black text-sm"
+              >
+                <Shield size={18} />
+                Request Alignment Review
+              </a>
             </div>
           </div>
         </div>
