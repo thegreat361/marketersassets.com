@@ -68,7 +68,7 @@ export default function HomePage() {
         <h2 className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
           One Platform. Every Tool.
           <span className="block mt-4 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-gold-500 to-yellow-400">
-            App Bundles on All Tiers.
+            App Bundles on All Plans.
           </span>
         </h2>
 
