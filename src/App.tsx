@@ -8,6 +8,7 @@ import TermsOfService from './pages/TermsOfService'
 import AssetVerification from './pages/AssetVerification'
 import TestAdmin from './pages/TestAdmin'
 import AffiliateDashboard from './pages/AffiliateDashboard'
+import AlignmentReview from './pages/AlignmentReview'
 import { useAuth } from './context/AuthContext'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -36,6 +37,7 @@ function App() {
         <Route path="/terms" element={<TermsOfService />} />
         <Route path="/verify/:assetId" element={<AssetVerification />} />
         <Route path="/test-admin" element={<TestAdmin />} />
+        <Route path="/alignment-review" element={<AlignmentReview />} />
         <Route
           path="/dashboard"
           element={
