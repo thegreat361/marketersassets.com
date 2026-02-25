@@ -1,10 +1,131 @@
-import { useState } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { useNavigate, Link } from 'react-router-dom'
 import { Search, Zap, Radio, Shield, ChevronRight } from 'lucide-react'
 import Footer from '../components/Footer'
 import Logo from '../components/Logo'
 import ClawAssistant from '../components/ClawAssistant'
+
+function InstitutionalDirective() {
+  const btnRef = useRef<HTMLAnchorElement>(null)
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const btn = btnRef.current
+    if (!btn) return
+    const rect = btn.getBoundingClientRect()
+    const cx = rect.left + rect.width / 2
+    const cy = rect.top + rect.height / 2
+    const dx = (e.clientX - cx) * 0.18
+    const dy = (e.clientY - cy) * 0.18
+    btn.style.transform = `translate(${dx}px, ${dy}px)`
+  }, [])
+
+  const handleMouseLeave = useCallback(() => {
+    const btn = btnRef.current
+    if (!btn) return
+    btn.style.transform = 'translate(0px, 0px)'
+  }, [])
+
+  return (
+    <div
+      className="relative py-32 sm:py-40 mb-4"
+      style={{ background: '#0a0a0a' }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B8860B]/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#B8860B]/30 to-transparent" />
+      </div>
+
+      <div className="max-w-3xl mx-auto px-6 sm:px-8">
+        <div
+          className="relative rounded-2xl p-10 sm:p-16 backdrop-blur-2xl"
+          style={{
+            background: 'linear-gradient(135deg, rgba(18,16,12,0.98) 0%, rgba(10,10,10,0.99) 100%)',
+            boxShadow: '0 0 0 1px rgba(184,134,11,0.25), 0 40px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(184,134,11,0.08)',
+            animation: 'borderPulse 4s ease-in-out infinite',
+          }}
+        >
+          <style>{`
+            @keyframes borderPulse {
+              0%, 100% { box-shadow: 0 0 0 1px rgba(184,134,11,0.25), 0 40px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(184,134,11,0.08); }
+              50% { box-shadow: 0 0 0 1px rgba(184,134,11,0.55), 0 40px 80px rgba(0,0,0,0.7), 0 0 40px rgba(184,134,11,0.06), inset 0 1px 0 rgba(184,134,11,0.12); }
+            }
+            .institutional-btn {
+              transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.25s ease, background 0.25s ease;
+            }
+            .institutional-btn:hover {
+              box-shadow: 0 8px 32px rgba(184,134,11,0.18), 0 2px 8px rgba(184,134,11,0.10);
+            }
+          `}</style>
+
+          <div className="flex items-center justify-center gap-4 mb-12">
+            <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(184,134,11,0.4))' }} />
+            <div className="flex items-center gap-2 px-4 py-1.5 rounded-full" style={{ background: 'rgba(184,134,11,0.06)', border: '1px solid rgba(184,134,11,0.2)' }}>
+              <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
+              <span className="text-xs font-bold tracking-[0.3em] uppercase" style={{ color: '#B8860B', fontFamily: 'sans-serif' }}>
+                By Invitation Only &bull; Year of the Family 2026
+              </span>
+              <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
+            </div>
+            <div className="h-px flex-1" style={{ background: 'linear-gradient(to left, transparent, rgba(184,134,11,0.4))' }} />
+          </div>
+
+          <h4
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-tight"
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              letterSpacing: '0.2em',
+              color: '#e8d5a3',
+              textShadow: '0 2px 24px rgba(184,134,11,0.10)',
+            }}
+          >
+            AN INSTITUTIONAL DIRECTIVE<br />
+            <span style={{ color: '#B8860B', fontSize: '0.72em', letterSpacing: '0.25em' }}>FOR THE REGION'S DISTINGUISHED HOUSES</span>
+          </h4>
+
+          <div className="w-16 h-px mx-auto mb-8" style={{ background: 'linear-gradient(to right, transparent, #B8860B, transparent)' }} />
+
+          <p className="text-center max-w-xl mx-auto mb-4 leading-relaxed text-base sm:text-lg" style={{ color: '#c8bfa8', fontFamily: '"Playfair Display", Georgia, serif', fontStyle: 'italic' }}>
+            The Al Maha Engine is a foundational asset for Houses seeking absolute digital sovereignty. For those who manage legacy across generations, we offer total white-label exclusivity and regional territory rights.
+          </p>
+          <p className="text-center max-w-lg mx-auto mb-12 text-sm tracking-widest uppercase font-semibold" style={{ color: 'rgba(184,134,11,0.5)' }}>
+            Access is restricted to Institutional Partners via private Architect Review.
+          </p>
+
+          <div className="flex justify-center">
+            <a
+              ref={btnRef}
+              href="mailto:architect@marketersassets.com"
+              className="institutional-btn inline-flex items-center gap-3 font-bold text-sm tracking-[0.18em] uppercase px-10 py-4 rounded-sm"
+              style={{
+                background: 'transparent',
+                border: '1px solid rgba(184,134,11,0.5)',
+                color: '#B8860B',
+                letterSpacing: '0.18em',
+                fontFamily: 'sans-serif',
+              }}
+              onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.08)'
+                ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.8)'
+                ;(e.currentTarget as HTMLElement).style.color = '#d4a832'
+              }}
+              onMouseOut={e => {
+                (e.currentTarget as HTMLElement).style.background = 'transparent'
+                ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.5)'
+                ;(e.currentTarget as HTMLElement).style.color = '#B8860B'
+              }}
+            >
+              <Shield size={15} />
+              Request Private Alignment Review
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function HomePage() {
   const [email, setEmail] = useState('')
@@ -470,37 +591,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="py-24 sm:py-32 mb-4">
-          <div className="institutional-card">
-            <div className="flex items-center justify-center gap-4 mb-8">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gold-500/60 to-gold-500/80" />
-              <div className="flex items-center gap-2 bg-gold-500/10 border border-gold-500/40 px-4 py-1.5 rounded-full">
-                <div className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                <span className="text-gold-400 text-xs font-black tracking-[0.35em] uppercase">Private Access</span>
-                <div className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-              </div>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-gold-500/60 to-gold-500/80" />
-            </div>
-            <h4 className="sovereign-header text-3xl sm:text-4xl font-black mb-6 text-center">
-              Institutional Alignment
-            </h4>
-            <p className="text-gray-200 text-center max-w-2xl mx-auto mb-4 text-sm sm:text-base leading-relaxed">
-              For Houses seeking white-label exclusivity or regional territory rights, private partnership discussions are available upon review by the Architect.
-            </p>
-            <p className="text-gold-500/60 text-center text-xs sm:text-sm mb-12 max-w-xl mx-auto font-semibold tracking-wide uppercase">
-              One territory. One House. Reviewed by invitation only.
-            </p>
-            <div className="flex justify-center">
-              <a
-                href="mailto:architect@marketersassets.com"
-                className="alignment-button font-black text-sm"
-              >
-                <Shield size={18} />
-                Request Alignment Review
-              </a>
-            </div>
-          </div>
-        </div>
+        <InstitutionalDirective />
 
       </section>
 
