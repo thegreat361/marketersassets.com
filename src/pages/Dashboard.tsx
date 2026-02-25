@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket, AudioLines } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket, AudioLines, Users } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
 import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
@@ -14,6 +14,7 @@ import VideoEditorPillar from '../components/pillars/VideoEditorPillar'
 import AdLauncherPillar from '../components/pillars/AdLauncherPillar'
 import SovereignVocalPillar from '../components/pillars/SovereignVocalPillar'
 import AdAutopilotPillar from '../components/pillars/AdAutopilotPillar'
+import CRMPillar from '../components/pillars/CRMPillar'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -214,6 +215,19 @@ export default function Dashboard() {
         'Voice Synthesis Ready',
         'Wav2Lip Integration',
         'ZIP Batch Export'
+      ]
+    },
+    crm: {
+      icon: Users,
+      modules: [
+        'Contact Manager',
+        'Lead Tracking',
+        'Prospect Pipeline',
+        'Client Roster',
+        'WhatsApp Direct',
+        'Email Direct',
+        'Status Funnel',
+        'Niche Tagging'
       ]
     }
   }
@@ -1036,8 +1050,9 @@ export default function Dashboard() {
             {selectedPillar === 'adlauncher' && <AdLauncherPillar />}
             {selectedPillar === 'sovereignvocal' && <SovereignVocalPillar />}
             {selectedPillar === 'adautopilot' && <AdAutopilotPillar />}
+            {selectedPillar === 'crm' && <CRMPillar />}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && selectedPillar !== 'adautopilot' && (
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && selectedPillar !== 'adautopilot' && selectedPillar !== 'crm' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
