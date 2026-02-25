@@ -66,9 +66,9 @@ export default function HomePage() {
         </div>
 
         <h2 className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
-          Stop Renting. Start Owning Assets.
-          <span className="block mt-4 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-gold-500 to-purple-600">
-            Without Paying $7K/Month in Subscription Fees
+          One Platform. Every Tool.
+          <span className="block mt-4 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-gold-500 to-yellow-400">
+            You Own It All. Forever.
           </span>
         </h2>
 
