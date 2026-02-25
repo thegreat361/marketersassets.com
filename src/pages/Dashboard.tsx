@@ -7,6 +7,7 @@ import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
 import AssetVault from '../components/AssetVault'
 import Logo from '../components/Logo'
+import ClawAssistant from '../components/ClawAssistant'
 import ImageGeneratorPillar from '../components/pillars/ImageGeneratorPillar'
 import VoiceTTSPillar from '../components/pillars/VoiceTTSPillar'
 import VideoEditorPillar from '../components/pillars/VideoEditorPillar'
@@ -1048,6 +1049,7 @@ export default function Dashboard() {
           </div>
         </main>
       </div>
+      <ClawAssistant />
     </div>
   )
 }

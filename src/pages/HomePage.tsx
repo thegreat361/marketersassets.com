@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import { Search, Zap, Radio, Shield, ChevronRight } from 'lucide-react'
 import Footer from '../components/Footer'
 import Logo from '../components/Logo'
+import ClawAssistant from '../components/ClawAssistant'
 
 export default function HomePage() {
   const [email, setEmail] = useState('')
@@ -543,6 +544,7 @@ export default function HomePage() {
         </div>
       </footer>
       <Footer />
+      <ClawAssistant />
     </div>
   )
 }
