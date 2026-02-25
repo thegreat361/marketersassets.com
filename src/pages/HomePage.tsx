@@ -414,48 +414,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="bg-red-900/20 border-2 border-red-500 p-6 sm:p-8 rounded-xl">
-            <div className="text-red-400 text-lg sm:text-xl font-bold mb-4">
-              Traditional Subscription Model
-            </div>
-            <div className="text-4xl sm:text-5xl font-black text-red-500 mb-2">
-              $7,000/mo
-            </div>
-            <div className="text-sm sm:text-base text-white">
-              Paying per asset or monthly fees forever with no ownership
-            </div>
-          </div>
-
-          <div className="bg-gold-900/20 border-2 border-gold-500 p-6 sm:p-8 rounded-xl animate-pulse">
-            <div className="text-gold-400 text-lg sm:text-xl font-bold mb-4">
-              Sovereign Professional Plan
-            </div>
-            <div className="text-4xl sm:text-5xl font-black text-gold-500 mb-2">
-              $149/mo
-            </div>
-            <div className="text-sm sm:text-base text-white">
-              Unlimited usage with the option to own your platform completely
-            </div>
-          </div>
-        </div>
-
-        <div className="text-center mt-12">
-          <div className="mb-8">
-            <div className="text-4xl font-black text-gold-500 mb-6">
-              $149/month
-            </div>
-            <a
-              href="#"
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
-            >
-              Get Instant Access <ChevronRight size={22} />
-            </a>
-            <p className="text-gray-300 text-sm mt-4 font-medium">
-              One-time payment. Immediate access. 30-day money-back guarantee.
-            </p>
-          </div>
-        </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
