@@ -225,17 +225,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
-        <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
-          <div className="text-xl sm:text-2xl font-black mb-4">
-            ⚡ KEEP THE ASSETS GUARANTEE
-          </div>
-          <p className="text-base sm:text-lg">
-            30-day money-back guarantee. Export and keep all your code. Not satisfied? Get a full refund and keep everything you created.
-          </p>
-        </div>
-      </section>
-
       <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-20">
         <h3 className="text-center text-2xl sm:text-4xl font-black text-gold-500 mb-4">
           Choose Your Sovereign Plan
@@ -503,6 +492,15 @@ export default function HomePage() {
                 <span>Instant Access</span>
               </div>
             </div>
+          </div>
+
+          <div className="mt-8 bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
+            <div className="text-xl sm:text-2xl font-black mb-4">
+              ⚡ KEEP THE ASSETS GUARANTEE
+            </div>
+            <p className="text-base sm:text-lg">
+              30-day money-back guarantee. Export and keep all your code. Not satisfied? Get a full refund and keep everything you created.
+            </p>
           </div>
         </div>
       </section>
