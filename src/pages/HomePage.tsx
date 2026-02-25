@@ -262,7 +262,7 @@ export default function HomePage() {
         <div className="mt-12 text-center">
           <div className="inline-block bg-gold-900/30 border border-gold-500 px-6 py-3 rounded-lg">
             <p className="text-gold-500 font-bold">
-              Individual results may vary. This software helped us achieve these results through consistent use.
+              Built for marketers, agencies, and media buyers who are tired of paying for 10 different tools. One platform. Everything you need. A fraction of the cost.
             </p>
           </div>
         </div>
