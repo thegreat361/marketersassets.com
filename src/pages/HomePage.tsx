@@ -72,12 +72,47 @@ export default function HomePage() {
           </span>
         </h2>
 
-        <p className="text-lg sm:text-xl text-white mb-4 max-w-3xl mx-auto">
-          This software helped us generate unlimited video sales letters, ad creatives, landing pages, and email sequences.
-          Now you can own the same system forever with no recurring subscription fees.
+        <p className="text-lg sm:text-xl text-white mb-6 max-w-4xl mx-auto leading-relaxed">
+          This system generates bulk ad scripts across Meta, TikTok, Google &amp; Snapchat — writes multilingual copy in Arabic &amp; English — clones voices, auto-captions video, builds campaigns, manages your CRM, and produces Flux-powered ad creatives. All inside one sovereign platform you own outright.
         </p>
-        <p className="text-lg text-white mb-8">
-          Export complete source code with legal ownership deed. Deploy anywhere. Own it forever.
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-6">
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Ad Autopilot</div>
+            <div className="text-white text-xs text-gray-300">100 ads in one click — 6 platforms</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Voice Forge</div>
+            <div className="text-white text-xs text-gray-300">TTS + voice cloning, 10+ languages</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Video Editor</div>
+            <div className="text-white text-xs text-gray-300">Auto captions, trim, music &amp; export</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Image Forge</div>
+            <div className="text-white text-xs text-gray-300">Flux.1 ad creatives, 6 presets</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Sovereign CRM</div>
+            <div className="text-white text-xs text-gray-300">Pipeline, leads, WhatsApp &amp; email</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Ad Launch Pad</div>
+            <div className="text-white text-xs text-gray-300">Meta, Google, TikTok campaign briefs</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Arabic Vocal AI</div>
+            <div className="text-white text-xs text-gray-300">4 Gulf dialects, pitch &amp; tone analysis</div>
+          </div>
+          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
+            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">Asset Vault</div>
+            <div className="text-white text-xs text-gray-300">Source code export + ownership deed</div>
+          </div>
+        </div>
+
+        <p className="text-base text-gray-300 mb-8 max-w-2xl mx-auto">
+          Export complete source code with legal ownership deed. Deploy anywhere. Own it forever. No recurring fees.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -85,8 +120,16 @@ export default function HomePage() {
             <div className="text-gold-500 font-black text-2xl">34</div>
             <div className="text-gray-400 text-sm">AI Modules</div>
           </div>
-          <div className="bg-black/50 border border-purple-500/30 px-6 py-3 rounded-lg">
-            <div className="text-purple-500 font-black text-2xl">∞</div>
+          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
+            <div className="text-gold-500 font-black text-2xl">7</div>
+            <div className="text-gray-400 text-sm">Core Pillars</div>
+          </div>
+          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
+            <div className="text-gold-500 font-black text-2xl">6+</div>
+            <div className="text-gray-400 text-sm">Ad Platforms</div>
+          </div>
+          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
+            <div className="text-gold-500 font-black text-2xl">∞</div>
             <div className="text-gray-400 text-sm">Generations</div>
           </div>
           <div className="bg-black/50 border border-red-500/30 px-6 py-3 rounded-lg">
