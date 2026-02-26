@@ -259,14 +259,12 @@ export default function HomePage() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-24 sm:pt-36 pb-20 sm:pb-32 text-center relative z-10">
 
-            <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-8" style={{ background: 'rgba(184,134,11,0.07)', border: '1px solid rgba(184,134,11,0.2)', boxShadow: '0 0 20px rgba(184,134,11,0.06)' }}>
+            <div className="badge-gold mb-8 reveal">
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
-              <MonoLabel style={{ color: 'rgba(184,134,11,0.9)' } as React.CSSProperties}>
-                {isArabic ? 'نظام تسويق الذكاء الاصطناعي السيادي' : 'SOVEREIGN AI MARKETING OS — AL MAHA ENGINE — RESTRICTED ACCESS'}
-              </MonoLabel>
+              {isArabic ? 'نظام تسويق الذكاء الاصطناعي السيادي' : 'SOVEREIGN AI MARKETING OS — AL MAHA ENGINE — RESTRICTED ACCESS'}
             </div>
 
-            <h1 className="text-5xl sm:text-7xl md:text-[96px] font-black text-white mb-8" style={{ lineHeight: '0.95', letterSpacing: '-0.04em' }}>
+            <h1 className="text-5xl sm:text-7xl md:text-[96px] font-black text-white mb-8 reveal reveal-delay-1" style={{ lineHeight: '0.95', letterSpacing: '-0.04em' }}>
               {isArabic ? (
                 <>منصة واحدة.<br /><span className="text-shimmer">كل الأدوات.</span></>
               ) : (
@@ -274,19 +272,19 @@ export default function HomePage() {
               )}
             </h1>
 
-            <p className="text-lg sm:text-xl mb-3 max-w-2xl mx-auto leading-relaxed" style={{ color: '#6b7280', letterSpacing: '-0.01em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-lg sm:text-xl mb-3 max-w-2xl mx-auto leading-relaxed reveal reveal-delay-2" style={{ color: '#6b7280', letterSpacing: '-0.01em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'منصة سيادية واحدة. 34 وحدة مقيدة. سند ملكية كامل. لا اشتراكات. لا إلغاء.'
                 : 'One sovereign platform. 34 restricted modules. Full ownership deed. No subscriptions. No revocation.'}
             </p>
 
-            <p className="text-sm mb-10 max-w-xl mx-auto" style={{ color: 'rgba(184,134,11,0.6)', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-sm mb-10 max-w-xl mx-auto reveal reveal-delay-3" style={{ color: 'rgba(184,134,11,0.6)', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'تمويل الدفعة الشهرية الحالية هو ما يصنع الملكية الدائمة التي تنهي الاشتراكات إلى الأبد.'
                 : 'Your current monthly bleed funds the one-time ownership that ends subscriptions forever.'}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
+            <div className="flex flex-wrap items-center justify-center gap-4 mb-16 reveal reveal-delay-4">
               <a
                 href="mailto:architect@marketersassets.com"
                 className="btn-glow inline-flex items-center gap-2 font-bold px-8 py-4 rounded-xl text-sm"
@@ -376,14 +374,16 @@ export default function HomePage() {
           </div>
         </section>
 
+        <div className="section-divider" />
+
         <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-          <div className="text-center mb-4">
-            <MonoLabel style={{ color: 'rgba(184,134,11,0.45)' } as React.CSSProperties}>{isArabic ? 'ترسانة سيادية — معاينة مقيدة' : 'SOVEREIGN ARSENAL — RESTRICTED PREVIEW'}</MonoLabel>
+          <div className="text-center mb-4 reveal">
+            <span className="eyebrow">{isArabic ? 'ترسانة سيادية — معاينة مقيدة' : 'SOVEREIGN ARSENAL — RESTRICTED PREVIEW'}</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-3 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+          <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-3 reveal reveal-delay-1" style={{ letterSpacing: '-0.04em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic ? '6 ركائز لهيمنة التسويق' : '6 Pillars of Marketing Dominance'}
           </h2>
-          <p className="text-center mb-12 max-w-xl mx-auto text-sm" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+          <p className="text-center mb-12 max-w-xl mx-auto text-sm reveal reveal-delay-2" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic ? 'متاح بالكامل بعد مراجعة المهندس. معاينة مقيدة للأعضاء المدعوين.' : 'Full access available post-Architect Review. Restricted preview for invited operators.'}
           </p>
 
@@ -496,11 +496,13 @@ export default function HomePage() {
           </div>
         </section>
 
+        <div className="section-divider" />
+
         <section className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-          <div className="text-center mb-4">
-            <MonoLabel style={{ color: 'rgba(184,134,11,0.4)' } as React.CSSProperties}>{isArabic ? 'مؤشرات الدخول' : 'ENTRY INDICATORS'}</MonoLabel>
+          <div className="text-center mb-4 reveal">
+            <span className="eyebrow">{isArabic ? 'مؤشرات الدخول' : 'ENTRY INDICATORS'}</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-4 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+          <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-4 reveal reveal-delay-1" style={{ letterSpacing: '-0.04em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic ? 'اختر درجة وصولك' : 'Choose Your Access Tier'}
           </h2>
           <p className="text-center mb-3 max-w-xl mx-auto text-sm" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
@@ -753,8 +755,10 @@ export default function HomePage() {
           <InstitutionalDirective isArabic={isArabic} />
         </section>
 
-        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16" id="auth-panel">
-          <div className="relative rounded-xl bento-card p-8 sm:p-12 max-w-md mx-auto">
+        <div className="section-divider" />
+
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16 pt-16" id="auth-panel">
+          <div className="relative rounded-xl bento-card p-8 sm:p-12 max-w-md mx-auto reveal">
             <div className="text-center mb-6">
               <MonoLabel className="text-gray-600 mb-2 block">
                 {isSignUp ? (isArabic ? 'حساب جديد' : 'CREATE ACCOUNT') : (isArabic ? 'الدخول للمنصة' : 'OPERATOR LOGIN')}
@@ -772,7 +776,7 @@ export default function HomePage() {
                 placeholder={isArabic ? 'البريد الإلكتروني' : 'Email'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.07] text-white px-4 py-3 rounded-sm focus:outline-none transition text-sm"
+                className="input-premium"
                 style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
                 required
               />
@@ -781,7 +785,7 @@ export default function HomePage() {
                 placeholder={isArabic ? 'كلمة المرور' : 'Password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.07] text-white px-4 py-3 rounded-sm focus:outline-none transition text-sm"
+                className="input-premium"
                 style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
                 required
               />
