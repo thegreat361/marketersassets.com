@@ -11,6 +11,7 @@ import AffiliateDashboard from './pages/AffiliateDashboard'
 import AlignmentReview from './pages/AlignmentReview'
 import AlignmentReviewAr from './pages/AlignmentReviewAr'
 import PlanCheckout from './pages/PlanCheckout'
+import ClawLanding from './pages/ClawLanding'
 import { useAuth } from './context/AuthContext'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -42,6 +43,7 @@ function App() {
         <Route path="/alignment-review" element={<AlignmentReview />} />
         <Route path="/alignment-review-ar" element={<AlignmentReviewAr />} />
         <Route path="/plans/:slug" element={<PlanCheckout />} />
+        <Route path="/claw" element={<ClawLanding />} />
         <Route
           path="/dashboard"
           element={
