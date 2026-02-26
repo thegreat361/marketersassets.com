@@ -17,10 +17,10 @@ function MonoLabel({ children, className = '' }: { children: React.ReactNode; cl
 
 function StatBadge({ value, label, isArabic }: { value: string; label: string; isArabic: boolean }) {
   return (
-    <div className="bento-card px-5 py-4 text-center">
-      <div className="text-3xl font-black text-white tracking-tightest">{value}</div>
-      <div className="mt-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-        <MonoLabel className="text-gray-500">{label}</MonoLabel>
+    <div className="stat-card px-5 py-5 text-center">
+      <div className="text-4xl font-black text-white mb-1" style={{ letterSpacing: '-0.04em' }}>{value}</div>
+      <div style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+        <MonoLabel style={{ color: '#4b5563' }}>{label}</MonoLabel>
       </div>
     </div>
   )
@@ -204,42 +204,46 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white" dir={isArabic ? 'rtl' : 'ltr'}>
-      <div className="dot-grid-overlay fixed inset-0 pointer-events-none z-0" />
+    <div className="min-h-screen text-white" style={{ background: '#050507' }} dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="noise-overlay" />
+      <div className="dot-grid-overlay fixed inset-0 pointer-events-none z-0" style={{ opacity: 0.4 }} />
 
       <div className="relative z-10">
 
         <div
           className="text-center py-2 px-4"
           style={{
-            background: 'rgba(184,134,11,0.06)',
-            borderBottom: '1px solid rgba(184,134,11,0.15)',
+            background: 'rgba(184,134,11,0.05)',
+            borderBottom: '1px solid rgba(184,134,11,0.12)',
             fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit',
           }}
         >
-          <span className="mono-label" style={{ color: 'rgba(184,134,11,0.8)', fontSize: 10 }}>
+          <span className="mono-label" style={{ color: 'rgba(184,134,11,0.7)', fontSize: 10 }}>
             {isArabic
               ? 'وصول خاص فقط — مراجعة التوافق من المهندس مطلوبة — ليست منصة SaaS عادية'
               : 'BY PRIVATE INVITATION ONLY — ARCHITECT REVIEW REQUIRED FOR ALIGNMENT — NOT A STANDARD SAAS PLATFORM'}
           </span>
         </div>
 
-        <nav className="border-b border-white/[0.05] bg-[#040404]/90 backdrop-blur-xl sticky top-0 z-50">
+        <nav className="border-b sticky top-0 z-50" style={{ borderColor: 'rgba(255,255,255,0.06)', background: 'rgba(5,5,7,0.85)', backdropFilter: 'blur(20px) saturate(160%)', WebkitBackdropFilter: 'blur(20px) saturate(160%)' }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
             <Logo size="lg" />
             <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full" style={{ background: 'rgba(184,134,11,0.05)', border: '1px solid rgba(184,134,11,0.12)' }}>
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full" style={{ background: 'rgba(184,134,11,0.06)', border: '1px solid rgba(184,134,11,0.14)' }}>
                 <span className="inline-block w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
                 <span className="mono-label" style={{ color: 'rgba(184,134,11,0.7)', fontSize: 10 }}>
                   {isArabic ? 'وصول خاص فقط' : 'PRIVATE ACCESS ONLY'}
                 </span>
               </div>
-              <Link to="/dashboard" className="hidden sm:flex items-center gap-2 text-gray-500 hover:text-white text-sm transition">
+              <Link to="/dashboard" className="hidden sm:flex items-center gap-2 text-gray-500 hover:text-gray-300 text-sm transition-colors">
                 {isArabic ? 'لوحة التحكم' : 'Operator Access'}
               </Link>
               <button
                 onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/[0.08] text-gray-500 text-sm hover:border-white/20 hover:text-white transition"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-500 text-sm transition-all"
+                style={{ border: '1px solid rgba(255,255,255,0.08)' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.16)'; (e.currentTarget as HTMLElement).style.color = '#d1d5db' }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.color = '' }}
               >
                 <Globe size={13} />
                 <span className="mono-label">{lang === 'en' ? 'AR' : 'EN'}</span>
@@ -249,17 +253,20 @@ export default function HomePage() {
         </nav>
 
         <section className="relative overflow-hidden">
-          <div className="spotlight-gold absolute inset-0 pointer-events-none" style={{ opacity: 0.4 }} />
-          <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-20 sm:pt-32 pb-20 sm:pb-28 text-center">
+          <div className="orb-teal orb-float" style={{ top: '-200px', left: '-200px', zIndex: 0 }} />
+          <div className="orb-amber orb-float-slow" style={{ bottom: '-100px', right: '-150px', zIndex: 0 }} />
+          <div className="spotlight-gold absolute inset-0 pointer-events-none" style={{ opacity: 0.5, zIndex: 0 }} />
 
-            <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-8" style={{ background: 'rgba(184,134,11,0.06)', border: '1px solid rgba(184,134,11,0.18)' }}>
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-24 sm:pt-36 pb-20 sm:pb-32 text-center relative z-10">
+
+            <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-8" style={{ background: 'rgba(184,134,11,0.07)', border: '1px solid rgba(184,134,11,0.2)', boxShadow: '0 0 20px rgba(184,134,11,0.06)' }}>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
-              <MonoLabel style={{ color: 'rgba(184,134,11,0.85)' } as React.CSSProperties}>
+              <MonoLabel style={{ color: 'rgba(184,134,11,0.9)' } as React.CSSProperties}>
                 {isArabic ? 'نظام تسويق الذكاء الاصطناعي السيادي' : 'SOVEREIGN AI MARKETING OS — AL MAHA ENGINE — RESTRICTED ACCESS'}
               </MonoLabel>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white leading-none mb-8 tracking-tightest">
+            <h1 className="text-5xl sm:text-7xl md:text-[96px] font-black text-white mb-8" style={{ lineHeight: '0.95', letterSpacing: '-0.04em' }}>
               {isArabic ? (
                 <>منصة واحدة.<br /><span className="text-shimmer">كل الأدوات.</span></>
               ) : (
@@ -267,37 +274,29 @@ export default function HomePage() {
               )}
             </h1>
 
-            <p className="text-base sm:text-lg mb-4 max-w-2xl mx-auto leading-relaxed" style={{ color: '#6b7280', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-lg sm:text-xl mb-3 max-w-2xl mx-auto leading-relaxed" style={{ color: '#6b7280', letterSpacing: '-0.01em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
-                ? 'منصة سيادية واحدة. 34 وحدة مقيدة. سند ملكية كامل. لا اشتراكات. لا إلغاء. للمشغلين المصممين على الخروج من إرهاق الاستئجار.'
-                : 'One sovereign platform. 34 restricted modules. Full ownership deed. No subscriptions. No revocation. For operators aligned to exit rental fatigue.'}
+                ? 'منصة سيادية واحدة. 34 وحدة مقيدة. سند ملكية كامل. لا اشتراكات. لا إلغاء.'
+                : 'One sovereign platform. 34 restricted modules. Full ownership deed. No subscriptions. No revocation.'}
             </p>
 
-            <p className="text-sm mb-2 max-w-xl mx-auto" style={{ color: 'rgba(184,134,11,0.55)', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-sm mb-10 max-w-xl mx-auto" style={{ color: 'rgba(184,134,11,0.6)', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'تمويل الدفعة الشهرية الحالية هو ما يصنع الملكية الدائمة التي تنهي الاشتراكات إلى الأبد.'
                 : 'Your current monthly bleed funds the one-time ownership that ends subscriptions forever.'}
             </p>
 
-            <div className="inline-flex items-center gap-2 mb-12 px-3 py-1 rounded-full" style={{ background: 'rgba(184,134,11,0.04)', border: '1px solid rgba(184,134,11,0.12)' }}>
-              <span className="mono-label" style={{ color: 'rgba(184,134,11,0.5)', fontSize: 9 }}>
-                {isArabic ? 'AL MAHA ENGINE — وصول مقيد' : 'AL MAHA ENGINE — RESTRICTED ACCESS'}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
+            <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
               <a
                 href="mailto:architect@marketersassets.com"
-                className="inline-flex items-center gap-2 font-black px-8 py-4 rounded-sm text-sm transition-all duration-200"
+                className="btn-glow inline-flex items-center gap-2 font-bold px-8 py-4 rounded-xl text-sm"
                 style={{
-                  background: 'rgba(184,134,11,0.08)',
-                  border: '1px solid rgba(184,134,11,0.4)',
-                  color: '#B8860B',
-                  letterSpacing: isArabic ? '0' : '0.1em',
+                  background: 'rgba(184,134,11,0.12)',
+                  border: '1px solid rgba(184,134,11,0.5)',
+                  color: '#d4a832',
+                  letterSpacing: isArabic ? '0' : '0.06em',
                   fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit',
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.14)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.7)' }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.08)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.4)' }}
               >
                 <Shield size={16} />
                 {isArabic ? 'طلب مراجعة المهندس الخاص' : 'Request Private Architect Review'}
@@ -305,10 +304,10 @@ export default function HomePage() {
               </a>
               <button
                 onClick={() => document.getElementById('auth-panel')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex items-center gap-2 border text-sm px-8 py-4 rounded-sm transition-all duration-200"
-                style={{ border: '1px solid rgba(255,255,255,0.08)', color: '#6b7280', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.15)'; (e.currentTarget as HTMLElement).style.color = '#9ca3af' }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.color = '#6b7280' }}
+                className="inline-flex items-center gap-2 text-sm px-8 py-4 rounded-xl transition-all duration-200"
+                style={{ border: '1px solid rgba(255,255,255,0.09)', color: '#6b7280', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.18)'; (e.currentTarget as HTMLElement).style.color = '#9ca3af'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.03)' }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.09)'; (e.currentTarget as HTMLElement).style.color = '#6b7280'; (e.currentTarget as HTMLElement).style.background = 'transparent' }}
               >
                 {isArabic ? 'دخول المشغل' : 'Operator Login'}
               </button>
@@ -328,6 +327,55 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="relative max-w-5xl mx-auto px-4 sm:px-8 pb-16 sm:pb-24">
+          <div className="orb-rose" style={{ top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 0 }} />
+          <div
+            className="relative product-glow rounded-2xl overflow-hidden z-10"
+            style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)' }}
+          >
+            <div className="flex items-center gap-2 px-5 py-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(0,0,0,0.3)' }}>
+              <span className="w-3 h-3 rounded-full" style={{ background: '#ef4444', opacity: 0.7 }} />
+              <span className="w-3 h-3 rounded-full" style={{ background: '#f59e0b', opacity: 0.7 }} />
+              <span className="w-3 h-3 rounded-full" style={{ background: '#10b981', opacity: 0.7 }} />
+              <div className="flex-1 mx-4">
+                <div className="mx-auto px-4 py-1 rounded-md text-xs text-center" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', color: '#4b5563', maxWidth: 260 }}>
+                  marketersassets.com/dashboard
+                </div>
+              </div>
+            </div>
+            <div className="p-6 sm:p-10 grid sm:grid-cols-3 gap-4">
+              {[
+                { icon: Zap, label: isArabic ? 'مولد الإعلانات' : 'Ad Generator', value: isArabic ? '1,247 إعلان' : '1,247 ads', color: '#f59e0b' },
+                { icon: Mic, label: isArabic ? 'الصوت السيادي' : 'Voice Engine', value: isArabic ? '99 مقطع' : '99 clips', color: '#10b981' },
+                { icon: Cpu, label: isArabic ? 'الذكاء غير المقيد' : 'Uncensored AI', value: isArabic ? 'نشط' : 'Active', color: '#14b8a6' },
+              ].map((item, i) => {
+                const Icon = item.icon
+                return (
+                  <div key={i} className="bento-card p-5 flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}15`, border: `1px solid ${item.color}25` }}>
+                      <Icon size={18} style={{ color: item.color }} />
+                    </div>
+                    <div>
+                      <div className="text-xs mb-1" style={{ color: '#4b5563' }}>{item.label}</div>
+                      <div className="text-lg font-black text-white" style={{ letterSpacing: '-0.03em' }}>{item.value}</div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+            <div className="px-6 sm:px-10 pb-8 grid grid-cols-3 gap-3">
+              {[80, 60, 92].map((w, i) => (
+                <div key={i}>
+                  <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.05)' }}>
+                    <div className="h-full rounded-full" style={{ width: `${w}%`, background: i === 0 ? '#f59e0b' : i === 1 ? '#10b981' : '#14b8a6', boxShadow: `0 0 8px ${i === 0 ? '#f59e0b' : i === 1 ? '#10b981' : '#14b8a6'}60` }} />
+                  </div>
+                  <div className="mt-1 text-right" style={{ color: '#374151', fontSize: 10 }}>{w}%</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
           <div className="text-center mb-4">
             <MonoLabel style={{ color: 'rgba(184,134,11,0.45)' } as React.CSSProperties}>{isArabic ? 'ترسانة سيادية — معاينة مقيدة' : 'SOVEREIGN ARSENAL — RESTRICTED PREVIEW'}</MonoLabel>
@@ -342,28 +390,28 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               {
-                icon: Search,
+                icon: Search, color: '#14b8a6',
                 titleEn: 'Intelligence', titleAr: 'الذكاء',
                 descEn: 'Market research, predictive trend analysis, and SEO optimization to identify winning strategies.',
                 descAr: 'أبحاث السوق وتحليل الاتجاهات التنبؤية وتحسين محركات البحث.',
                 tag: '8 MODULES',
               },
               {
-                icon: Cpu,
+                icon: Cpu, color: '#f59e0b',
                 titleEn: 'Fabrication', titleAr: 'الإنتاج',
                 descEn: 'Unlimited content creation engine producing unlimited ad variations, landing pages, and marketing materials.',
                 descAr: 'محرك إنشاء محتوى غير محدود ينتج تنويعات متعددة من الإعلانات والصفحات المقصودة.',
                 tag: '12 MODULES',
               },
               {
-                icon: Radio,
+                icon: Radio, color: '#3b82f6',
                 titleEn: 'Distribution', titleAr: 'التوزيع',
                 descEn: 'Multi-channel automation across email, social, and ad platforms simultaneously.',
                 descAr: 'أتمتة متعددة القنوات عبر البريد الإلكتروني ووسائل التواصل ومنصات الإعلانات.',
                 tag: '8 MODULES',
               },
               {
-                icon: Lock,
+                icon: Lock, color: '#B8860B',
                 titleEn: 'Fortress', titleAr: 'الحصن',
                 descEn: 'Complete ownership system. Export your entire platform with full source code and legal ownership documentation.',
                 descAr: 'نظام ملكية كامل. تصدير منصتك بالكامل مع الكود المصدري والوثائق القانونية.',
@@ -371,14 +419,14 @@ export default function HomePage() {
                 featured: true,
               },
               {
-                icon: Zap,
+                icon: Zap, color: '#ef4444',
                 titleEn: 'Uncensored AI', titleAr: 'الذكاء الاصطناعي غير المقيد',
                 descEn: 'Unrestricted direct-response engine. High-conversion copy without safety throttles.',
                 descAr: 'محرك استجابة مباشرة غير مقيد. نصوص تحويل عالية الأداء بدون قيود.',
                 tag: '5 MODULES',
               },
               {
-                icon: Mic,
+                icon: Mic, color: '#10b981',
                 titleEn: 'Reaction Forge', titleAr: 'صياغة التفاعل',
                 descEn: 'HD reaction video creator with PiP overlay. Record, edit in-browser, export sovereign MP4.',
                 descAr: 'منشئ فيديو تفاعلي بدقة عالية. سجّل وعدّل في المتصفح، صدّر بصيغة MP4.',
@@ -390,23 +438,23 @@ export default function HomePage() {
                 <div
                   key={i}
                   className="bento-card p-6 relative overflow-hidden group"
-                  style={pillar.featured ? { boxShadow: '0 0 0 1px rgba(184,134,11,0.18), 0 8px 32px rgba(0,0,0,0.4)' } : undefined}
+                  style={pillar.featured ? { border: '1px solid rgba(184,134,11,0.22)', boxShadow: '0 0 0 1px rgba(184,134,11,0.08) inset, 0 16px 48px rgba(0,0,0,0.5), 0 0 40px rgba(184,134,11,0.05)' } : undefined}
                 >
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ background: 'radial-gradient(circle at 20% 20%, rgba(184,134,11,0.05) 0%, transparent 60%)' }} />
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ background: `radial-gradient(circle at 20% 20%, ${pillar.color}0d 0%, transparent 60%)` }} />
                   <div className="relative z-10">
-                    <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mb-4 text-gray-500 group-hover:text-gray-300 transition-colors">
-                      <Icon size={16} />
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110" style={{ background: `${pillar.color}12`, border: `1px solid ${pillar.color}22` }}>
+                      <Icon size={17} style={{ color: pillar.color }} />
                     </div>
-                    <h4 className="text-base font-bold text-white mb-2 tracking-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    <h4 className="text-base font-bold text-white mb-2" style={{ letterSpacing: '-0.02em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                       {isArabic ? pillar.titleAr : pillar.titleEn}
                     </h4>
-                    <p className="text-sm mb-4 leading-relaxed" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    <p className="text-sm mb-5 leading-relaxed" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                       {isArabic ? pillar.descAr : pillar.descEn}
                     </p>
                     <div className="flex items-center justify-between">
-                      <MonoLabel className="text-gray-600">{pillar.tag}</MonoLabel>
+                      <MonoLabel style={{ color: pillar.color, opacity: 0.7 }}>{pillar.tag}</MonoLabel>
                       <span className="mono-label text-gray-700" style={{ fontSize: 9 }}>
-                        {isArabic ? 'متاح بعد المراجعة' : 'AVAILABLE POST-REVIEW'}
+                        {isArabic ? 'متاح بعد المراجعة' : 'POST-REVIEW'}
                       </span>
                     </div>
                   </div>
