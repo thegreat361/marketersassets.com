@@ -230,7 +230,9 @@ Deno.serve(async (req: Request) => {
           status: "pending",
         });
 
-        return json({ orderId: order.id, type: "one_time" });
+        const approveUrl = order.links?.find((l: any) => l.rel === "approve")?.href || "";
+
+        return json({ orderId: order.id, approveUrl, type: "one_time" });
       }
     }
 
