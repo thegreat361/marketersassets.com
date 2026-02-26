@@ -47,9 +47,9 @@ Deno.serve(async (req: Request) => {
       )
     }
 
-    if (!profile.is_sovereign) {
+    if ((profile.auth_tier_level ?? 0) < 4) {
       return new Response(
-        JSON.stringify({ error: 'Sovereign access required' }),
+        JSON.stringify({ error: 'Ownership access required' }),
         {
           status: 403,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },

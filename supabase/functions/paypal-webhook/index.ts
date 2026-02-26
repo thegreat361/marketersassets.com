@@ -7,8 +7,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Client-Info, Apikey",
 };
 
-const PAYPAL_CLIENT_ID = "AbGxElcYVpXNjDf3KgmkjLz9At4f1nkWVexwbmyglSQMhsGfiODcrzadtESGaZ6zv7gIsJAzHZu-RGJ-";
-const PAYPAL_CLIENT_SECRET = "EHgCt4iEPPPLvHZgFR-MI-9hwLiHwhzEuhs4pavqJ5oHMMV4tbF_W8T12i8xcIaVkvXVzPopUhEPtRUk";
+const PAYPAL_CLIENT_ID = Deno.env.get("PAYPAL_CLIENT_ID")!;
+const PAYPAL_CLIENT_SECRET = Deno.env.get("PAYPAL_CLIENT_SECRET")!;
 const PAYPAL_BASE_URL = "https://api-m.paypal.com";
 
 async function getAccessToken(): Promise<string> {

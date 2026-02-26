@@ -5,7 +5,7 @@ import { Shield, Users, CheckCircle, XCircle } from 'lucide-react'
 interface Profile {
   id: string
   email: string
-  is_sovereign: boolean
+  auth_tier_level: number
   subscription_status: string
   total_exports: number
   created_at: string
@@ -60,13 +60,14 @@ export default function TestAdmin() {
     }
   }
 
-  const toggleSovereignAccess = async (userId: string, currentStatus: boolean) => {
+  const toggleSovereignAccess = async (userId: string, currentLevel: number) => {
     try {
+      const newLevel = currentLevel >= 4 ? 0 : 4
       const { error } = await supabase
         .from('profiles')
         .update({
-          is_sovereign: !currentStatus,
-          subscription_status: !currentStatus ? 'active' : 'inactive'
+          auth_tier_level: newLevel,
+          subscription_status: newLevel >= 4 ? 'active' : 'inactive'
         })
         .eq('id', userId)
 
@@ -153,10 +154,10 @@ export default function TestAdmin() {
                         <td className="py-3 px-4 text-white">{profile.email}</td>
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-2">
-                            {profile.is_sovereign ? (
+                            {profile.auth_tier_level >= 4 ? (
                               <>
                                 <CheckCircle className="w-4 h-4 text-green-500" />
-                                <span className="text-green-500 font-semibold">Sovereign</span>
+                                <span className="text-green-500 font-semibold">Tier {profile.auth_tier_level}</span>
                               </>
                             ) : (
                               <>
@@ -172,14 +173,14 @@ export default function TestAdmin() {
                         </td>
                         <td className="py-3 px-4">
                           <button
-                            onClick={() => toggleSovereignAccess(profile.id, profile.is_sovereign)}
+                            onClick={() => toggleSovereignAccess(profile.id, profile.auth_tier_level)}
                             className={`px-4 py-2 rounded font-semibold transition-colors ${
-                              profile.is_sovereign
+                              profile.auth_tier_level >= 4
                                 ? 'bg-red-500/20 text-red-500 hover:bg-red-500/30 border border-red-500/50'
                                 : 'bg-gold-500/20 text-gold-500 hover:bg-gold-500/30 border border-gold-500/50'
                             }`}
                           >
-                            {profile.is_sovereign ? 'Revoke Access' : 'Grant Sovereign'}
+                            {profile.auth_tier_level >= 4 ? 'Revoke Access' : 'Grant Access'}
                           </button>
                         </td>
                       </tr>

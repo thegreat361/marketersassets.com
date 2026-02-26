@@ -5,7 +5,7 @@ import { User } from '@supabase/supabase-js'
 interface Profile {
   id: string
   email: string
-  is_sovereign: boolean
+  auth_tier_level: number
   is_affiliate: boolean
   stripe_customer_id: string | null
   subscription_status: string

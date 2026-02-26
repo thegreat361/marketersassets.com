@@ -238,8 +238,8 @@ export default function Dashboard() {
   }
 
   async function handleExport() {
-    if (!profile?.is_sovereign) {
-      alert('Sovereign access required. Upgrade to unlock export functionality.')
+    if ((profile?.auth_tier_level ?? 0) < 4) {
+      alert('Full ownership access required. Upgrade to unlock export functionality.')
       return
     }
 
@@ -331,7 +331,7 @@ export default function Dashboard() {
       const data = await res.json()
       setUncensoredOutput(data.message.content)
     } catch (err: any) {
-      setUncensoredOutput(`⚠️ LOCAL OLLAMA NOT DETECTED\n\nThis module requires Ollama running locally for 100% sovereign, personal AI generation.\n\nSetup (2 minutes):\n1. Install Ollama: https://ollama.com\n2. Run in terminal: ollama run dolphin-llama3\n3. Return here and generate\n\nError: ${err.message}`)
+      setUncensoredOutput('CONNECTION_PENDING')
     } finally {
       setIsGenerating(false)
     }
@@ -519,17 +519,17 @@ export default function Dashboard() {
             <span>Modules</span>
           </button>
           <div className="max-w-5xl mx-auto">
-            <div className={`p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8 ${profile?.is_sovereign ? 'bg-gradient-to-r from-yellow-600 via-amber-500 to-yellow-600' : 'bg-gradient-to-r from-gray-700 to-gray-600'}`}>
+            <div className={`p-4 sm:p-6 rounded-2xl mb-6 sm:mb-8 ${(profile?.auth_tier_level ?? 0) >= 4 ? 'bg-gradient-to-r from-yellow-600 via-amber-500 to-yellow-600' : 'bg-gradient-to-r from-gray-700 to-gray-600'}`}>
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-black text-black mb-1">
                     Command Center
                   </h1>
                   <div className="text-black/80 font-bold text-base sm:text-lg">
-                    {profile?.is_sovereign ? 'COMPLETE OWNERSHIP ACTIVE' : 'Ownership Locked'}
+                    {(profile?.auth_tier_level ?? 0) >= 4 ? 'COMPLETE OWNERSHIP ACTIVE' : 'Ownership Locked'}
                   </div>
                 </div>
-                {profile?.is_sovereign && (
+                {(profile?.auth_tier_level ?? 0) >= 4 && (
                   <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-xl">
                     <Crown size={20} className="text-black" />
                     <span className="text-black font-black text-sm uppercase tracking-wide">Royal Tier</span>
@@ -555,8 +555,8 @@ export default function Dashboard() {
 
               <div className="bg-black/50 border border-green-500/30 p-4 sm:p-6 rounded-xl">
                 <div className="text-gray-400 text-xs sm:text-sm mb-2">Ownership Status</div>
-                <div className={`text-2xl sm:text-3xl font-black ${profile?.is_sovereign ? 'text-green-400' : 'text-red-500'}`}>
-                  {profile?.is_sovereign ? 'OWNED' : 'LOCKED'}
+                <div className={`text-2xl sm:text-3xl font-black ${(profile?.auth_tier_level ?? 0) >= 4 ? 'text-green-400' : 'text-red-500'}`}>
+                  {(profile?.auth_tier_level ?? 0) >= 4 ? 'OWNED' : 'LOCKED'}
                 </div>
               </div>
             </div>
@@ -567,7 +567,7 @@ export default function Dashboard() {
                   🏰 Sovereign Export Terminal
                 </h2>
 
-                {profile?.is_sovereign ? (
+                {(profile?.auth_tier_level ?? 0) >= 4 ? (
                   <>
                     <div className="bg-black p-4 sm:p-6 rounded-xl mb-4 sm:mb-6 font-mono text-xs sm:text-sm text-green-500 space-y-2">
                       <div>&gt; Initiating ownership export...</div>
@@ -778,7 +778,26 @@ export default function Dashboard() {
                   {isGenerating ? 'Generating Savage Copy...' : 'UNLEASH UNCENSORED 🔥'}
                 </button>
 
-                {uncensoredOutput && (
+                {uncensoredOutput === 'CONNECTION_PENDING' ? (
+                  <div className="mt-10 p-8 bg-black/80 border border-gold-500/30 rounded-2xl flex flex-col items-center text-center gap-4">
+                    <div className="w-3 h-3 rounded-full bg-gold-500 animate-pulse" />
+                    <h3 className="text-xl font-black text-gold-400 uppercase tracking-widest">Connection Pending</h3>
+                    <p className="text-gray-400 text-sm max-w-sm">
+                      Local engine not detected. Start Ollama to activate the uncensored forge.
+                    </p>
+                    <div className="bg-black border border-gold-500/20 rounded-xl px-6 py-4 font-mono text-sm text-gray-300 text-left w-full max-w-sm">
+                      <span className="text-gold-400">$</span> ollama run dolphin-llama3
+                    </div>
+                    <a
+                      href="https://ollama.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gold-500 hover:text-gold-400 text-xs underline underline-offset-4"
+                    >
+                      Get Ollama
+                    </a>
+                  </div>
+                ) : uncensoredOutput ? (
                   <div className="mt-10 p-6 bg-black/60 border border-cyan-500/30 rounded-2xl">
                     <h3 className="text-xl font-bold mb-4 uppercase text-cyan-400">Generated Output</h3>
                     <pre className="whitespace-pre-wrap font-mono text-base leading-relaxed text-white">{uncensoredOutput}</pre>
@@ -796,16 +815,16 @@ export default function Dashboard() {
                         }}
                         className="bg-green-600 hover:bg-green-500 px-8 py-4 rounded-xl font-black"
                       >
-                        Blast to WhatsApp 📡
+                        Blast to WhatsApp
                       </button>
-                      {profile?.is_sovereign && (
+                      {(profile?.auth_tier_level ?? 0) >= 4 && (
                         <button className="bg-gold-600 hover:bg-gold-500 px-8 py-4 rounded-xl font-black">
-                          Add to Sovereign Export
+                          Add to Export
                         </button>
                       )}
                     </div>
                   </div>
-                )}
+                ) : null}
               </div>
             )}
 
@@ -908,7 +927,7 @@ export default function Dashboard() {
 
             {selectedPillar === 'royal' && (
               <div className="space-y-6">
-                {!profile?.is_sovereign ? (
+                {(profile?.auth_tier_level ?? 0) < 4 ? (
                   <div className="bg-black/70 border-2 border-yellow-600/50 p-12 rounded-2xl text-center">
                     <Crown size={64} className="mx-auto mb-6 text-yellow-600/50" />
                     <h3 className="text-2xl font-bold text-yellow-600 mb-4">Royal Tier — Restricted Access</h3>
