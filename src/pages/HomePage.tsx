@@ -1,11 +1,15 @@
 import { useState, useRef, useCallback } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { useNavigate, Link } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, ChevronRight, Globe } from 'lucide-react'
+import {
+  Search, Zap, Radio, Shield, ChevronRight, Globe,
+  BarChart2, Cpu, Layers, Lock, Mic, Users
+} from 'lucide-react'
 import Footer from '../components/Footer'
 import Logo from '../components/Logo'
 import ClawAssistant from '../components/ClawAssistant'
 import PayPalButton from '../components/PayPalButton'
+import AssetMarquee from '../components/AssetMarquee'
 import { useLanguage } from '../context/LanguageContext'
 
 function PlanButton({ to, children, color = 'gold' }: { to: string; children: React.ReactNode; color?: 'gold' | 'red' }) {
@@ -15,7 +19,7 @@ function PlanButton({ to, children, color = 'gold' }: { to: string; children: Re
   return (
     <Link
       to={to}
-      className={`block w-full py-3 px-6 rounded-lg font-black text-center text-sm transition tracking-wide ${base}`}
+      className={`block w-full py-3 px-6 rounded-xl font-black text-center text-sm transition tracking-wide ${base}`}
     >
       {children}
     </Link>
@@ -24,15 +28,30 @@ function PlanButton({ to, children, color = 'gold' }: { to: string; children: Re
 
 function CardButton({ href, children, color = 'gold' }: { href: string; children: React.ReactNode; color?: 'gold' | 'red' }) {
   const borderClass = color === 'red'
-    ? 'border-red-500/50 text-red-400 hover:border-red-500'
-    : 'border-gold-500/50 text-gold-400 hover:border-gold-500'
+    ? 'border-red-500/40 text-red-400 hover:border-red-500/80'
+    : 'border-gold-500/40 text-gold-400 hover:border-gold-500/80'
   return (
     <a
       href={href}
-      className={`block w-full py-3 px-6 rounded-lg bg-black border ${borderClass} font-bold text-center text-sm hover:bg-black/80 transition tracking-wide`}
+      className={`block w-full py-3 px-6 rounded-xl bg-transparent border ${borderClass} font-bold text-center text-sm transition tracking-wide`}
     >
       {children}
     </a>
+  )
+}
+
+function MonoLabel({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return <span className={`mono-label ${className}`}>{children}</span>
+}
+
+function StatBadge({ value, label, isArabic }: { value: string; label: string; isArabic: boolean }) {
+  return (
+    <div className="bento-card px-5 py-4 text-center">
+      <div className="text-3xl font-black text-white tracking-tightest">{value}</div>
+      <div className="mt-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+        <MonoLabel className="text-silver-400">{label}</MonoLabel>
+      </div>
+    </div>
   )
 }
 
@@ -64,12 +83,13 @@ function InstitutionalDirective({ isArabic }: { isArabic: boolean }) {
       onMouseLeave={handleMouseLeave}
       dir={isArabic ? 'rtl' : 'ltr'}
     >
+      <div className="dot-grid-overlay absolute inset-0" />
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#B8860B]/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#B8860B]/30 to-transparent" />
       </div>
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8">
+      <div className="max-w-3xl mx-auto px-6 sm:px-8 relative z-10">
         <div
           className="relative rounded-2xl p-10 sm:p-16 backdrop-blur-2xl"
           style={{
@@ -95,7 +115,7 @@ function InstitutionalDirective({ isArabic }: { isArabic: boolean }) {
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(184,134,11,0.4))' }} />
             <div className="flex items-center gap-2 px-4 py-1.5 rounded-full" style={{ background: 'rgba(184,134,11,0.06)', border: '1px solid rgba(184,134,11,0.2)' }}>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
-              <span className="text-xs font-bold tracking-[0.3em] uppercase" style={{ color: '#B8860B', fontFamily: 'sans-serif' }}>
+              <span className="mono-label" style={{ color: '#B8860B' }}>
                 By Invitation Only &bull; Year of the Family 2026
               </span>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
@@ -105,112 +125,52 @@ function InstitutionalDirective({ isArabic }: { isArabic: boolean }) {
 
           {isArabic ? (
             <>
-              <h4
-                className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-tight"
-                style={{
-                  fontFamily: '"Tajawal", sans-serif',
-                  letterSpacing: '0.05em',
-                  color: '#e8d5a3',
-                  textShadow: '0 2px 24px rgba(184,134,11,0.10)',
-                }}
-              >
-                التوافق المؤسسي
-                <br />
+              <h4 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-tight"
+                style={{ fontFamily: '"Tajawal", sans-serif', letterSpacing: '-0.02em', color: '#e8d5a3', textShadow: '0 2px 24px rgba(184,134,11,0.10)' }}>
+                التوافق المؤسسي<br />
                 <span style={{ color: '#B8860B', fontSize: '0.72em' }}>للبيوت المرموقة في المنطقة</span>
               </h4>
-
               <div className="w-16 h-px mx-auto mb-8" style={{ background: 'linear-gradient(to right, transparent, #B8860B, transparent)' }} />
-
-              <p
-                className="text-center max-w-xl mx-auto mb-4 leading-relaxed text-base sm:text-lg"
-                style={{ color: '#c8bfa8', fontFamily: '"Tajawal", sans-serif', fontStyle: 'normal' }}
-              >
-                للمؤسسات العائلية والعائلات المرموقة في الإمارات، نقدم بنية تحتية للحوكمة الذكية الخاصة. ملكية كاملة للكود المصدري، نشر خاص، لا تبعية لمنصات أجنبية. مصممة لحفظ البيانات عبر الأجيال والسيادة الرقمية الإقليمية. الوصول حصرياً بمراجعة المهندس المعماري.
+              <p className="text-center max-w-xl mx-auto mb-4 leading-relaxed text-base sm:text-lg" style={{ color: '#c8bfa8', fontFamily: '"Tajawal", sans-serif' }}>
+                للمؤسسات العائلية والعائلات المرموقة في الإمارات، نقدم بنية تحتية للحوكمة الذكية الخاصة. ملكية كاملة للكود المصدري، نشر خاص، لا تبعية لمنصات أجنبية.
               </p>
               <p className="text-center max-w-lg mx-auto mb-12 text-sm tracking-widest uppercase font-semibold" style={{ color: 'rgba(184,134,11,0.5)', fontFamily: '"Tajawal", sans-serif' }}>
                 الوصول مقتصر على الشركاء المؤسسيين عبر مراجعة المهندس الخاص.
               </p>
-
               <div className="flex justify-center">
-                <a
-                  ref={btnRef}
-                  href="/alignment-review-ar"
-                  className="institutional-btn inline-flex items-center gap-3 font-bold text-sm tracking-[0.1em] px-10 py-4 rounded-sm"
-                  style={{
-                    background: 'transparent',
-                    border: '1px solid rgba(184,134,11,0.5)',
-                    color: '#B8860B',
-                    fontFamily: '"Tajawal", sans-serif',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.08)'
-                    ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.8)'
-                    ;(e.currentTarget as HTMLElement).style.color = '#d4a832'
-                  }}
-                  onMouseOut={e => {
-                    (e.currentTarget as HTMLElement).style.background = 'transparent'
-                    ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.5)'
-                    ;(e.currentTarget as HTMLElement).style.color = '#B8860B'
-                  }}
-                >
-                  <Shield size={15} />
-                  طلب مراجعة التوافق الخاص
+                <a ref={btnRef} href="/alignment-review-ar"
+                  className="institutional-btn inline-flex items-center gap-3 font-bold text-sm px-10 py-4 rounded-sm"
+                  style={{ background: 'transparent', border: '1px solid rgba(184,134,11,0.5)', color: '#B8860B', fontFamily: '"Tajawal", sans-serif' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.08)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.8)'; (e.currentTarget as HTMLElement).style.color = '#d4a832' }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.5)'; (e.currentTarget as HTMLElement).style.color = '#B8860B' }}>
+                  <Shield size={15} />طلب مراجعة التوافق الخاص
                 </a>
               </div>
-
               <p className="text-center mt-8 text-sm font-bold" style={{ color: 'rgba(184,134,11,0.6)', fontFamily: '"Tajawal", sans-serif' }}>
-                تفعيل واحد. بيت واحد. إلى الأبد. 🦌🇦🇪
+                تفعيل واحد. بيت واحد. إلى الأبد.
               </p>
             </>
           ) : (
             <>
-              <h4
-                className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-tight"
-                style={{
-                  fontFamily: '"Playfair Display", Georgia, serif',
-                  letterSpacing: '0.2em',
-                  color: '#e8d5a3',
-                  textShadow: '0 2px 24px rgba(184,134,11,0.10)',
-                }}
-              >
+              <h4 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-tight"
+                style={{ fontFamily: '"Playfair Display", Georgia, serif', letterSpacing: '0.12em', color: '#e8d5a3', textShadow: '0 2px 24px rgba(184,134,11,0.10)' }}>
                 AN INSTITUTIONAL DIRECTIVE<br />
-                <span style={{ color: '#B8860B', fontSize: '0.72em', letterSpacing: '0.25em' }}>FOR THE REGION'S DISTINGUISHED HOUSES</span>
+                <span style={{ color: '#B8860B', fontSize: '0.72em', letterSpacing: '0.2em' }}>FOR THE REGION'S DISTINGUISHED HOUSES</span>
               </h4>
-
               <div className="w-16 h-px mx-auto mb-8" style={{ background: 'linear-gradient(to right, transparent, #B8860B, transparent)' }} />
-
               <p className="text-center max-w-xl mx-auto mb-4 leading-relaxed text-base sm:text-lg" style={{ color: '#c8bfa8', fontFamily: '"Playfair Display", Georgia, serif', fontStyle: 'italic' }}>
                 The Al Maha Engine is a foundational asset for Houses seeking absolute digital sovereignty. For those who manage legacy across generations, we offer total white-label exclusivity and regional territory rights.
               </p>
-              <p className="text-center max-w-lg mx-auto mb-12 text-sm tracking-widest uppercase font-semibold" style={{ color: 'rgba(184,134,11,0.5)' }}>
+              <p className="text-center max-w-lg mx-auto mb-12 mono-label" style={{ color: 'rgba(184,134,11,0.5)' }}>
                 Access is restricted to Institutional Partners via private Architect Review.
               </p>
-
               <div className="flex justify-center">
-                <a
-                  ref={btnRef}
-                  href="mailto:architect@marketersassets.com"
+                <a ref={btnRef} href="mailto:architect@marketersassets.com"
                   className="institutional-btn inline-flex items-center gap-3 font-bold text-sm tracking-[0.18em] uppercase px-10 py-4 rounded-sm"
-                  style={{
-                    background: 'transparent',
-                    border: '1px solid rgba(184,134,11,0.5)',
-                    color: '#B8860B',
-                    letterSpacing: '0.18em',
-                    fontFamily: 'sans-serif',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.08)'
-                    ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.8)'
-                    ;(e.currentTarget as HTMLElement).style.color = '#d4a832'
-                  }}
-                  onMouseOut={e => {
-                    (e.currentTarget as HTMLElement).style.background = 'transparent'
-                    ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.5)'
-                    ;(e.currentTarget as HTMLElement).style.color = '#B8860B'
-                  }}
-                >
-                  <Shield size={15} />
-                  Request Private Alignment Review
+                  style={{ background: 'transparent', border: '1px solid rgba(184,134,11,0.5)', color: '#B8860B', letterSpacing: '0.18em' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.08)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.8)'; (e.currentTarget as HTMLElement).style.color = '#d4a832' }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.5)'; (e.currentTarget as HTMLElement).style.color = '#B8860B' }}>
+                  <Shield size={15} />Request Private Alignment Review
                 </a>
               </div>
             </>
@@ -234,7 +194,6 @@ export default function HomePage() {
     e.preventDefault()
     setLoading(true)
     setError('')
-
     try {
       if (isSignUp) {
         const { error } = await supabase.auth.signUp({ email, password })
@@ -253,700 +212,639 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900/20 to-red-900/20">
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-black px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold tracking-wider animate-pulse max-w-[90vw] text-center z-10">
-        {isArabic
-          ? 'تنبيه: للمسوقين وأصحاب الوكالات الذين يرفضون استئجار أعمالهم'
-          : 'Attention: Affiliates, Media Buyers & Agency Owners Tired of Renting Their Business'}
-      </div>
+    <div className="min-h-screen bg-[#050505] text-white" dir={isArabic ? 'rtl' : 'ltr'}>
+      <div className="dot-grid-overlay fixed inset-0 pointer-events-none z-0" />
 
-      <nav className="pt-20 pb-8 px-4 sm:px-8 border-b border-gold-500/20">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Logo size="lg" />
-          <button
-            onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gold-500/40 text-gold-400 text-sm font-bold hover:border-gold-500 hover:text-gold-300 transition"
-            style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
-          >
-            <Globe size={15} />
-            {lang === 'en' ? 'العربية' : 'English'}
-          </button>
-        </div>
-      </nav>
+      <div className="relative z-10">
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 text-center" dir={isArabic ? 'rtl' : 'ltr'}>
-        <div className="inline-block bg-gray-800/50 border border-gold-500/50 px-6 py-2 mb-8 text-gold-400 text-sm font-bold tracking-wider">
-          {isArabic ? 'نظام تسويق الذكاء الاصطناعي السيادي' : 'SOVEREIGN AI MARKETING OS'}
+        <div className="bg-gold-500 text-black px-4 py-2.5 text-center">
+          <MonoLabel>{isArabic ? 'تنبيه: للمسوقين وأصحاب الوكالات الذين يرفضون استئجار أعمالهم' : 'Attention: Affiliates, Media Buyers & Agency Owners Tired of Renting Their Business'}</MonoLabel>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 leading-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic ? 'منصة واحدة. كل الأدوات.' : 'One Platform. Every Tool.'}
-          <span className="block mt-4 text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-gold-500 to-yellow-400">
-            {isArabic ? 'حزم التطبيقات في جميع الخطط.' : 'App Bundles on All Plans.'}
-          </span>
-        </h2>
+        <nav className="border-b border-white/[0.06] bg-[#050505]/80 backdrop-blur-xl sticky top-0 z-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
+            <Logo size="lg" />
+            <div className="flex items-center gap-3">
+              <Link to="/dashboard" className="hidden sm:flex items-center gap-2 text-silver-400 hover:text-white text-sm font-medium transition">
+                {isArabic ? 'لوحة التحكم' : 'Dashboard'}
+              </Link>
+              <button
+                onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 text-silver-400 text-sm font-medium hover:border-gold-500/40 hover:text-gold-400 transition"
+              >
+                <Globe size={13} />
+                <span className="mono-label">{lang === 'en' ? 'AR' : 'EN'}</span>
+              </button>
+            </div>
+          </div>
+        </nav>
 
-        <p className="text-lg sm:text-xl text-white mb-6 max-w-4xl mx-auto leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic ? (
-            <>لماذا تدفع رسوم 6–10 اشتراكات منفصلة كل شهر بينما يمكنك دمج كل شيء في نظام تسويق ذكاء اصطناعي سيادي واحد؟<br /><br />أنت الآن تنزف 500–1,500 دولار أو أكثر شهرياً على أدوات مجزأة للنصوص والإبداعيات والصوت والفيديو وإدارة العملاء والإعلانات وغيرها.<br /><br />انتقل إلى الملكية: 34 وحدة، توليد غير محدود، كود مصدري كامل + سند ملكية. ألغِ الاشتراكات. احتفظ بالقوة. أعد توجيه المدخرات للتوسع.<br /><br />تفعيل واحد. بيت واحد. إلى الأبد.</>
-          ) : (
-            <>
-              Why pay for 6–10 separate subscriptions every month when you can consolidate into one sovereign AI Marketing OS?
-              <br /><br />
-              You're currently bleeding $500–$1,500+/month on fragmented tools for copy, creatives, voice, video, CRM, ads, and more.
-              <br /><br />
-              Switch to ownership: 34 modules, unlimited generations, full source code + deed. Cancel the stack. Keep the power. Redirect the savings to scale.
-              <br /><br />
-              One activation. One house. Forever.
-            </>
-          )}
-        </p>
+        <section className="relative overflow-hidden">
+          <div className="spotlight-gold absolute inset-0 pointer-events-none" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-20 sm:pt-28 pb-16 sm:pb-20 text-center">
+            <div className="inline-flex items-center gap-2 bg-white/[0.04] border border-white/10 rounded-full px-4 py-2 mb-8">
+              <div className="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse" />
+              <MonoLabel className="text-gold-400">{isArabic ? 'نظام تسويق الذكاء الاصطناعي السيادي' : 'SOVEREIGN AI MARKETING OS — V2.0'}</MonoLabel>
+            </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-6">
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'الإعلانات التلقائية' : 'Ad Autopilot'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? '100 إعلان بنقرة — 6 منصات' : '100 ads in one click — 6 platforms'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'صياغة الصوت' : 'Voice Forge'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? 'تحويل نص + استنساخ الصوت' : 'TTS + voice cloning, 10+ languages'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'محرر الفيديو' : 'Video Editor'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? 'ترجمة تلقائية، قص، موسيقى' : 'Auto captions, trim, music & export'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'صياغة الصور' : 'Image Forge'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? 'إبداعيات Flux.1، 6 إعدادات' : 'Flux.1 ad creatives, 6 presets'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'إدارة العملاء' : 'Sovereign CRM'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? 'خط الأنابيب، العملاء المحتملون' : 'Pipeline, leads, WhatsApp & email'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'منصة الإطلاق' : 'Ad Launch Pad'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? 'بريف حملات Meta, Google, TikTok' : 'Meta, Google, TikTok campaign briefs'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'الذكاء الصوتي العربي' : 'Arabic Vocal AI'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? '4 لهجات خليجية، تحليل النبرة' : '4 Gulf dialects, pitch & tone analysis'}</div>
-          </div>
-          <div className="bg-black/60 border border-gold-500/40 px-4 py-3 rounded-lg text-center">
-            <div className="text-gold-400 text-xs font-bold tracking-widest uppercase mb-1">{isArabic ? 'خزينة الأصول' : 'Asset Vault'}</div>
-            <div className="text-white text-xs text-gray-300">{isArabic ? 'تصدير الكود + سند الملكية' : 'Source code export + ownership deed'}</div>
-          </div>
-        </div>
-
-        <p className="text-base text-gray-300 mb-2 max-w-2xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic
-            ? 'صدّر الكود المصدري الكامل مع سند الملكية القانوني. انشر في أي مكان. امتلكه إلى الأبد. لا رسوم متكررة.'
-            : 'Export complete source code with legal ownership deed. Deploy anywhere. Own it forever. No recurring fees.'}
-        </p>
-        <p className="text-sm text-gold-500/70 mb-8 max-w-2xl mx-auto italic" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic
-            ? 'تمويل الدفعة الشهرية الحالية هو ما يصنع الملكية الدائمة التي تنهي الاشتراكات إلى الأبد.'
-            : 'Your current monthly bleed funds the one-time ownership that ends the subscriptions forever.'}
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
-            <div className="text-gold-500 font-black text-2xl">34</div>
-            <div className="text-gray-400 text-sm">{isArabic ? 'وحدة ذكاء اصطناعي' : 'AI Modules'}</div>
-          </div>
-          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
-            <div className="text-gold-500 font-black text-2xl">7</div>
-            <div className="text-gray-400 text-sm">{isArabic ? 'ركائز أساسية' : 'Core Pillars'}</div>
-          </div>
-          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
-            <div className="text-gold-500 font-black text-2xl">6+</div>
-            <div className="text-gray-400 text-sm">{isArabic ? 'منصات إعلانية' : 'Ad Platforms'}</div>
-          </div>
-          <div className="bg-black/50 border border-gold-500/30 px-6 py-3 rounded-lg">
-            <div className="text-gold-500 font-black text-2xl">∞</div>
-            <div className="text-gray-400 text-sm">{isArabic ? 'توليد غير محدود' : 'Generations'}</div>
-          </div>
-        </div>
-
-        <div className="max-w-md mx-auto bg-black/50 border border-gold-500 p-8 rounded-xl backdrop-blur">
-          <h3 className="text-gold-500 text-2xl font-bold mb-6" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isSignUp
-              ? (isArabic ? 'احصل على البيان السيادي (مجاناً)' : 'GET THE SOVEREIGN MANIFESTO (FREE)')
-              : (isArabic ? 'تسجيل الدخول' : 'OPERATOR LOGIN')}
-          </h3>
-
-          <form onSubmit={handleAuth} className="space-y-4">
-            <input
-              type="email"
-              placeholder={isArabic ? 'البريد الإلكتروني' : 'Email'}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-black/70 border border-gray-600/30 text-white px-4 py-3 rounded focus:outline-none focus:border-gold-500 transition"
-              required
-            />
-            <input
-              type="password"
-              placeholder={isArabic ? 'كلمة المرور' : 'Password'}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-black/70 border border-gray-600/30 text-white px-4 py-3 rounded focus:outline-none focus:border-gold-500 transition"
-              required
-            />
-
-            {error && (
-              <div className="bg-red-500/20 border border-red-500 text-red-400 px-4 py-2 rounded text-sm">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-bold py-4 rounded-xl uppercase tracking-wider transition disabled:opacity-50 flex items-center justify-center gap-2"
-              style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
-            >
-              {loading ? (isArabic ? 'جارٍ المعالجة...' : 'Processing...') : (isSignUp ? (
-                <>{isArabic ? 'إطلاق نظام التسويق' : 'Launch My Marketing OS'} <ChevronRight size={20} /></>
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white leading-none mb-6 tracking-tightest">
+              {isArabic ? (
+                <>منصة واحدة.<br /><span className="text-shimmer">كل الأدوات.</span></>
               ) : (
-                <>{isArabic ? 'الدخول إلى مركز القيادة' : 'Enter Command Center'} <ChevronRight size={20} /></>
-              ))}
-            </button>
-          </form>
+                <>One Platform.<br /><span className="text-shimmer">Every Tool.</span></>
+              )}
+            </h1>
 
-          <button
-            onClick={() => setIsSignUp(!isSignUp)}
-            className="mt-4 text-gold-500 hover:text-gold-400 text-sm underline"
-            style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
-          >
-            {isSignUp
-              ? (isArabic ? 'لديك حساب؟ سجّل الدخول' : 'Already have an account? Sign In')
-              : (isArabic ? 'ليس لديك حساب؟ أنشئ واحداً' : "Don't have an account? Sign Up")}
-          </button>
-
-          {isSignUp && (
-            <p className="mt-6 text-gray-500 text-xs" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'رد بـ "تم" على أول بريد → افتح الوحدة الإضافية' : 'Reply "Got it" to first email → unlock bonus module'}
-            </p>
-          )}
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 bg-black/30" dir={isArabic ? 'rtl' : 'ltr'}>
-        <h3 className="text-center text-2xl sm:text-4xl font-black text-white mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic ? 'داخل المنصة: 6 ركائز لهيمنة التسويق' : 'Inside The Platform: 6 Pillars of Marketing Dominance'}
-        </h3>
-        <p className="text-center text-white mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic ? 'لقطات حقيقية من منصتنا الفعلية. هذا البرنامج حقق هذه النتائج لوكالتنا.' : 'Real screenshots from our actual platform. This software generated these results for our agency.'}
-        </p>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
-            <Search className="text-gold-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الذكاء' : 'Intelligence'}
-            </h4>
-            <p className="text-gray-300 text-sm mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-lg sm:text-xl text-silver-400 mb-4 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
-                ? 'أدوات أبحاث السوق وتحليل الاتجاهات التنبؤية وتحسين محركات البحث لمساعدتك في تحديد استراتيجيات التسويق الرابحة.'
-                : 'Market research tools, predictive trend analysis, and SEO optimization to help you identify winning marketing strategies.'}
+                ? 'لماذا تدفع رسوم 6–10 اشتراكات منفصلة كل شهر بينما يمكنك دمج كل شيء في نظام تسويق ذكاء اصطناعي سيادي واحد؟'
+                : 'Why pay for 6–10 fragmented subscriptions when you can consolidate into one sovereign AI Marketing OS?'}
             </p>
-            <div className="text-gold-400 text-xs font-bold">8 MODULES</div>
-          </div>
 
-          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
-            <Zap className="text-gold-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الإنتاج' : 'Fabrication'}
-            </h4>
-            <p className="text-gray-300 text-sm mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-base text-gold-500/80 mb-10 max-w-xl mx-auto italic" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
-                ? 'محرك إنشاء محتوى غير محدود ينتج تنويعات متعددة من الإعلانات والصفحات المقصودة ومواد التسويق بدون تكاليف إضافية.'
-                : 'Unlimited content creation engine that produces multiple variations of ads, landing pages, and marketing materials with no additional costs.'}
+                ? 'تمويل الدفعة الشهرية الحالية هو ما يصنع الملكية الدائمة التي تنهي الاشتراكات إلى الأبد.'
+                : 'Your current monthly bleed funds the one-time ownership that ends subscriptions forever.'}
             </p>
-            <div className="text-gold-400 text-xs font-bold">12 MODULES</div>
-          </div>
 
-          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition">
-            <Radio className="text-gold-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'التوزيع' : 'Distribution'}
-            </h4>
-            <p className="text-gray-300 text-sm mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'أتمتة تسويقية متعددة القنوات لنشر حملاتك عبر البريد الإلكتروني ووسائل التواصل الاجتماعي ومنصات الإعلانات دفعة واحدة.'
-                : 'Multi-channel marketing automation to deploy your campaigns across email, social media, and advertising platforms all at once.'}
-            </p>
-            <div className="text-gold-400 text-xs font-bold">8 MODULES</div>
-          </div>
-
-          <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl hover:border-gold-400 transition animate-pulse">
-            <Shield className="text-gold-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الحصن' : 'Fortress'}
-            </h4>
-            <p className="text-gray-300 text-sm mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'نظام ملكية كامل يتيح لك تصدير منصتك بالكامل مع الكود المصدري الكامل والوثائق القانونية المثبتة للملكية.'
-                : 'Complete ownership system that lets you export your entire platform with full source code and legal documentation proving ownership.'}
-            </p>
-            <div className="text-gold-400 text-xs font-bold">4 MODULES</div>
-          </div>
-
-          <div className="bg-gradient-to-br from-red-900/30 to-black border-2 border-red-500 p-6 rounded-xl hover:border-red-400 transition">
-            <Zap className="text-red-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الذكاء الاصطناعي غير المقيد' : 'Uncensored AI'}
-            </h4>
-            <p className="text-gray-300 text-sm mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'محرك استجابة مباشرة غير مقيد. نصوص تحويل عالية الأداء بدون قيود أمان. مبني للمسوقين المحترفين الذين يريدون نتائج، لا قيوداً.'
-                : 'Unrestricted direct-response engine. High-conversion copy without safety throttles. Built for performance marketers who want results, not restrictions.'}
-            </p>
-            <p className="text-red-400 text-xs font-bold mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'تحكم كامل للمشغل.' : 'Full operator control.'}
-            </p>
-            <div className="text-red-400 text-xs font-bold">5 MODULES</div>
-          </div>
-
-          <div className="bg-gradient-to-br from-gray-900/50 to-black border-2 border-gray-600 p-6 rounded-xl hover:border-gray-500 transition">
-            <Radio className="text-gray-400 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'صياغة التفاعل' : 'Reaction Forge'}
-            </h4>
-            <p className="text-gray-300 text-sm mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'منشئ فيديو تفاعلي بدقة عالية مع تراكب PiP. سجّل التفاعلات الحية وعدّلها في المتصفح وصدّر ملفات MP4 مع سند الملكية.'
-                : 'HD reaction video creator with PiP overlay. Record live reactions to any media, edit in-browser, and export sovereign MP4 files with ownership deed.'}
-            </p>
-            <div className="text-gray-400 text-xs font-bold">4 MODULES</div>
-          </div>
-        </div>
-
-        <div className="mt-12 text-center">
-          <div className="inline-block bg-gold-900/30 border border-gold-500 px-6 py-3 rounded-lg">
-            <p className="text-gold-500 font-bold" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'مبني للمسوقين والوكالات ومشتري الإعلانات الذين سئموا من دفع 10 أدوات مختلفة. منصة واحدة. كل ما تحتاجه. بجزء من التكلفة.'
-                : 'Built for marketers, agencies, and media buyers who are tired of paying for 10 different tools. One platform. Everything you need. A fraction of the cost.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-20" dir={isArabic ? 'rtl' : 'ltr'}>
-        <h3 className="text-center text-2xl sm:text-4xl font-black text-gold-500 mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic ? 'اختر خطتك السيادية' : 'Choose Your Sovereign Plan'}
-        </h3>
-
-        <p className="text-center text-gold-400/70 text-sm mb-4 max-w-2xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic
-            ? 'الخطط المتكررة: وصول شهري، إلغاء في أي وقت، توليد غير محدود على جميع 34 وحدة.'
-            : 'Recurring plans: monthly access, cancel anytime, unlimited generations on all 34 modules.'}
-        </p>
-
-        <p className="text-center text-white mb-8 sm:mb-12 max-w-2xl mx-auto text-sm sm:text-base" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-          {isArabic
-            ? 'جميع الخطط تشمل توليداً غير محدود عبر جميع وحدات الذكاء الاصطناعي الـ 34، والوصول الكامل للوحة التحكم، والدعم الأولوي'
-            : 'All plans include unlimited generations across all 34 AI modules, full dashboard access, and priority support'}
-        </p>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12">
-          <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl hover:border-gold-500 transition flex flex-col">
-            <div className="text-gold-400 text-sm font-bold mb-2 tracking-widest uppercase" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'المبتدئ' : 'Starter'}
+            <div className="flex flex-wrap items-center justify-center gap-4 mb-12 sm:mb-16">
+              <Link
+                to="/plans/elite"
+                className="flex items-center gap-2 bg-gradient-to-r from-[#B8860B] to-[#d4a832] hover:from-[#d4a832] hover:to-[#e8c040] text-black font-black px-8 py-4 rounded-xl text-base transition"
+              >
+                {isArabic ? 'ابدأ الآن' : 'Get Instant Access'} <ChevronRight size={18} />
+              </Link>
+              <button
+                onClick={() => document.getElementById('auth-panel')?.scrollIntoView({ behavior: 'smooth' })}
+                className="flex items-center gap-2 border border-white/15 text-silver-300 hover:border-gold-500/40 hover:text-gold-400 font-semibold px-8 py-4 rounded-xl text-base transition"
+              >
+                {isArabic ? 'تسجيل الدخول' : 'Operator Login'}
+              </button>
             </div>
-            <div className="text-3xl font-black text-white mb-1">$120</div>
-            <div className="text-gray-500 text-sm mb-1">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
-            <p className="text-gray-400 text-xs mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'محرك الإبداع للمعماريين المستقلين.' : 'The Creative Engine for solo architects.'}
-            </p>
-            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مولد صور بذكاء اصطناعي (فائق الدقة)' : 'AI Image Generator (Ultra-HD)'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'منشئ فيديو بذكاء اصطناعي' : 'AI Video Creator (Sovereign Engine)'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'كاتب نصوص بذكاء اصطناعي' : 'AI Script Writer (Conversion-Optimized)'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'بروتوكولات غير محدودة' : 'Unlimited Ghost Protocols'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'دعم قياسي' : 'Standard Support'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'}</li>
-            </ul>
-            <div className="mt-auto">
-              <PlanButton to="/plans/starter">
-                {isArabic ? 'اختر الخطة المبتدئة — $120/mo' : 'Get Started — $120/mo'}
-              </PlanButton>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-16">
+              <StatBadge value="34" label={isArabic ? 'وحدة ذكاء' : 'AI MODULES'} isArabic={isArabic} />
+              <StatBadge value="7" label={isArabic ? 'ركائز أساسية' : 'CORE PILLARS'} isArabic={isArabic} />
+              <StatBadge value="6+" label={isArabic ? 'منصة إعلان' : 'AD PLATFORMS'} isArabic={isArabic} />
+              <StatBadge value="∞" label={isArabic ? 'توليد' : 'GENERATIONS'} isArabic={isArabic} />
+            </div>
+
+            <div className="mb-8">
+              <div className="mb-4 text-center">
+                <MonoLabel className="text-silver-600">{isArabic ? 'أصول تُنتج يومياً في المنصة' : 'ASSETS GENERATED DAILY ON THE PLATFORM'}</MonoLabel>
+              </div>
+              <AssetMarquee />
             </div>
           </div>
+        </section>
 
-          <div className="bg-black/50 border border-gold-500/30 p-6 rounded-xl hover:border-gold-500 transition flex flex-col relative">
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-black tracking-widest whitespace-nowrap">
-              {isArabic ? 'أفضل قيمة' : 'VALUE KING'}
-            </div>
-            <div className="text-gold-400 text-sm font-bold mb-2 tracking-widest uppercase" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الاحترافي' : 'Pro'}
-            </div>
-            <div className="text-3xl font-black text-white mb-1">$179</div>
-            <div className="text-gray-500 text-sm mb-1">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
-            <p className="text-gray-400 text-xs mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الحزمة الإبداعية الكاملة مع تكامل CRM.' : 'Full creative suite with on-site CRM integration.'}
-            </p>
-            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'كل شيء في الخطة المبتدئة' : 'Everything in Starter'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'نظام CRM سيادي مدمج' : 'Built-in Sovereign CRM'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'تتبع العملاء المحتملين وخط الأنابيب' : 'Lead Capture & Pipeline Tracking'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'أتمتة التسويق الموقعية' : 'On-site Marketing Automation'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'قائمة انتظار تصيير أولوية' : 'Priority Rendering Queue'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'}</li>
-            </ul>
-            <div className="mt-auto">
-              <PlanButton to="/plans/pro">
-                {isArabic ? 'اختر الخطة الاحترافية — $179/mo' : 'Get Started — $179/mo'}
-              </PlanButton>
-            </div>
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+          <div className="text-center mb-4">
+            <MonoLabel className="text-gold-500/60">{isArabic ? 'داخل المنصة' : 'INSIDE THE PLATFORM'}</MonoLabel>
           </div>
-
-          <div className="bg-gradient-to-br from-gold-900/40 to-black border-2 border-gold-500 p-6 rounded-xl relative flex flex-col">
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gold-500 text-black px-3 py-1 rounded-full text-xs font-black tracking-widest whitespace-nowrap">
-              {isArabic ? 'الأكثر شعبية' : 'MOST POPULAR'}
-            </div>
-            <div className="text-gold-400 text-sm font-bold mb-2 tracking-widest uppercase" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'النخبة' : 'Elite'}
-            </div>
-            <div className="text-4xl font-black text-gold-500 mb-1">$220</div>
-            <div className="text-gray-400 text-sm mb-1">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
-            <p className="text-gray-400 text-xs mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'نظام التشغيل السيادي الكامل للمستخدمين المتقدمين.' : 'The complete Sovereign OS for power users.'}
-            </p>
-            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'كل شيء في الخطة الاحترافية' : 'Everything in Pro'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'ذكاء نشط غير محدود' : 'Unlimited Active Intelligence'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'محرك محتوى تنبؤي' : 'Predictive Content Engine'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'تكامل نطاق مخصص' : 'Custom Domain Integration'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'الخزينة (أمان ضد التجسس)' : 'The Vault (Anti-Spyware Security)'}</li>
-              <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مستخدم واحد (غير مقيد)' : 'Single User (Unrestricted)'}</li>
-            </ul>
-            <div className="mt-auto">
-              <PlanButton to="/plans/elite">
-                {isArabic ? 'اختر خطة النخبة — $220/mo' : 'Get Started — $220/mo'}
-              </PlanButton>
-            </div>
-          </div>
-
-          <div className="bg-black/50 border border-red-500/30 p-6 rounded-xl hover:border-red-500 transition flex flex-col">
-            <div className="text-red-400 text-sm font-bold mb-2 tracking-widest uppercase" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'الوكالة' : 'Agency'}
-            </div>
-            <div className="text-3xl font-black text-white mb-1">$500</div>
-            <div className="text-gray-500 text-sm mb-1">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
-            <p className="text-gray-400 text-xs mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'نطاق مؤسسي للبيوت متعددة العملاء.' : 'Institutional scale for multi-client Houses.'}
-            </p>
-            <ul className="space-y-2 text-xs text-gray-300 mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'كل شيء في خطة النخبة' : 'Everything in Elite'}</li>
-              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'حسابات فرعية ذات علامة بيضاء' : 'White-Label Sub-Accounts'}</li>
-              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'أدوات تعاون الفريق' : 'Team Collaboration Tools'}</li>
-              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'وصول API للبناء المخصص' : 'API Access for Custom Builds'}</li>
-              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'معماري حساب مخصص' : 'Dedicated Account Architect'}</li>
-              <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'مقاعد مستخدمين غير محدودة' : 'Unlimited User Seats'}</li>
-            </ul>
-            <div className="mt-auto">
-              <PlanButton to="/plans/agency" color="red">
-                {isArabic ? 'اختر خطة الوكالة — $500/mo' : 'Get Started — $500/mo'}
-              </PlanButton>
-            </div>
-          </div>
-        </div>
-
-        <div className="mb-8 p-4 bg-black/40 border border-gold-500/20 rounded-lg text-center">
-          <p className="text-gray-300 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isArabic
-              ? 'وكالة 500 دولار/شهر — مقاعد غير محدودة، اشتراكات ذات علامة بيضاء، وصول API. الفرق يوفر الآلاف مقارنة بمقاعد منفصلة.'
-              : 'Agency $500/mo – unlimited seats, white-label subs, API. Teams save thousands vs separate seats.'}
-          </p>
-        </div>
-
-        <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-8 rounded-2xl mb-8">
-          <div className="mb-6 p-4 bg-black/50 border border-gold-500/30 rounded-xl text-center">
-            <p className="text-gold-400 font-bold text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'الملكية السيادية (مرة واحدة على أي خطة): ادفع مرة واحدة ← كود مصدري + سند ← احتضن ذاتياً إلى الأبد ← لا رسوم منصة.'
-                : 'Sovereign Ownership (one-time on any plan): Pay once → source code + deed → self-host forever → no platform fees.'}
-            </p>
-          </div>
-
-          <h4 className="text-2xl font-black text-gold-500 mb-6 text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isArabic ? 'الملكية السيادية (شراء لمرة واحدة)' : 'Sovereign Ownership (One-Time Purchase)'}
-          </h4>
-          <p className="text-white text-center mb-8 text-base" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isArabic ? 'متاح على أي خطة — ادفع مرة واحدة وامتلك الأصل إلى الأبد' : 'Available on ANY plan — pay once and own the asset forever'}
+          <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-4 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            {isArabic ? '6 ركائز لهيمنة التسويق' : '6 Pillars of Marketing Dominance'}
+          </h2>
+          <p className="text-center text-silver-400 mb-12 max-w-xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            {isArabic ? 'لقطات حقيقية من منصتنا الفعلية. هذا البرنامج حقق هذه النتائج لوكالتنا.' : 'Real screenshots from our actual platform. This software generated these results for our agency.'}
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
-              <div className="text-4xl font-black text-gold-500 mb-3">$499</div>
-              <div className="text-white font-bold mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'حزمة الكود المصدري' : 'Source Code Package'}
-              </div>
-              <ul className="space-y-2 text-sm text-gray-300 mb-6" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                <li>&#10003; {isArabic ? 'تنزيل الكود المصدري الكامل' : 'Complete source code download'}</li>
-                <li>&#10003; {isArabic ? 'جميع الأصول والملفات مدرجة' : 'All assets and files included'}</li>
-                <li>&#10003; {isArabic ? 'وثيقة سند الملكية القانونية' : 'Legal ownership deed document'}</li>
-                <li>&#10003; {isArabic ? 'نشر على أي خادم إلى الأبد' : 'Deploy on any server forever'}</li>
-              </ul>
-              <div className="mt-auto space-y-2">
-                <PayPalButton planId="source_code" label="Buy Now — $499" />
-                <CardButton href="mailto:info@marketersassets.com?subject=Source Code Package - Card Payment">
-                  {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-                </CardButton>
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
-              <div className="text-4xl font-black text-gold-500 mb-3">$999</div>
-              <div className="text-white font-bold mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'استضافة + ملكية' : 'Hosted + Ownership'}
-              </div>
-              <ul className="space-y-2 text-sm text-gray-300 mb-6" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                <li>&#10003; {isArabic ? 'كل شيء في حزمة الكود المصدري' : 'Everything in source code package'}</li>
-                <li>&#10003; {isArabic ? '12 شهرًا من الاستضافة المُدارة' : '12 months of managed hosting'}</li>
-                <li>&#10003; {isArabic ? 'تكوين نطاق مخصص' : 'Custom domain configuration'}</li>
-                <li>&#10003; {isArabic ? 'أمان SSL وشبكة توصيل المحتوى' : 'SSL security and CDN included'}</li>
-              </ul>
-              <div className="mt-auto space-y-2">
-                <PayPalButton planId="hosted_ownership" label="Buy Now — $999" />
-                <CardButton href="mailto:info@marketersassets.com?subject=Hosted + Ownership - Card Payment">
-                  {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-                </CardButton>
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
-              <div className="text-4xl font-black text-gold-500 mb-3">$1,999</div>
-              <div className="text-white font-bold mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'مؤسسي مدى الحياة' : 'Lifetime Enterprise'}
-              </div>
-              <ul className="space-y-2 text-sm text-gray-300 mb-6" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                <li>&#10003; {isArabic ? 'كل شيء في حزمة الاستضافة' : 'Everything in hosted package'}</li>
-                <li>&#10003; {isArabic ? 'تحديثات برنامج مدى الحياة' : 'Lifetime software updates'}</li>
-                <li>&#10003; {isArabic ? 'دعم عملاء أولوي' : 'Priority customer support'}</li>
-                <li>&#10003; {isArabic ? 'مساعدة كاملة في الترحيل' : 'Full migration assistance'}</li>
-              </ul>
-              <div className="mt-auto space-y-2">
-                <PayPalButton planId="lifetime_enterprise" label="Buy Now — $1,999" />
-                <CardButton href="mailto:info@marketersassets.com?subject=Lifetime Enterprise - Card Payment">
-                  {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-                </CardButton>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 p-4 bg-black/60 border border-gold-500/30 rounded-xl text-center">
-            <p className="text-gray-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'هذه ملكية قابلة للاستضافة الذاتية. أنت تتولى الاستضافة/الحوسبة بعد الدفع لمرة واحدة (استضافة مُدارة اختيارية 49–149 دولار/شهر). أسعار مبكرة للشركاء الاستراتيجيين فقط.'
-                : 'This is self-hostable ownership. You handle hosting/compute after one-time payment (optional managed hosting $49–$149/mo). Early pricing for strategic partners only.'}
-            </p>
-          </div>
-
-          <div className="mt-6 text-center">
-            <p className="text-gray-500 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'اختياري: استضافة مُدارة متاحة بـ 49–149 دولار شهرياً لكل مشروع (تشمل التوسع التلقائي والنسخ الاحتياطية والمراقبة)'
-                : 'Optional: Managed hosting available for $49-$149 per month per project (includes automatic scaling, backups, and monitoring)'}
-            </p>
-          </div>
-
-          <div className="mt-10 bg-gradient-to-br from-black/60 to-red-900/20 border border-gold-500/40 p-6 sm:p-8 rounded-2xl">
-            <h3 className="text-2xl sm:text-3xl font-black text-gold-500 mb-4 text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'جاهز للتوقف عن الاستئجار والبدء في الامتلاك؟' : 'Ready to Stop Renting and Start Owning?'}
-            </h3>
-            <p className="text-white text-center mb-8 max-w-2xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic
-                ? 'انضم إلى المشغلين الذين يبنون إمبراطوريات تسويقية سيادية. احصل على وصول فوري لجميع الوحدات الـ 34 وابدأ في توليد أصول تسويقية غير محدودة اليوم.'
-                : 'Join the operators who are building sovereign marketing empires. Get immediate access to all 34 modules and start generating unlimited marketing assets today.'}
-            </p>
-
-            <div className="text-center mb-6 max-w-sm mx-auto space-y-2">
-              <PlanButton to="/plans/elite">
-                {isArabic ? 'احصل على وصول فوري — $220/mo' : 'Get Instant Access — $220/mo'}
-              </PlanButton>
-              <p className="text-gray-500 text-xs mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'الخطة الأكثر شعبية — قم بالترقية أو التبديل في أي وقت' : 'Most popular plan — upgrade or switch anytime'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-200 font-medium mb-8">
-              <div className="flex items-center gap-2">
-                <Shield size={16} className="text-gold-500" />
-                <span style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'دفع آمن' : 'Secure Payment'}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield size={16} className="text-gold-500" />
-                <span style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'ضمان 30 يوم' : '30-Day Guarantee'}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield size={16} className="text-gold-500" />
-                <span style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'وصول فوري' : 'Instant Access'}</span>
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-2xl text-center">
-              <div className="text-xl sm:text-2xl font-black mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'ضمان الاحتفاظ بالأصول' : 'KEEP THE ASSETS GUARANTEE'}
-              </div>
-              <p className="text-base sm:text-lg" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic
-                  ? 'ضمان استرداد الأموال خلال 30 يوماً. صدّر واحتفظ بكل الكود. غير راضٍ؟ احصل على استرداد كامل واحتفظ بكل ما أنشأته.'
-                  : '30-day money-back guarantee. Export and keep all your code. Not satisfied? Get a full refund and keep everything you created.'}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mb-12 bg-black/60 border border-gold-500/30 rounded-2xl p-6 sm:p-8">
-          <h3 className="text-xl sm:text-2xl font-black text-gold-500 mb-6 text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isArabic ? 'فحص الواقع: "هل هذا جيد جداً لدرجة يصعب تصديقه؟"' : 'The "Too Good to Be True" Reality Check'}
-          </h3>
-          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               {
-                en: 'Why 6–10 subs? → One platform replaces them → savings buy true ownership.',
-                ar: 'لماذا 6–10 اشتراكات؟ ← منصة واحدة تستبدلها ← المدخرات تشتري الملكية الحقيقية.',
+                icon: Search,
+                colorClass: 'text-gold-400',
+                borderHover: 'hover:border-gold-500/40',
+                bgSpot: 'radial-gradient(circle at 20% 20%, rgba(245,158,11,0.08) 0%, transparent 60%)',
+                titleEn: 'Intelligence', titleAr: 'الذكاء',
+                descEn: 'Market research tools, predictive trend analysis, and SEO optimization to identify winning marketing strategies.',
+                descAr: 'أدوات أبحاث السوق وتحليل الاتجاهات التنبؤية وتحسين محركات البحث.',
+                tag: '8 MODULES',
               },
               {
-                en: 'We charge upfront → no lock-in billing.',
-                ar: 'نحن نفرض رسوماً مقدمًا ← لا فواتير قيد.',
+                icon: Cpu,
+                colorClass: 'text-gold-400',
+                borderHover: 'hover:border-gold-500/40',
+                bgSpot: 'radial-gradient(circle at 20% 20%, rgba(245,158,11,0.08) 0%, transparent 60%)',
+                titleEn: 'Fabrication', titleAr: 'الإنتاج',
+                descEn: 'Unlimited content creation engine that produces multiple variations of ads, landing pages, and marketing materials.',
+                descAr: 'محرك إنشاء محتوى غير محدود ينتج تنويعات متعددة من الإعلانات والصفحات المقصودة.',
+                tag: '12 MODULES',
               },
               {
-                en: 'Unrestricted: removes layers that kill copy.',
-                ar: 'غير مقيد: يزيل الطبقات التي تقتل النصوص.',
+                icon: Radio,
+                colorClass: 'text-gold-400',
+                borderHover: 'hover:border-gold-500/40',
+                bgSpot: 'radial-gradient(circle at 20% 20%, rgba(245,158,11,0.08) 0%, transparent 60%)',
+                titleEn: 'Distribution', titleAr: 'التوزيع',
+                descEn: 'Multi-channel automation to deploy campaigns across email, social media, and ad platforms simultaneously.',
+                descAr: 'أتمتة متعددة القنوات لنشر حملاتك عبر البريد الإلكتروني ووسائل التواصل ومنصات الإعلانات.',
+                tag: '8 MODULES',
               },
               {
-                en: 'Exclusive: Al Maha + Architect Review for serious operators only.',
-                ar: 'حصري: المها + مراجعة المهندس للمشغلين الجادين فقط.',
+                icon: Lock,
+                colorClass: 'text-gold-400',
+                borderHover: 'hover:border-gold-500/40',
+                bgSpot: 'radial-gradient(circle at 20% 20%, rgba(245,158,11,0.08) 0%, transparent 60%)',
+                titleEn: 'Fortress', titleAr: 'الحصن',
+                descEn: 'Complete ownership system. Export your entire platform with full source code and legal ownership documentation.',
+                descAr: 'نظام ملكية كامل. تصدير منصتك بالكامل مع الكود المصدري والوثائق القانونية.',
+                tag: '4 MODULES',
+                featured: true,
               },
               {
-                en: 'Guarantee: 30-day keep-assets refund on subs. One-time = final asset sale.',
-                ar: 'ضمان: استرداد 30 يوم مع الاحتفاظ بالأصول للاشتراكات. الدفع لمرة واحدة = بيع أصل نهائي.',
+                icon: Zap,
+                colorClass: 'text-red-400',
+                borderHover: 'hover:border-red-500/40',
+                bgSpot: 'radial-gradient(circle at 20% 20%, rgba(220,38,38,0.08) 0%, transparent 60%)',
+                titleEn: 'Uncensored AI', titleAr: 'الذكاء الاصطناعي غير المقيد',
+                descEn: 'Unrestricted direct-response engine. High-conversion copy without safety throttles. Built for performance marketers.',
+                descAr: 'محرك استجابة مباشرة غير مقيد. نصوص تحويل عالية الأداء بدون قيود أمان.',
+                tag: '5 MODULES',
               },
               {
-                en: 'No hidden catches.',
-                ar: 'لا حيل خفية.',
+                icon: Mic,
+                colorClass: 'text-silver-400',
+                borderHover: 'hover:border-silver-500/40',
+                bgSpot: 'radial-gradient(circle at 20% 20%, rgba(113,113,122,0.08) 0%, transparent 60%)',
+                titleEn: 'Reaction Forge', titleAr: 'صياغة التفاعل',
+                descEn: 'HD reaction video creator with PiP overlay. Record live reactions, edit in-browser, export sovereign MP4 files.',
+                descAr: 'منشئ فيديو تفاعلي بدقة عالية مع تراكب PiP. سجّل التفاعلات وعدّلها في المتصفح.',
+                tag: '4 MODULES',
               },
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-3 p-3 bg-black/40 rounded-lg border border-gold-500/15">
-                <span className="text-gold-500 mt-0.5 flex-shrink-0">&#10003;</span>
-                <span className="text-gray-300 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                  {isArabic ? item.ar : item.en}
-                </span>
+            ].map((pillar, i) => {
+              const Icon = pillar.icon
+              return (
+                <div
+                  key={i}
+                  className={`bento-card p-6 ${pillar.borderHover} relative overflow-hidden ${pillar.featured ? 'ring-1 ring-gold-500/20' : ''}`}
+                >
+                  <div className="absolute inset-0 pointer-events-none" style={{ background: pillar.bgSpot }} />
+                  <div className="relative z-10">
+                    <div className={`w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center mb-4 ${pillar.colorClass}`}>
+                      <Icon size={18} />
+                    </div>
+                    <h4 className="text-lg font-bold text-white mb-2 tracking-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                      {isArabic ? pillar.titleAr : pillar.titleEn}
+                    </h4>
+                    <p className="text-silver-400 text-sm leading-relaxed mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                      {isArabic ? pillar.descAr : pillar.descEn}
+                    </p>
+                    <MonoLabel className={pillar.colorClass}>{pillar.tag}</MonoLabel>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="mt-10 bento-card p-5 text-center">
+            <p className="text-silver-300 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              {isArabic
+                ? 'مبني للمسوقين والوكالات ومشتري الإعلانات الذين سئموا من دفع 10 أدوات مختلفة. منصة واحدة. كل ما تحتاجه.'
+                : 'Built for marketers, agencies, and media buyers tired of paying for 10 different tools. One platform. Everything you need.'}
+            </p>
+          </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-6">
+          <div className="bento-card p-6 sm:p-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            {[
+              { enL: 'Ad Autopilot', arL: 'الإعلانات التلقائية', enD: '100 ads in one click — 6 platforms', arD: '100 إعلان بنقرة — 6 منصات', icon: Zap },
+              { enL: 'Voice Forge', arL: 'صياغة الصوت', enD: 'TTS + voice cloning, 10+ languages', arD: 'تحويل نص + استنساخ الصوت', icon: Mic },
+              { enL: 'Video Editor', arL: 'محرر الفيديو', enD: 'Auto captions, trim, music & export', arD: 'ترجمة تلقائية، قص، موسيقى', icon: Layers },
+              { enL: 'Sovereign CRM', arL: 'إدارة العملاء', enD: 'Pipeline, leads, WhatsApp & email', arD: 'خط الأنابيب، العملاء المحتملون', icon: Users },
+            ].map((f, i) => {
+              const Icon = f.icon
+              return (
+                <div key={i} className="flex flex-col items-center gap-2">
+                  <div className="w-9 h-9 rounded-lg bg-gold-500/10 flex items-center justify-center text-gold-400">
+                    <Icon size={15} />
+                  </div>
+                  <MonoLabel className="text-gold-400">{isArabic ? f.arL : f.enL}</MonoLabel>
+                  <p className="text-silver-500 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    {isArabic ? f.arD : f.enD}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+          <div className="text-center mb-4">
+            <MonoLabel className="text-gold-500/60">{isArabic ? 'خطط الاشتراك' : 'SUBSCRIPTION PLANS'}</MonoLabel>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-4 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            {isArabic ? 'اختر خطتك السيادية' : 'Choose Your Sovereign Plan'}
+          </h2>
+          <p className="text-center text-silver-400 mb-12 max-w-xl mx-auto text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            {isArabic
+              ? 'جميع الخطط تشمل توليداً غير محدود عبر جميع وحدات الذكاء الاصطناعي الـ 34، والوصول الكامل للوحة التحكم، والدعم الأولوي'
+              : 'All plans include unlimited generations across all 34 AI modules, full dashboard access, and priority support'}
+          </p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            {[
+              {
+                tier: isArabic ? 'المبتدئ' : 'Starter', price: '$120', slug: 'starter',
+                tagEn: 'The Creative Engine for solo architects.',
+                tagAr: 'محرك الإبداع للمعماريين المستقلين.',
+                features: [
+                  [isArabic ? 'مولد صور بذكاء اصطناعي (فائق الدقة)' : 'AI Image Generator (Ultra-HD)', 'gold'],
+                  [isArabic ? 'منشئ فيديو بذكاء اصطناعي' : 'AI Video Creator (Sovereign Engine)', 'gold'],
+                  [isArabic ? 'كاتب نصوص بذكاء اصطناعي' : 'AI Script Writer (Conversion-Optimized)', 'gold'],
+                  [isArabic ? 'بروتوكولات غير محدودة' : 'Unlimited Ghost Protocols', 'gold'],
+                  [isArabic ? 'دعم قياسي' : 'Standard Support', 'silver'],
+                  [isArabic ? 'مقعد مستخدم واحد' : '1 User Seat', 'silver'],
+                ],
+                accent: 'gold', badge: null,
+              },
+              {
+                tier: isArabic ? 'الاحترافي' : 'Pro', price: '$179', slug: 'pro',
+                tagEn: 'Full creative suite with on-site CRM.',
+                tagAr: 'الحزمة الإبداعية الكاملة مع CRM.',
+                features: [
+                  [isArabic ? 'كل شيء في الخطة المبتدئة' : 'Everything in Starter', 'gold'],
+                  [isArabic ? 'نظام CRM سيادي مدمج' : 'Built-in Sovereign CRM', 'gold'],
+                  [isArabic ? 'تتبع العملاء المحتملين' : 'Lead Capture & Pipeline', 'gold'],
+                  [isArabic ? 'أتمتة التسويق الموقعية' : 'Marketing Automation', 'gold'],
+                  [isArabic ? 'قائمة انتظار تصيير أولوية' : 'Priority Rendering Queue', 'gold'],
+                  [isArabic ? 'مقعد مستخدم واحد' : '1 User Seat', 'silver'],
+                ],
+                accent: 'gold', badge: { label: isArabic ? 'أفضل قيمة' : 'VALUE KING', color: 'red' },
+              },
+              {
+                tier: isArabic ? 'النخبة' : 'Elite', price: '$220', slug: 'elite',
+                tagEn: 'The complete Sovereign OS for power users.',
+                tagAr: 'نظام التشغيل السيادي الكامل.',
+                features: [
+                  [isArabic ? 'كل شيء في الخطة الاحترافية' : 'Everything in Pro', 'gold'],
+                  [isArabic ? 'ذكاء نشط غير محدود' : 'Unlimited Active Intelligence', 'gold'],
+                  [isArabic ? 'محرك محتوى تنبؤي' : 'Predictive Content Engine', 'gold'],
+                  [isArabic ? 'تكامل نطاق مخصص' : 'Custom Domain Integration', 'gold'],
+                  [isArabic ? 'الخزينة (أمان ضد التجسس)' : 'The Vault (Anti-Spyware)', 'gold'],
+                  [isArabic ? 'مستخدم واحد (غير مقيد)' : 'Single User (Unrestricted)', 'gold'],
+                ],
+                accent: 'gold', badge: { label: isArabic ? 'الأكثر شعبية' : 'MOST POPULAR', color: 'gold' },
+                featured: true,
+              },
+              {
+                tier: isArabic ? 'الوكالة' : 'Agency', price: '$500', slug: 'agency',
+                tagEn: 'Institutional scale for multi-client Houses.',
+                tagAr: 'نطاق مؤسسي للبيوت متعددة العملاء.',
+                features: [
+                  [isArabic ? 'كل شيء في خطة النخبة' : 'Everything in Elite', 'red'],
+                  [isArabic ? 'حسابات فرعية ذات علامة بيضاء' : 'White-Label Sub-Accounts', 'red'],
+                  [isArabic ? 'أدوات تعاون الفريق' : 'Team Collaboration Tools', 'red'],
+                  [isArabic ? 'وصول API للبناء المخصص' : 'API Access for Custom Builds', 'red'],
+                  [isArabic ? 'معماري حساب مخصص' : 'Dedicated Account Architect', 'red'],
+                  [isArabic ? 'مقاعد مستخدمين غير محدودة' : 'Unlimited User Seats', 'red'],
+                ],
+                accent: 'red', badge: null,
+              },
+            ].map((plan) => (
+              <div key={plan.slug}
+                className={`bento-card p-6 flex flex-col relative ${plan.featured ? 'ring-1 ring-gold-500/40 bg-gold-500/[0.03]' : ''}`}
+                style={plan.featured ? { background: 'linear-gradient(160deg, rgba(245,158,11,0.04) 0%, rgba(0,0,0,0) 60%)' } : undefined}
+              >
+                {plan.badge && (
+                  <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full whitespace-nowrap ${plan.badge.color === 'gold' ? 'bg-gold-500 text-black' : 'bg-red-600 text-white'}`}>
+                    <MonoLabel>{plan.badge.label}</MonoLabel>
+                  </div>
+                )}
+                <MonoLabel className={plan.accent === 'red' ? 'text-red-400' : 'text-gold-400'}>{plan.tier}</MonoLabel>
+                <div className={`text-4xl font-black mt-2 mb-0.5 tracking-tightest ${plan.featured ? 'text-gold-400' : 'text-white'}`}>{plan.price}</div>
+                <div className="text-silver-600 text-xs mb-3">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
+                <p className="text-silver-500 text-xs mb-5 leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  {isArabic ? plan.tagAr : plan.tagEn}
+                </p>
+                <ul className="space-y-2 flex-1 mb-6">
+                  {plan.features.map(([feat, col], fi) => (
+                    <li key={fi} className="flex items-start gap-2">
+                      <span className={`text-xs mt-0.5 flex-shrink-0 ${col === 'red' ? 'text-red-400' : col === 'silver' ? 'text-silver-500' : 'text-gold-500'}`}>&#10003;</span>
+                      <span className="text-silver-300 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <PlanButton to={`/plans/${plan.slug}`} color={plan.accent === 'red' ? 'red' : 'gold'}>
+                  {isArabic ? `اختر — ${plan.price}/mo` : `Select — ${plan.price}/mo`}
+                </PlanButton>
               </div>
             ))}
           </div>
-        </div>
 
-        <div className="mb-16 bg-black/60 border border-gold-500/30 rounded-2xl p-6 sm:p-8 overflow-x-auto">
-          <h3 className="text-xl sm:text-2xl font-black text-gold-500 mb-6 text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isArabic ? 'مجموعتك مقابل الملكية' : 'Your Stack vs Ownership'}
-          </h3>
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr>
-                <th className="text-left p-3 text-gray-400 border-b border-gold-500/20" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit', textAlign: isArabic ? 'right' : 'left' }}>
-                  {isArabic ? 'الحالي' : 'Current'}
-                </th>
-                <th className="text-left p-3 text-gold-500 border-b border-gold-500/20" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit', textAlign: isArabic ? 'right' : 'left' }}>
-                  {isArabic ? 'أصول المسوقين' : 'Marketers Assets'}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+          <div className="bento-card p-4 text-center mb-10">
+            <p className="text-silver-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              {isArabic
+                ? 'وكالة 500 دولار/شهر — مقاعد غير محدودة، اشتراكات ذات علامة بيضاء، وصول API.'
+                : 'Agency $500/mo — unlimited seats, white-label subs, API access. Teams save thousands vs separate seats.'}
+            </p>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-gold-500/20 mb-10"
+            style={{ background: 'linear-gradient(160deg, rgba(245,158,11,0.04) 0%, rgba(0,0,0,0) 50%)' }}>
+            <div className="p-6 sm:p-8 border-b border-gold-500/10">
+              <div className="flex items-center gap-3 mb-2">
+                <MonoLabel className="text-gold-500/60">{isArabic ? 'الملكية السيادية' : 'SOVEREIGN OWNERSHIP'}</MonoLabel>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'الملكية السيادية (شراء لمرة واحدة)' : 'Sovereign Ownership — One-Time Purchase'}
+              </h3>
+              <p className="text-silver-400 text-sm mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'متاح على أي خطة — ادفع مرة واحدة وامتلك الأصل إلى الأبد. ادفع مرة واحدة ← كود مصدري + سند ← احتضن ذاتياً إلى الأبد ← لا رسوم منصة.' : 'Available on ANY plan — pay once and own the asset forever. Pay once → source code + deed → self-host forever → no platform fees.'}
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-px bg-white/[0.04]">
               {[
-                { en: ['6–10 fragmented subs', '34 modules included'], ar: ['6–10 اشتراكات مجزأة', '34 وحدة مدرجة'] },
-                { en: ['Limits + fees', 'Unlimited everything'], ar: ['حدود + رسوم', 'كل شيء غير محدود'] },
-                { en: ['$500–$1,500/mo', '$499+ one-time'], ar: ['500–1,500 دولار/شهر', '499+ دولار مرة واحدة'] },
-                { en: ['$6k–$18k/year', '$0/year after'], ar: ['6,000–18,000 دولار/سنة', '0 دولار/سنة بعد ذلك'] },
-              ].map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? 'bg-black/20' : ''}>
-                  <td className="p-3 text-gray-400" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit', textAlign: isArabic ? 'right' : 'left' }}>
-                    {isArabic ? row.ar[0] : row.en[0]}
-                  </td>
-                  <td className="p-3 text-gold-400 font-bold" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit', textAlign: isArabic ? 'right' : 'left' }}>
-                    {isArabic ? row.ar[1] : row.en[1]}
-                  </td>
-                </tr>
+                {
+                  price: '$499', titleEn: 'Source Code Package', titleAr: 'حزمة الكود المصدري', planId: 'source_code',
+                  features: [
+                    [isArabic ? 'تنزيل الكود المصدري الكامل' : 'Complete source code download'],
+                    [isArabic ? 'جميع الأصول والملفات مدرجة' : 'All assets and files included'],
+                    [isArabic ? 'وثيقة سند الملكية القانونية' : 'Legal ownership deed document'],
+                    [isArabic ? 'نشر على أي خادم إلى الأبد' : 'Deploy on any server forever'],
+                  ],
+                },
+                {
+                  price: '$999', titleEn: 'Hosted + Ownership', titleAr: 'استضافة + ملكية', planId: 'hosted_ownership',
+                  features: [
+                    [isArabic ? 'كل شيء في حزمة الكود المصدري' : 'Everything in source code package'],
+                    [isArabic ? '12 شهرًا من الاستضافة المُدارة' : '12 months of managed hosting'],
+                    [isArabic ? 'تكوين نطاق مخصص' : 'Custom domain configuration'],
+                    [isArabic ? 'أمان SSL وشبكة توصيل المحتوى' : 'SSL security and CDN included'],
+                  ],
+                },
+                {
+                  price: '$1,999', titleEn: 'Lifetime Enterprise', titleAr: 'مؤسسي مدى الحياة', planId: 'lifetime_enterprise',
+                  features: [
+                    [isArabic ? 'كل شيء في حزمة الاستضافة' : 'Everything in hosted package'],
+                    [isArabic ? 'تحديثات برنامج مدى الحياة' : 'Lifetime software updates'],
+                    [isArabic ? 'دعم عملاء أولوي' : 'Priority customer support'],
+                    [isArabic ? 'مساعدة كاملة في الترحيل' : 'Full migration assistance'],
+                  ],
+                },
+              ].map((pkg) => (
+                <div key={pkg.planId} className="bg-[#050505] p-6 flex flex-col">
+                  <div className="text-4xl font-black text-gold-400 mb-1 tracking-tightest">{pkg.price}</div>
+                  <div className="font-bold text-white mb-4 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    {isArabic ? pkg.titleAr : pkg.titleEn}
+                  </div>
+                  <ul className="space-y-2 text-silver-400 text-sm mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    {pkg.features.map(([f], fi) => (
+                      <li key={fi} className="flex items-start gap-2">
+                        <span className="text-gold-500 flex-shrink-0">&#10003;</span>{f}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="space-y-2">
+                    <PayPalButton planId={pkg.planId} label={`Buy Now — ${pkg.price}`} />
+                    <CardButton href={`mailto:info@marketersassets.com?subject=${encodeURIComponent((isArabic ? pkg.titleAr : pkg.titleEn) + ' - Card Payment')}`}>
+                      {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
+                    </CardButton>
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
-          <p className="text-gray-600 text-xs mt-4 text-center italic" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-            {isArabic ? 'إنفاق نموذجي للمشغل. أعد توجيه المدخرات نحو النمو.' : 'Note: Typical operator spend. Redirect savings to growth.'}
-          </p>
-        </div>
+            </div>
 
-        <InstitutionalDirective isArabic={isArabic} />
-
-      </section>
-
-      <footer className="border-t border-gold-500/20 py-8 sm:py-12" dir={isArabic ? 'rtl' : 'ltr'}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-8">
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
-            <div>
-              <Logo size="md" className="mb-4" />
-              <p className="text-gray-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <div className="p-5 text-center border-t border-gold-500/10">
+              <p className="text-silver-500 text-xs" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic
-                  ? 'نظام تسويق الذكاء الاصطناعي السيادي — مبني من قِبَل المشغلين، للمشغلين الذين يرفضون استئجار أعمالهم.'
-                  : 'Sovereign AI Marketing OS — Built by operators, for operators who refuse to rent their business.'}
+                  ? 'هذه ملكية قابلة للاستضافة الذاتية. أسعار مبكرة للشركاء الاستراتيجيين فقط.'
+                  : 'Self-hostable ownership. You handle hosting/compute after one-time payment. Early pricing for strategic partners only.'}
               </p>
-            </div>
-
-            <div>
-              <h4 className="text-white font-bold mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'روابط سريعة' : 'Quick Links'}
-              </h4>
-              <div className="space-y-2">
-                <Link to="/support" className="block text-gray-400 hover:text-gold-500 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                  {isArabic ? 'مركز الدعم' : 'Support Center'}
-                </Link>
-                <Link to="/privacy" className="block text-gray-400 hover:text-gold-500 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                  {isArabic ? 'سياسة الخصوصية' : 'Privacy Policy'}
-                </Link>
-                <Link to="/terms" className="block text-gray-400 hover:text-gold-500 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                  {isArabic ? 'شروط الخدمة' : 'Terms of Service'}
-                </Link>
-                <a href="https://docs.marketersassets.com" target="_blank" rel="noopener noreferrer" className="block text-gray-400 hover:text-gold-500 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                  {isArabic ? 'التوثيق' : 'Documentation'}
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-white font-bold mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'تواصل معنا' : 'Contact'}
-              </h4>
-              <div className="space-y-2 text-gray-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                <p>{isArabic ? 'البريد: ' : 'Email: '}<a href="mailto:info@marketersassets.com" className="text-gold-500 hover:text-gold-400 transition">info@marketersassets.com</a></p>
-                <p>{isArabic ? 'الدعم: ' : 'Support: '}<a href="mailto:support@marketersassets.com" className="text-gold-500 hover:text-gold-400 transition">support@marketersassets.com</a></p>
-                <p>{isArabic ? 'وقت الاستجابة: 24 ساعة' : 'Response time: 24 hours'}</p>
-              </div>
             </div>
           </div>
 
-          <div className="border-t border-gold-500/20 pt-8 space-y-6">
-            <div className="bg-red-900/20 border border-red-500/50 p-4 rounded-xl max-w-4xl mx-auto">
-              <p className="text-gray-300 text-sm leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                <strong className="text-red-400 text-base">{isArabic ? 'إخلاء مسؤولية الأرباح: ' : 'EARNINGS DISCLAIMER: '}</strong>
-                {isArabic
-                  ? 'النتائج ليست نموذجية. الشهادات والأمثلة الموضحة تمثل تجربتنا الخاصة مع هذا البرنامج. ستختلف النتائج الفردية وتعتمد على جهدك واستراتيجيتك وظروف السوق ونموذج عملك. لا يتم تقديم أي مطالبات أو ضمانات دخل. ينطوي كل عمل تجاري على مخاطر وجهد مستمر.'
-                  : 'Results not typical. The testimonials and examples shown represent our own experience with this software. Individual results will vary and depend on your effort, strategy, market conditions, and business model. No income claims or guarantees are made. All business involves risk and consistent effort.'}
+          <div className="rounded-2xl bg-gradient-to-br from-black to-red-900/10 border border-gold-500/20 p-8 sm:p-10 mb-10">
+            <h3 className="text-2xl sm:text-3xl font-black text-gold-400 mb-4 text-center tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              {isArabic ? 'جاهز للتوقف عن الاستئجار والبدء في الامتلاك؟' : 'Ready to Stop Renting and Start Owning?'}
+            </h3>
+            <p className="text-silver-300 text-center mb-8 max-w-2xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              {isArabic
+                ? 'انضم إلى المشغلين الذين يبنون إمبراطوريات تسويقية سيادية. احصل على وصول فوري لجميع الوحدات الـ 34.'
+                : 'Join the operators building sovereign marketing empires. Get immediate access to all 34 modules and start generating unlimited marketing assets today.'}
+            </p>
+            <div className="text-center max-w-xs mx-auto mb-6">
+              <PlanButton to="/plans/elite">
+                {isArabic ? 'احصل على وصول فوري — $220/mo' : 'Get Instant Access — $220/mo'}
+              </PlanButton>
+              <p className="text-silver-500 text-xs mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'الخطة الأكثر شعبية — قم بالترقية أو التبديل في أي وقت' : 'Most popular plan — upgrade or switch anytime'}
               </p>
             </div>
-
-            <div className="text-center space-y-3">
-              <p className="text-gray-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? '© 2026 MarketersAssets.com — جميع الحقوق محفوظة.' : '© 2026 MarketersAssets.com — All rights reserved.'}
-              </p>
-              <p className="text-gold-500 text-sm font-bold" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-                {isArabic ? 'ملاحظة: أسعار التصدير السيادي مقفلة للأعضاء الـ 100 التاليين فقط.' : 'P.S. Sovereign Export pricing locked for next 100 members only.'}
+            <div className="flex flex-wrap justify-center gap-6 mb-8">
+              {[
+                isArabic ? 'دفع آمن' : 'Secure Payment',
+                isArabic ? 'ضمان 30 يوم' : '30-Day Guarantee',
+                isArabic ? 'وصول فوري' : 'Instant Access',
+              ].map((label) => (
+                <div key={label} className="flex items-center gap-2 text-silver-300 text-sm">
+                  <Shield size={14} className="text-gold-500" />
+                  <span style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="bg-gradient-to-r from-gold-600 to-gold-500 text-black p-6 sm:p-8 rounded-xl text-center">
+              <div className="font-black text-xl sm:text-2xl mb-3" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'ضمان الاحتفاظ بالأصول' : 'KEEP THE ASSETS GUARANTEE'}
+              </div>
+              <p className="text-base" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic
+                  ? 'ضمان استرداد الأموال خلال 30 يوماً. غير راضٍ؟ احصل على استرداد كامل واحتفظ بكل ما أنشأته.'
+                  : '30-day money-back guarantee. Export and keep all your code. Not satisfied? Full refund and keep everything you created.'}
               </p>
             </div>
           </div>
-        </div>
-      </footer>
+
+          <div className="grid sm:grid-cols-2 gap-4 mb-10">
+            <div className="bento-card p-6">
+              <h4 className="text-lg font-black text-white mb-5 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'فحص الواقع' : 'The Reality Check'}
+              </h4>
+              <ul className="space-y-3">
+                {[
+                  { en: 'Why 6–10 subs? → One platform replaces them → savings buy true ownership.', ar: 'لماذا 6–10 اشتراكات؟ ← منصة واحدة تستبدلها.' },
+                  { en: 'We charge upfront → no lock-in billing.', ar: 'نحن نفرض رسوماً مقدمًا ← لا فواتير قيد.' },
+                  { en: 'Unrestricted: removes layers that kill copy.', ar: 'غير مقيد: يزيل الطبقات التي تقتل النصوص.' },
+                  { en: 'Guarantee: 30-day keep-assets refund on subs.', ar: 'ضمان: استرداد 30 يوم مع الاحتفاظ بالأصول.' },
+                  { en: 'No hidden catches.', ar: 'لا حيل خفية.' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="text-gold-500 flex-shrink-0 mt-0.5">&#10003;</span>
+                    <span className="text-silver-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                      {isArabic ? item.ar : item.en}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bento-card p-6 overflow-x-auto">
+              <h4 className="text-lg font-black text-white mb-5 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'مجموعتك مقابل الملكية' : 'Your Stack vs Ownership'}
+              </h4>
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-white/[0.06]">
+                    <th className="pb-3 text-left text-silver-500 font-medium" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'الحالي' : 'Current'}</th>
+                    <th className="pb-3 text-left text-gold-400 font-bold" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'أصول المسوقين' : 'Marketers Assets'}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.04]">
+                  {[
+                    { en: ['6–10 fragmented subs', '34 modules included'], ar: ['6–10 اشتراكات مجزأة', '34 وحدة مدرجة'] },
+                    { en: ['Limits + fees', 'Unlimited everything'], ar: ['حدود + رسوم', 'كل شيء غير محدود'] },
+                    { en: ['$500–$1,500/mo', '$499+ one-time'], ar: ['500–1,500 دولار/شهر', '499+ دولار مرة واحدة'] },
+                    { en: ['$6k–$18k/year', '$0/year after'], ar: ['6,000–18,000 دولار/سنة', '0 دولار/سنة بعد ذلك'] },
+                  ].map((row, i) => (
+                    <tr key={i}>
+                      <td className="py-3 text-silver-500 text-xs" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                        {isArabic ? row.ar[0] : row.en[0]}
+                      </td>
+                      <td className="py-3 text-gold-400 font-bold text-xs" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                        {isArabic ? row.ar[1] : row.en[1]}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <InstitutionalDirective isArabic={isArabic} />
+        </section>
+
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16" id="auth-panel">
+          <div className="spotlight-red relative rounded-2xl bento-card p-8 sm:p-12 max-w-md mx-auto">
+            <div className="text-center mb-6">
+              <MonoLabel className="text-silver-500 mb-2 block">
+                {isSignUp ? (isArabic ? 'حساب جديد' : 'CREATE ACCOUNT') : (isArabic ? 'الدخول للمنصة' : 'OPERATOR LOGIN')}
+              </MonoLabel>
+              <h3 className="text-2xl font-black text-white tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isSignUp
+                  ? (isArabic ? 'احصل على البيان السيادي' : 'Get The Sovereign Manifesto')
+                  : (isArabic ? 'تسجيل الدخول' : 'Enter Command Center')}
+              </h3>
+            </div>
+
+            <form onSubmit={handleAuth} className="space-y-3">
+              <input
+                type="email"
+                placeholder={isArabic ? 'البريد الإلكتروني' : 'Email'}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-white/[0.04] border border-white/10 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-gold-500/50 transition text-sm"
+                required
+              />
+              <input
+                type="password"
+                placeholder={isArabic ? 'كلمة المرور' : 'Password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-white/[0.04] border border-white/10 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-gold-500/50 transition text-sm"
+                required
+              />
+              {error && (
+                <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-2 rounded-lg text-sm">
+                  {error}
+                </div>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-black py-4 rounded-xl text-sm tracking-wide transition disabled:opacity-50 flex items-center justify-center gap-2"
+              >
+                {loading ? (isArabic ? 'جارٍ المعالجة...' : 'Processing...') : (
+                  isSignUp
+                    ? <>{isArabic ? 'إطلاق نظام التسويق' : 'Launch My Marketing OS'} <ChevronRight size={16} /></>
+                    : <>{isArabic ? 'الدخول إلى مركز القيادة' : 'Enter Command Center'} <ChevronRight size={16} /></>
+                )}
+              </button>
+            </form>
+
+            <button
+              onClick={() => setIsSignUp(!isSignUp)}
+              className="mt-4 w-full text-gold-500 hover:text-gold-400 text-sm transition text-center underline underline-offset-4"
+            >
+              {isSignUp
+                ? (isArabic ? 'لديك حساب؟ سجّل الدخول' : 'Already have an account? Sign In')
+                : (isArabic ? 'ليس لديك حساب؟ أنشئ واحداً' : "Don't have an account? Sign Up")}
+            </button>
+
+            {isSignUp && (
+              <p className="mt-4 text-silver-500 text-xs text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                {isArabic ? 'رد بـ "تم" على أول بريد → افتح الوحدة الإضافية' : 'Reply "Got it" to first email → unlock bonus module'}
+              </p>
+            )}
+          </div>
+        </section>
+
+        <footer className="border-t border-white/[0.06] py-12" dir={isArabic ? 'rtl' : 'ltr'}>
+          <div className="max-w-6xl mx-auto px-4 sm:px-8">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 mb-10">
+              <div>
+                <Logo size="md" className="mb-4" />
+                <p className="text-silver-500 text-sm leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  {isArabic
+                    ? 'نظام تسويق الذكاء الاصطناعي السيادي — مبني من قِبَل المشغلين، للمشغلين.'
+                    : 'Sovereign AI Marketing OS — Built by operators, for operators who refuse to rent their business.'}
+                </p>
+              </div>
+              <div>
+                <h4 className="text-white font-bold mb-4 text-sm tracking-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  {isArabic ? 'روابط سريعة' : 'Quick Links'}
+                </h4>
+                <div className="space-y-2">
+                  {[
+                    { to: '/support', en: 'Support Center', ar: 'مركز الدعم' },
+                    { to: '/privacy', en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
+                    { to: '/terms', en: 'Terms of Service', ar: 'شروط الخدمة' },
+                  ].map((link) => (
+                    <Link key={link.to} to={link.to} className="block text-silver-500 hover:text-gold-400 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                      {isArabic ? link.ar : link.en}
+                    </Link>
+                  ))}
+                  <a href="https://docs.marketersassets.com" target="_blank" rel="noopener noreferrer"
+                    className="block text-silver-500 hover:text-gold-400 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    {isArabic ? 'التوثيق' : 'Documentation'}
+                  </a>
+                </div>
+              </div>
+              <div>
+                <h4 className="text-white font-bold mb-4 text-sm tracking-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  {isArabic ? 'تواصل معنا' : 'Contact'}
+                </h4>
+                <div className="space-y-2 text-silver-500 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  <p>{isArabic ? 'البريد: ' : 'Email: '}<a href="mailto:info@marketersassets.com" className="text-gold-400 hover:text-gold-300 transition">info@marketersassets.com</a></p>
+                  <p>{isArabic ? 'الدعم: ' : 'Support: '}<a href="mailto:support@marketersassets.com" className="text-gold-400 hover:text-gold-300 transition">support@marketersassets.com</a></p>
+                  <p>{isArabic ? 'وقت الاستجابة: 24 ساعة' : 'Response time: 24 hours'}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-white/[0.06] pt-8 space-y-6">
+              <div className="bg-red-900/10 border border-red-500/20 p-4 rounded-xl max-w-4xl mx-auto">
+                <p className="text-silver-400 text-xs leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  <strong className="text-red-400 text-sm">{isArabic ? 'إخلاء مسؤولية الأرباح: ' : 'EARNINGS DISCLAIMER: '}</strong>
+                  {isArabic
+                    ? 'النتائج ليست نموذجية. ستختلف النتائج الفردية وتعتمد على جهدك واستراتيجيتك وظروف السوق. لا يتم تقديم أي مطالبات أو ضمانات دخل.'
+                    : 'Results not typical. Individual results will vary and depend on your effort, strategy, and market conditions. No income claims or guarantees are made. All business involves risk and consistent effort.'}
+                </p>
+              </div>
+              <div className="text-center space-y-2">
+                <p className="text-silver-600 text-sm">
+                  {isArabic ? '© 2026 MarketersAssets.com — جميع الحقوق محفوظة.' : '© 2026 MarketersAssets.com — All rights reserved.'}
+                </p>
+                <p className="text-gold-500/70 text-sm font-bold" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  {isArabic ? 'ملاحظة: أسعار التصدير السيادي مقفلة للأعضاء الـ 100 التاليين فقط.' : 'P.S. Sovereign Export pricing locked for next 100 members only.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+
       <Footer />
       <ClawAssistant />
     </div>
