@@ -119,6 +119,14 @@ export default function PayPalButton({ planId, label = 'Get Started', className 
             })
             const result = await res.json()
             if (result.success || result.status === 'pending') {
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'conversion', {
+                  send_to: 'AW-17935161487/KVjPCIbTi_8bEI-xk-hC',
+                  value: 1.0,
+                  currency: 'AUD',
+                  transaction_id: data.subscriptionID || '',
+                })
+              }
               setSuccess(true)
               setTimeout(() => navigate('/success'), 1500)
             } else {
@@ -154,7 +162,17 @@ export default function PayPalButton({ planId, label = 'Get Started', className 
       })
       const data = await res.json()
       if (!res.ok || !data.approveUrl) throw new Error(data.error || 'Failed to create order')
-      window.location.href = data.approveUrl
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-17935161487/KVjPCIbTi_8bEI-xk-hC',
+          value: 1.0,
+          currency: 'AUD',
+          transaction_id: data.orderId || '',
+          event_callback: () => { window.location.href = data.approveUrl },
+        })
+      } else {
+        window.location.href = data.approveUrl
+      }
     } catch (err: any) {
       setError(err.message || 'Payment failed. Please try again.')
       setRedirecting(false)
