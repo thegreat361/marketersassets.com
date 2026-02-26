@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { X, Send, ChevronDown, Bot } from 'lucide-react'
+import { X, Send, Bot } from 'lucide-react'
 
 interface Message {
   role: 'claw' | 'user'
@@ -154,7 +154,6 @@ export default function ClawAssistant() {
         </div>
       )}
 
-      {!open && false && <ChevronDown />}
     </>
   )
 }

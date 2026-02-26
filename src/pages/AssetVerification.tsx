@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { CheckCircle, TrendingUp, Calendar, User, ArrowLeft } from 'lucide-react'
+import { CheckCircle, TrendingUp, Calendar, User, ArrowLeft, AlertCircle } from 'lucide-react'
 
 interface Asset {
   asset_id: string
@@ -17,6 +17,7 @@ export default function AssetVerification() {
   const navigate = useNavigate()
   const [asset, setAsset] = useState<Asset | null>(null)
   const [loading, setLoading] = useState(true)
+  const [fetchError, setFetchError] = useState('')
 
   useEffect(() => {
     loadAsset()
@@ -31,10 +32,13 @@ export default function AssetVerification() {
         headers: { 'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}` }
       })
       const json = await res.json()
-      if (json.asset) {
+      if (!res.ok) {
+        setFetchError(json.error || `Server error: ${res.status}`)
+      } else if (json.asset) {
         setAsset(json.asset)
       }
-    } catch (_err) {
+    } catch (err: any) {
+      setFetchError(err?.message || 'Network error — unable to verify asset.')
     } finally {
       setLoading(false)
     }
@@ -52,18 +56,24 @@ export default function AssetVerification() {
 
   if (!asset) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-black via-purple-900/20 to-red-900/20 flex items-center justify-center p-8">
+      <div className="min-h-screen bg-gradient-to-br from-black via-gray-900/20 to-red-900/20 flex items-center justify-center p-8">
         <div className="max-w-md text-center">
-          <div className="text-6xl mb-6">🔍</div>
+          <AlertCircle size={56} className="mx-auto mb-4 text-red-500" />
           <h1 className="text-3xl font-black text-red-500 mb-4">
-            Asset Not Found
+            {fetchError ? 'Verification Failed' : 'Asset Not Found'}
           </h1>
-          <p className="text-black mb-6 bg-white/90 px-4 py-2 rounded-lg inline-block">
-            The asset you're looking for doesn't exist or has been removed.
-          </p>
+          {fetchError ? (
+            <div className="mb-6 bg-red-950/60 border border-red-500/40 text-red-300 text-sm px-5 py-3 rounded-xl text-left">
+              <span className="font-bold block mb-1">Error:</span> {fetchError}
+            </div>
+          ) : (
+            <p className="text-gray-400 mb-6">
+              The asset you're looking for doesn't exist or has been removed.
+            </p>
+          )}
           <button
             onClick={() => navigate('/')}
-            className="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-black font-bold px-8 py-3 rounded-xl transition"
+            className="bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-500 hover:to-yellow-400 text-black font-bold px-8 py-3 rounded-xl transition"
           >
             Go to Homepage
           </button>
