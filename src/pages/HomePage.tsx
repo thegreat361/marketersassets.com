@@ -131,7 +131,7 @@ function InstitutionalDirective() {
 export default function HomePage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [isSignUp, setIsSignUp] = useState(false)
+  const [isSignUp, setIsSignUp] = useState(true)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
@@ -165,9 +165,9 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-purple-900/20 to-red-900/20">
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-black px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold tracking-wider animate-pulse max-w-[90vw] text-center">
-        Attention: Affiliates, Media Buyers & Agency Owners Tired of Renting Their Business
+    <div className="min-h-screen bg-gradient-to-br from-black via-[#0d0d0a] to-[#120f00]">
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-[#B8860B] text-black px-4 sm:px-6 py-2 text-xs sm:text-sm font-bold tracking-wider animate-pulse max-w-[90vw] text-center z-10">
+        Attention: Affiliates, Media Buyers &amp; Agency Owners Tired of Renting Their Business
       </div>
 
       <nav className="pt-20 pb-8 px-4 sm:px-8 border-b border-gold-500/20">
@@ -177,7 +177,7 @@ export default function HomePage() {
       </nav>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 text-center">
-        <div className="inline-block bg-purple-700/30 border border-purple-500 px-6 py-2 mb-8 text-purple-300 text-sm font-bold tracking-wider">
+        <div className="inline-block bg-[#B8860B]/15 border border-[#B8860B]/60 px-6 py-2 mb-8 text-[#d4a832] text-sm font-bold tracking-wider">
           SOVEREIGN AI MARKETING OS
         </div>
 
@@ -254,26 +254,43 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="max-w-md mx-auto bg-black/50 border border-gold-500 p-8 rounded-xl backdrop-blur">
-          <h3 className="text-gold-500 text-2xl font-bold mb-6">
-            {isSignUp ? 'GET THE SOVEREIGN MANIFESTO (FREE)' : 'OPERATOR LOGIN'}
-          </h3>
+        <div className="max-w-md mx-auto bg-black/60 border border-[#B8860B] p-8 rounded-xl backdrop-blur" style={{ boxShadow: '0 0 40px rgba(184,134,11,0.08)' }}>
+          {isSignUp ? (
+            <>
+              <div className="flex items-center gap-2 justify-center mb-3">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-green-400 text-xs font-bold tracking-widest uppercase">Accepting New Members</span>
+              </div>
+              <h3 className="text-[#d4a832] text-2xl font-black mb-2 text-center">
+                Start Your Free Account
+              </h3>
+              <p className="text-gray-400 text-sm text-center mb-6">
+                Access all 34 AI modules — no credit card required to register
+              </p>
+            </>
+          ) : (
+            <>
+              <h3 className="text-[#d4a832] text-2xl font-black mb-6 text-center">
+                Operator Login
+              </h3>
+            </>
+          )}
 
           <form onSubmit={handleAuth} className="space-y-4">
             <input
               type="email"
-              placeholder="Email"
+              placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-black/70 border border-purple-500/30 text-white px-4 py-3 rounded focus:outline-none focus:border-gold-500 transition"
+              className="w-full bg-black/70 border border-[#B8860B]/30 text-white px-4 py-3 rounded focus:outline-none focus:border-[#B8860B] transition placeholder-gray-600"
               required
             />
             <input
               type="password"
-              placeholder="Password"
+              placeholder={isSignUp ? 'Create a password' : 'Password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-black/70 border border-purple-500/30 text-white px-4 py-3 rounded focus:outline-none focus:border-gold-500 transition"
+              className="w-full bg-black/70 border border-[#B8860B]/30 text-white px-4 py-3 rounded focus:outline-none focus:border-[#B8860B] transition placeholder-gray-600"
               required
             />
 
@@ -286,28 +303,31 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-bold py-4 rounded-xl uppercase tracking-wider transition disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full font-black py-4 rounded-xl uppercase tracking-wider transition disabled:opacity-50 flex items-center justify-center gap-2 text-black"
+              style={{ background: 'linear-gradient(135deg, #d4a832 0%, #B8860B 100%)', fontSize: '0.95rem', letterSpacing: '0.08em' }}
             >
               {loading ? 'Processing...' : (isSignUp ? (
-                <>Launch My Marketing OS <ChevronRight size={20} /></>
+                <>Get Instant Access — Free <ChevronRight size={20} /></>
               ) : (
                 <>Enter Command Center <ChevronRight size={20} /></>
               ))}
             </button>
           </form>
 
+          <div className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-600">
+            <span>Secure &amp; Encrypted</span>
+            <span>&#8226;</span>
+            <span>No Spam</span>
+            <span>&#8226;</span>
+            <span>Cancel Anytime</span>
+          </div>
+
           <button
             onClick={() => setIsSignUp(!isSignUp)}
-            className="mt-4 text-gold-500 hover:text-gold-400 text-sm underline"
+            className="mt-4 w-full text-[#B8860B]/70 hover:text-[#B8860B] text-sm text-center transition"
           >
-            {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
+            {isSignUp ? 'Already have an account? Sign In' : "New here? Create a free account"}
           </button>
-
-          {isSignUp && (
-            <p className="mt-6 text-gray-500 text-xs">
-              Reply "Got it" to first email → unlock bonus module
-            </p>
-          )}
         </div>
       </section>
 
@@ -358,20 +378,20 @@ export default function HomePage() {
 
           <div className="bg-gradient-to-br from-red-900/30 to-black border-2 border-red-500 p-6 rounded-xl hover:border-red-400 transition">
             <Zap className="text-red-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2">Uncensored AI 🔥</h4>
+            <h4 className="text-xl font-bold text-white mb-2">Direct Response Engine</h4>
             <p className="text-gray-300 text-sm mb-3">
-              No-filter text generation engine. Create savage direct response copy, controversial affiliate promos, and NSFW marketing materials without restrictions.
+              High-conversion copywriting engine for direct response ads, affiliate promos, and sales pages — trained on proven marketing frameworks.
             </p>
             <div className="text-red-400 text-xs font-bold">5 MODULES</div>
           </div>
 
-          <div className="bg-gradient-to-br from-purple-900/30 to-black border-2 border-purple-500 p-6 rounded-xl hover:border-purple-400 transition">
-            <Radio className="text-purple-500 mb-4" size={40} />
-            <h4 className="text-xl font-bold text-white mb-2">Reaction Forge 📹</h4>
+          <div className="bg-gradient-to-br from-[#1a1200]/60 to-black border-2 border-[#B8860B]/60 p-6 rounded-xl hover:border-[#B8860B] transition">
+            <Radio className="text-[#B8860B] mb-4" size={40} />
+            <h4 className="text-xl font-bold text-white mb-2">Reaction Forge</h4>
             <p className="text-gray-300 text-sm mb-3">
               HD reaction video creator with PiP overlay. Record live reactions to any media, edit in-browser, and export sovereign MP4 files with ownership deed.
             </p>
-            <div className="text-purple-400 text-xs font-bold">4 MODULES</div>
+            <div className="text-[#B8860B] text-xs font-bold">4 MODULES</div>
           </div>
         </div>
 
