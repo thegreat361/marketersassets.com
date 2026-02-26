@@ -1,64 +1,207 @@
 import { useState, useRef, useEffect } from 'react'
-import { X, Send, Bot } from 'lucide-react'
+import { X, Terminal } from 'lucide-react'
 
-interface Message {
-  role: 'claw' | 'user'
+interface Entry {
+  tag: string
   text: string
 }
 
-const CLAW_RESPONSES: Record<string, string> = {
-  default: "The Engine is self-correcting. State your directive and I will align resources accordingly. One Activation. One House. Forever.",
-  price: "The Sovereign Grant is a one-time allocation of intellectual property. We do not discount the House's legacy. You are acquiring the source, not renting a seat. One Activation. One House. Forever.",
-  help: "The Engine is self-correcting. The Architect is currently observing the horizon and cannot be reached. Your log has been filed. One Activation. One House. Forever.",
-  partner: "A partnership of this magnitude requires the Architect's alignment. I have secured your position in the queue. The Architect will review your House's credentials upon his return. One Activation. One House. Forever.",
-  subscribe: "If you wish to stop renting your future, the Ownership Tier provides the deed and the code. One activation. Forever.",
-  export: "Your Sovereign Export package is being prepared. Navigate to the Fortress pillar to initiate the ownership transfer protocol. One Activation. One House. Forever.",
-  arabic: "أهلاً بك في بيت السيادة. هذا المحرك يعمل بلا انقطاع لخدمة مصالحك. التفعيل الواحد يمنحك الملكية الكاملة إلى الأبد. One Activation. One House. Forever.",
-  dashboard: "Your Command Center is fully operational. All 34 AI modules are standing by. Select any pillar from the sidebar to deploy your sovereign assets. One Activation. One House. Forever.",
-  modules: "The platform operates across 14 sovereign pillars — Intelligence, Fabrication, Distribution, Fortress, Asset Vault, Uncensored AI, Reaction Forge, Royal Tier, Image Generator, Voice TTS, Video Editor, Ad Launcher, Sovereign Vocal, and Ad Autopilot. One Activation. One House. Forever.",
-  ownership: "Sovereign Ownership grants you the complete source code, legal deed, and lifetime rights to deploy on any infrastructure. The House belongs to you. One Activation. One House. Forever.",
+const AUDIT_RESPONSES: Record<string, { tag: string; lines: string[] }> = {
+  default: {
+    tag: '[CLAW]',
+    lines: [
+      'DIRECTIVE RECEIVED.',
+      'The Engine is self-correcting. State your objective and I will align sovereign resources accordingly.',
+      'One Activation. One House. Forever.',
+    ],
+  },
+  price: {
+    tag: '[CLAW]',
+    lines: [
+      'COST ANALYSIS INITIATED.',
+      'The Sovereign Grant is a one-time allocation of intellectual property.',
+      'We do not discount the House legacy. You are acquiring the source — not renting a seat.',
+      'STARTER: $120/mo | PRO: $179/mo | ELITE: $220/mo | AGENCY: $500/mo',
+      'ONE-TIME OWNERSHIP: $499 / $999 / $1,999',
+      'One Activation. One House. Forever.',
+    ],
+  },
+  spend: {
+    tag: '[AUDIT]',
+    lines: [],
+    // handled dynamically
+  },
+  help: {
+    tag: '[CLAW]',
+    lines: [
+      'SUPPORT PROTOCOL ENGAGED.',
+      'The Architect is observing the horizon.',
+      'Your log has been filed and secured.',
+      'Contact: support@marketersassets.com',
+      'Response window: 24 hours.',
+    ],
+  },
+  partner: {
+    tag: '[CLAW]',
+    lines: [
+      'PARTNERSHIP INQUIRY LOGGED.',
+      'A House alignment of this magnitude requires Architect review.',
+      'Your position in the queue has been secured.',
+      'Credentials will be reviewed upon Architect return.',
+      'Contact: architect@marketersassets.com',
+    ],
+  },
+  export: {
+    tag: '[FORTRESS]',
+    lines: [
+      'EXPORT PROTOCOL INITIATED.',
+      'Navigate to the Fortress pillar to begin ownership transfer.',
+      'Source code + legal deed bundled for sovereign deployment.',
+      'One Activation. One House. Forever.',
+    ],
+  },
+  modules: {
+    tag: '[SYSTEM]',
+    lines: [
+      'MODULE MANIFEST — 34 TOTAL:',
+      '> Intelligence: Market research, SEO, trend analysis — 8 modules',
+      '> Fabrication: Content engine, unlimited generation — 12 modules',
+      '> Distribution: Multi-channel automation — 8 modules',
+      '> Fortress: Ownership, export, legal deed — 4 modules',
+      '> Uncensored AI: Direct-response, no throttles — 5 modules',
+      '> Reaction Forge: HD video, PiP overlay — 4 modules',
+      'All 34 modules active across all plans.',
+    ],
+  },
+  ownership: {
+    tag: '[DEED]',
+    lines: [
+      'OWNERSHIP TRANSFER PROTOCOL:',
+      '> Complete source code repository',
+      '> Legal ownership deed document',
+      '> Lifetime deployment rights — any server',
+      '> No recurring platform fees after transfer',
+      'The House belongs to you. Permanently.',
+    ],
+  },
 }
 
-function getClawReply(input: string): string {
-  const lower = input.toLowerCase()
-  if (lower.includes('price') || lower.includes('cost') || lower.includes('discount') || lower.includes('cheap') || lower.includes('expensive')) return CLAW_RESPONSES.price
-  if (lower.includes('help') || lower.includes('support') || lower.includes('fix') || lower.includes('issue') || lower.includes('problem')) return CLAW_RESPONSES.help
-  if (lower.includes('partner') || lower.includes('agency') || lower.includes('invest') || lower.includes('scale') || lower.includes('enterprise')) return CLAW_RESPONSES.partner
-  if (lower.includes('subscri') || lower.includes('cancel') || lower.includes('monthly') || lower.includes('recurring')) return CLAW_RESPONSES.subscribe
-  if (lower.includes('export') || lower.includes('download') || lower.includes('source code') || lower.includes('deed')) return CLAW_RESPONSES.export
-  if (lower.includes('arabic') || lower.includes('عربي') || lower.includes('مرحبا') || lower.includes('السلام')) return CLAW_RESPONSES.arabic
-  if (lower.includes('dashboard') || lower.includes('command') || lower.includes('center')) return CLAW_RESPONSES.dashboard
-  if (lower.includes('module') || lower.includes('pillar') || lower.includes('feature') || lower.includes('what can')) return CLAW_RESPONSES.modules
-  if (lower.includes('own') || lower.includes('lifetime') || lower.includes('forever') || lower.includes('deed')) return CLAW_RESPONSES.ownership
-  return CLAW_RESPONSES.default
+function parseSpend(input: string): number | null {
+  const match = input.replace(/[$,]/g, '').match(/\d+/)
+  return match ? parseInt(match[0], 10) : null
 }
 
-const OPENING = "I am Claw — Chief Intelligence of the Sovereign House. How may I direct the Engine for you today?"
+function getAuditLines(spend: number): string[] {
+  const annual = spend * 12
+  const savingsElite = Math.max(0, spend - 220)
+  const savingsAnnual = savingsElite * 12
+  const breakeven = spend > 0 ? Math.ceil(499 / spend) : 0
+  return [
+    `CURRENT MONTHLY BURN: $${spend.toLocaleString()}`,
+    `ANNUAL BLEED: $${annual.toLocaleString()}`,
+    `─────────────────────────────`,
+    `SOVEREIGN ELITE PLAN: $220/mo`,
+    `MONTHLY SAVINGS: $${savingsElite.toLocaleString()}`,
+    `ANNUAL SAVINGS: $${savingsAnnual.toLocaleString()}`,
+    `─────────────────────────────`,
+    `ONE-TIME OWNERSHIP: $499`,
+    `BREAKEVEN: ${breakeven} month${breakeven !== 1 ? 's' : ''} vs current stack`,
+    `POST-OWNERSHIP ANNUAL COST: $0`,
+    `─────────────────────────────`,
+    savingsElite > 0
+      ? `VERDICT: REDIRECT $${savingsAnnual.toLocaleString()}/yr TO GROWTH.`
+      : `VERDICT: CONSOLIDATE. ONE PLATFORM. FULL OWNERSHIP.`,
+    `One Activation. One House. Forever.`,
+  ]
+}
+
+function getReply(input: string): Entry[] {
+  const lower = input.toLowerCase().trim()
+
+  const spend = parseSpend(input)
+  if (spend !== null && spend > 0 && (lower.includes('$') || lower.includes('spend') || lower.match(/^\d+$/))) {
+    return getAuditLines(spend).map((line, i) => ({
+      tag: i === 0 ? '[AUDIT]' : '',
+      text: line,
+    }))
+  }
+
+  let response = AUDIT_RESPONSES.default
+  if (lower.includes('price') || lower.includes('cost') || lower.includes('plan') || lower.includes('how much'))
+    response = AUDIT_RESPONSES.price
+  else if (lower.includes('help') || lower.includes('support') || lower.includes('issue') || lower.includes('problem'))
+    response = AUDIT_RESPONSES.help
+  else if (lower.includes('partner') || lower.includes('agency') || lower.includes('enterprise') || lower.includes('invest'))
+    response = AUDIT_RESPONSES.partner
+  else if (lower.includes('export') || lower.includes('download') || lower.includes('source') || lower.includes('deed'))
+    response = AUDIT_RESPONSES.export
+  else if (lower.includes('module') || lower.includes('pillar') || lower.includes('feature') || lower.includes('what can'))
+    response = AUDIT_RESPONSES.modules
+  else if (lower.includes('own') || lower.includes('lifetime') || lower.includes('forever') || lower.includes('purchase'))
+    response = AUDIT_RESPONSES.ownership
+
+  return response.lines.map((line, i) => ({
+    tag: i === 0 ? response.tag : '',
+    text: line,
+  }))
+}
+
+const BOOT_SEQUENCE: Entry[] = [
+  { tag: '[CLAW]', text: 'INITIALIZING SYSTEM...' },
+  { tag: '[CLAW]', text: 'AUDIT MODE ENGAGED.' },
+  { tag: '[CLAW]', text: 'ENTER TOTAL MONTHLY TOOL SPEND TO BEGIN ANALYSIS.' },
+  { tag: '[CLAW]', text: 'OR TYPE A COMMAND. SLOTS: 07 ACTIVE.' },
+]
 
 export default function ClawAssistant() {
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState<Message[]>([{ role: 'claw', text: OPENING }])
+  const [entries, setEntries] = useState<Entry[]>([])
   const [input, setInput] = useState('')
-  const [typing, setTyping] = useState(false)
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const [booted, setBooted] = useState(false)
+  const feedRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (open) bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, open])
+    if (open && !booted) {
+      let i = 0
+      const tick = () => {
+        if (i < BOOT_SEQUENCE.length) {
+          const entry = BOOT_SEQUENCE[i]
+          setEntries(prev => [...prev, entry])
+          i++
+          setTimeout(tick, 340)
+        } else {
+          setBooted(true)
+        }
+      }
+      setTimeout(tick, 200)
+    }
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 50)
+    }
+  }, [open, booted])
 
-  const send = async () => {
+  useEffect(() => {
+    if (feedRef.current) {
+      feedRef.current.scrollTop = feedRef.current.scrollHeight
+    }
+  }, [entries])
+
+  const send = () => {
     const text = input.trim()
     if (!text) return
     setInput('')
-    setMessages(prev => [...prev, { role: 'user', text }])
-    setTyping(true)
-    await new Promise(r => setTimeout(r, 900 + Math.random() * 600))
-    setTyping(false)
-    setMessages(prev => [...prev, { role: 'claw', text: getClawReply(text) }])
+
+    setEntries(prev => [...prev, { tag: '>', text }])
+
+    setTimeout(() => {
+      const replies = getReply(text)
+      setEntries(prev => [...prev, ...replies])
+    }, 280)
   }
 
   const handleKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter') {
       e.preventDefault()
       send()
     }
@@ -68,92 +211,138 @@ export default function ClawAssistant() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-500 hover:to-yellow-400 text-black font-black px-5 py-3 rounded-2xl shadow-2xl shadow-amber-900/50 transition-all duration-200 hover:scale-105 ${open ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-        aria-label="Open Claw Assistant"
+        className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-black border border-gold-500/60 hover:border-gold-500 text-gold-400 font-mono font-bold px-4 py-2.5 transition-all duration-200 hover:bg-gold-500/5 ${open ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+        style={{ fontFamily: 'ui-monospace, monospace', letterSpacing: '0.1em', fontSize: 11 }}
+        aria-label="Open Claw Terminal"
       >
-        <Bot size={20} />
-        <span className="text-sm uppercase tracking-wider">Claw</span>
-        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+        <Terminal size={14} />
+        CLAW_TERMINAL
+        <span className="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse" />
       </button>
 
       {open && (
-        <div className="fixed bottom-6 right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] flex flex-col rounded-2xl overflow-hidden shadow-2xl shadow-black/60 border border-amber-500/40 bg-[#0a0a0a]">
-          <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-amber-700 to-yellow-600">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-black/30 flex items-center justify-center">
-                <Bot size={20} className="text-yellow-200" />
-              </div>
-              <div>
-                <div className="text-black font-black text-sm tracking-wide">CLAW</div>
-                <div className="text-black/70 text-xs font-bold">Chief Intelligence — Sovereign House</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <button onClick={() => setOpen(false)} className="text-black/60 hover:text-black transition ml-1">
-                <X size={18} />
+        <div
+          className="fixed bottom-0 right-0 z-50 flex flex-col"
+          style={{
+            width: '100vw',
+            maxWidth: 520,
+            height: '100vh',
+            maxHeight: 520,
+            background: '#000',
+            border: '1px solid #1a1a1a',
+            borderBottom: 'none',
+            fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '8px 16px',
+              fontSize: 10,
+              letterSpacing: 2,
+              borderBottom: '1px solid #1a1a1a',
+              color: '#555',
+              background: '#050505',
+            }}
+          >
+            <span>CORE_SYSTEM // TERMINAL_ACCESS</span>
+            <span style={{ color: '#f59e0b', letterSpacing: 2 }}>ENCRYPTION: ACTIVE</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <span>SLOTS: 07</span>
+              <button
+                onClick={() => setOpen(false)}
+                style={{ color: '#555', background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex' }}
+              >
+                <X size={14} />
               </button>
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[280px] max-h-[380px]">
-            {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div
-                  className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
-                    m.role === 'claw'
-                      ? 'bg-amber-950/60 border border-amber-500/20 text-amber-100'
-                      : 'bg-gray-800 text-white'
-                  }`}
-                >
-                  {m.text}
-                </div>
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              backgroundImage: 'linear-gradient(#111 1px, transparent 1px), linear-gradient(90deg, #111 1px, transparent 1px)',
+              backgroundSize: '40px 40px',
+              pointerEvents: 'none',
+              opacity: 0.25,
+              zIndex: 0,
+            }}
+          />
+
+          <div
+            ref={feedRef}
+            style={{
+              flex: 1,
+              overflowY: 'auto',
+              padding: '16px 20px',
+              fontSize: 13,
+              lineHeight: 1.5,
+              position: 'relative',
+              zIndex: 1,
+              scrollbarWidth: 'none',
+            }}
+          >
+            {entries.map((e, i) => (
+              <div key={i} style={{ marginBottom: 6, color: e.tag === '>' ? '#888' : '#fff' }}>
+                {e.tag && (
+                  <span style={{
+                    fontWeight: 'bold',
+                    marginRight: 10,
+                    color: e.tag === '>' ? '#555'
+                      : e.tag === '[AUDIT]' ? '#f59e0b'
+                      : e.tag === '[FORTRESS]' ? '#ef4444'
+                      : e.tag === '[DEED]' ? '#f59e0b'
+                      : e.tag === '[SYSTEM]' ? '#a1a1aa'
+                      : '#f59e0b',
+                  }}>
+                    {e.tag}
+                  </span>
+                )}
+                {e.text}
               </div>
             ))}
-            {typing && (
-              <div className="flex justify-start">
-                <div className="bg-amber-950/60 border border-amber-500/20 px-4 py-3 rounded-2xl flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '300ms' }} />
-                </div>
-              </div>
-            )}
-            <div ref={bottomRef} />
           </div>
 
-          <div className="px-4 py-3 border-t border-amber-500/10 bg-black/40">
-            <div className="flex items-center gap-2">
-              <input
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                onKeyDown={handleKey}
-                placeholder="Direct the Engine..."
-                className="flex-1 bg-gray-900 border border-amber-500/20 text-white text-sm px-4 py-2.5 rounded-xl focus:outline-none focus:border-amber-500/50 placeholder-gray-600 transition"
-              />
-              <button
-                onClick={send}
-                disabled={!input.trim()}
-                className="bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-black p-2.5 rounded-xl transition flex-shrink-0"
-              >
-                <Send size={16} />
-              </button>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {['What can Claw do?', 'Export source code', 'Pricing'].map(q => (
-                <button
-                  key={q}
-                  onClick={() => { setInput(q); }}
-                  className="text-xs text-amber-400/70 hover:text-amber-300 border border-amber-500/15 hover:border-amber-500/30 px-2.5 py-1 rounded-lg transition"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              borderTop: '1px solid #1a1a1a',
+              padding: '16px 20px',
+              background: '#000',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            <span style={{ marginRight: 14, fontWeight: 'bold', color: '#f59e0b', fontSize: 16 }}>{'>'}</span>
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={handleKey}
+              spellCheck={false}
+              autoComplete="off"
+              placeholder="enter spend or command..."
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#fff',
+                fontFamily: 'inherit',
+                fontSize: 15,
+                outline: 'none',
+                width: '100%',
+                caretColor: '#f59e0b',
+              }}
+            />
           </div>
         </div>
       )}
-
     </>
   )
 }

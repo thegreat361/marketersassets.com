@@ -49,7 +49,7 @@ function StatBadge({ value, label, isArabic }: { value: string; label: string; i
     <div className="bento-card px-5 py-4 text-center">
       <div className="text-3xl font-black text-white tracking-tightest">{value}</div>
       <div className="mt-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-        <MonoLabel className="text-silver-400">{label}</MonoLabel>
+        <MonoLabel className="text-gray-400">{label}</MonoLabel>
       </div>
     </div>
   )
@@ -212,7 +212,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white" dir={isArabic ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900/20 to-red-900/20 text-white" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="dot-grid-overlay fixed inset-0 pointer-events-none z-0" />
 
       <div className="relative z-10">
@@ -225,12 +225,12 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
             <Logo size="lg" />
             <div className="flex items-center gap-3">
-              <Link to="/dashboard" className="hidden sm:flex items-center gap-2 text-silver-400 hover:text-white text-sm font-medium transition">
+              <Link to="/dashboard" className="hidden sm:flex items-center gap-2 text-gray-400 hover:text-white text-sm font-medium transition">
                 {isArabic ? 'لوحة التحكم' : 'Dashboard'}
               </Link>
               <button
                 onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 text-silver-400 text-sm font-medium hover:border-gold-500/40 hover:text-gold-400 transition"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 text-gray-400 text-sm font-medium hover:border-gold-500/40 hover:text-gold-400 transition"
               >
                 <Globe size={13} />
                 <span className="mono-label">{lang === 'en' ? 'AR' : 'EN'}</span>
@@ -255,7 +255,7 @@ export default function HomePage() {
               )}
             </h1>
 
-            <p className="text-lg sm:text-xl text-silver-400 mb-4 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-lg sm:text-xl text-gray-400 mb-4 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'لماذا تدفع رسوم 6–10 اشتراكات منفصلة كل شهر بينما يمكنك دمج كل شيء في نظام تسويق ذكاء اصطناعي سيادي واحد؟'
                 : 'Why pay for 6–10 fragmented subscriptions when you can consolidate into one sovereign AI Marketing OS?'}
@@ -276,7 +276,7 @@ export default function HomePage() {
               </Link>
               <button
                 onClick={() => document.getElementById('auth-panel')?.scrollIntoView({ behavior: 'smooth' })}
-                className="flex items-center gap-2 border border-white/15 text-silver-300 hover:border-gold-500/40 hover:text-gold-400 font-semibold px-8 py-4 rounded-xl text-base transition"
+                className="flex items-center gap-2 border border-white/15 text-gray-300 hover:border-gold-500/40 hover:text-gold-400 font-semibold px-8 py-4 rounded-xl text-base transition"
               >
                 {isArabic ? 'تسجيل الدخول' : 'Operator Login'}
               </button>
@@ -291,7 +291,7 @@ export default function HomePage() {
 
             <div className="mb-8">
               <div className="mb-4 text-center">
-                <MonoLabel className="text-silver-600">{isArabic ? 'أصول تُنتج يومياً في المنصة' : 'ASSETS GENERATED DAILY ON THE PLATFORM'}</MonoLabel>
+                <MonoLabel className="text-gray-600">{isArabic ? 'أصول تُنتج يومياً في المنصة' : 'ASSETS GENERATED DAILY ON THE PLATFORM'}</MonoLabel>
               </div>
               <AssetMarquee />
             </div>
@@ -305,7 +305,7 @@ export default function HomePage() {
           <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-4 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic ? '6 ركائز لهيمنة التسويق' : '6 Pillars of Marketing Dominance'}
           </h2>
-          <p className="text-center text-silver-400 mb-12 max-w-xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+          <p className="text-center text-gray-400 mb-12 max-w-xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic ? 'لقطات حقيقية من منصتنا الفعلية. هذا البرنامج حقق هذه النتائج لوكالتنا.' : 'Real screenshots from our actual platform. This software generated these results for our agency.'}
           </p>
 
@@ -364,8 +364,8 @@ export default function HomePage() {
               },
               {
                 icon: Mic,
-                colorClass: 'text-silver-400',
-                borderHover: 'hover:border-silver-500/40',
+                colorClass: 'text-gray-400',
+                borderHover: 'hover:border-gray-500/40',
                 bgSpot: 'radial-gradient(circle at 20% 20%, rgba(113,113,122,0.08) 0%, transparent 60%)',
                 titleEn: 'Reaction Forge', titleAr: 'صياغة التفاعل',
                 descEn: 'HD reaction video creator with PiP overlay. Record live reactions, edit in-browser, export sovereign MP4 files.',
@@ -387,7 +387,7 @@ export default function HomePage() {
                     <h4 className="text-lg font-bold text-white mb-2 tracking-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                       {isArabic ? pillar.titleAr : pillar.titleEn}
                     </h4>
-                    <p className="text-silver-400 text-sm leading-relaxed mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    <p className="text-gray-400 text-sm leading-relaxed mb-4" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                       {isArabic ? pillar.descAr : pillar.descEn}
                     </p>
                     <MonoLabel className={pillar.colorClass}>{pillar.tag}</MonoLabel>
@@ -398,7 +398,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 bento-card p-5 text-center">
-            <p className="text-silver-300 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-gray-300 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'مبني للمسوقين والوكالات ومشتري الإعلانات الذين سئموا من دفع 10 أدوات مختلفة. منصة واحدة. كل ما تحتاجه.'
                 : 'Built for marketers, agencies, and media buyers tired of paying for 10 different tools. One platform. Everything you need.'}
@@ -421,7 +421,7 @@ export default function HomePage() {
                     <Icon size={15} />
                   </div>
                   <MonoLabel className="text-gold-400">{isArabic ? f.arL : f.enL}</MonoLabel>
-                  <p className="text-silver-500 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  <p className="text-gray-500 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                     {isArabic ? f.arD : f.enD}
                   </p>
                 </div>
@@ -437,7 +437,7 @@ export default function HomePage() {
           <h2 className="text-3xl sm:text-5xl font-black text-white text-center mb-4 tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic ? 'اختر خطتك السيادية' : 'Choose Your Sovereign Plan'}
           </h2>
-          <p className="text-center text-silver-400 mb-12 max-w-xl mx-auto text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+          <p className="text-center text-gray-400 mb-12 max-w-xl mx-auto text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic
               ? 'جميع الخطط تشمل توليداً غير محدود عبر جميع وحدات الذكاء الاصطناعي الـ 34، والوصول الكامل للوحة التحكم، والدعم الأولوي'
               : 'All plans include unlimited generations across all 34 AI modules, full dashboard access, and priority support'}
@@ -514,15 +514,15 @@ export default function HomePage() {
                 )}
                 <MonoLabel className={plan.accent === 'red' ? 'text-red-400' : 'text-gold-400'}>{plan.tier}</MonoLabel>
                 <div className={`text-4xl font-black mt-2 mb-0.5 tracking-tightest ${plan.featured ? 'text-gold-400' : 'text-white'}`}>{plan.price}</div>
-                <div className="text-silver-600 text-xs mb-3">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
-                <p className="text-silver-500 text-xs mb-5 leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                <div className="text-gray-600 text-xs mb-3">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
+                <p className="text-gray-500 text-xs mb-5 leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                   {isArabic ? plan.tagAr : plan.tagEn}
                 </p>
                 <ul className="space-y-2 flex-1 mb-6">
                   {plan.features.map(([feat, col], fi) => (
                     <li key={fi} className="flex items-start gap-2">
-                      <span className={`text-xs mt-0.5 flex-shrink-0 ${col === 'red' ? 'text-red-400' : col === 'silver' ? 'text-silver-500' : 'text-gold-500'}`}>&#10003;</span>
-                      <span className="text-silver-300 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{feat}</span>
+                      <span className={`text-xs mt-0.5 flex-shrink-0 ${col === 'red' ? 'text-red-400' : col === 'silver' ? 'text-gray-500' : 'text-gold-500'}`}>&#10003;</span>
+                      <span className="text-gray-300 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{feat}</span>
                     </li>
                   ))}
                 </ul>
@@ -534,7 +534,7 @@ export default function HomePage() {
           </div>
 
           <div className="bento-card p-4 text-center mb-10">
-            <p className="text-silver-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-gray-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'وكالة 500 دولار/شهر — مقاعد غير محدودة، اشتراكات ذات علامة بيضاء، وصول API.'
                 : 'Agency $500/mo — unlimited seats, white-label subs, API access. Teams save thousands vs separate seats.'}
@@ -550,7 +550,7 @@ export default function HomePage() {
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic ? 'الملكية السيادية (شراء لمرة واحدة)' : 'Sovereign Ownership — One-Time Purchase'}
               </h3>
-              <p className="text-silver-400 text-sm mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              <p className="text-gray-400 text-sm mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic ? 'متاح على أي خطة — ادفع مرة واحدة وامتلك الأصل إلى الأبد. ادفع مرة واحدة ← كود مصدري + سند ← احتضن ذاتياً إلى الأبد ← لا رسوم منصة.' : 'Available on ANY plan — pay once and own the asset forever. Pay once → source code + deed → self-host forever → no platform fees.'}
               </p>
             </div>
@@ -590,7 +590,7 @@ export default function HomePage() {
                   <div className="font-bold text-white mb-4 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                     {isArabic ? pkg.titleAr : pkg.titleEn}
                   </div>
-                  <ul className="space-y-2 text-silver-400 text-sm mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                  <ul className="space-y-2 text-gray-400 text-sm mb-6 flex-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                     {pkg.features.map(([f], fi) => (
                       <li key={fi} className="flex items-start gap-2">
                         <span className="text-gold-500 flex-shrink-0">&#10003;</span>{f}
@@ -608,7 +608,7 @@ export default function HomePage() {
             </div>
 
             <div className="p-5 text-center border-t border-gold-500/10">
-              <p className="text-silver-500 text-xs" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              <p className="text-gray-500 text-xs" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic
                   ? 'هذه ملكية قابلة للاستضافة الذاتية. أسعار مبكرة للشركاء الاستراتيجيين فقط.'
                   : 'Self-hostable ownership. You handle hosting/compute after one-time payment. Early pricing for strategic partners only.'}
@@ -620,7 +620,7 @@ export default function HomePage() {
             <h3 className="text-2xl sm:text-3xl font-black text-gold-400 mb-4 text-center tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic ? 'جاهز للتوقف عن الاستئجار والبدء في الامتلاك؟' : 'Ready to Stop Renting and Start Owning?'}
             </h3>
-            <p className="text-silver-300 text-center mb-8 max-w-2xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+            <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'انضم إلى المشغلين الذين يبنون إمبراطوريات تسويقية سيادية. احصل على وصول فوري لجميع الوحدات الـ 34.'
                 : 'Join the operators building sovereign marketing empires. Get immediate access to all 34 modules and start generating unlimited marketing assets today.'}
@@ -629,7 +629,7 @@ export default function HomePage() {
               <PlanButton to="/plans/elite">
                 {isArabic ? 'احصل على وصول فوري — $220/mo' : 'Get Instant Access — $220/mo'}
               </PlanButton>
-              <p className="text-silver-500 text-xs mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              <p className="text-gray-500 text-xs mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic ? 'الخطة الأكثر شعبية — قم بالترقية أو التبديل في أي وقت' : 'Most popular plan — upgrade or switch anytime'}
               </p>
             </div>
@@ -639,7 +639,7 @@ export default function HomePage() {
                 isArabic ? 'ضمان 30 يوم' : '30-Day Guarantee',
                 isArabic ? 'وصول فوري' : 'Instant Access',
               ].map((label) => (
-                <div key={label} className="flex items-center gap-2 text-silver-300 text-sm">
+                <div key={label} className="flex items-center gap-2 text-gray-300 text-sm">
                   <Shield size={14} className="text-gold-500" />
                   <span style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{label}</span>
                 </div>
@@ -672,7 +672,7 @@ export default function HomePage() {
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="text-gold-500 flex-shrink-0 mt-0.5">&#10003;</span>
-                    <span className="text-silver-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    <span className="text-gray-400 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                       {isArabic ? item.ar : item.en}
                     </span>
                   </li>
@@ -687,7 +687,7 @@ export default function HomePage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-white/[0.06]">
-                    <th className="pb-3 text-left text-silver-500 font-medium" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'الحالي' : 'Current'}</th>
+                    <th className="pb-3 text-left text-gray-500 font-medium" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'الحالي' : 'Current'}</th>
                     <th className="pb-3 text-left text-gold-400 font-bold" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{isArabic ? 'أصول المسوقين' : 'Marketers Assets'}</th>
                   </tr>
                 </thead>
@@ -699,7 +699,7 @@ export default function HomePage() {
                     { en: ['$6k–$18k/year', '$0/year after'], ar: ['6,000–18,000 دولار/سنة', '0 دولار/سنة بعد ذلك'] },
                   ].map((row, i) => (
                     <tr key={i}>
-                      <td className="py-3 text-silver-500 text-xs" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                      <td className="py-3 text-gray-500 text-xs" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                         {isArabic ? row.ar[0] : row.en[0]}
                       </td>
                       <td className="py-3 text-gold-400 font-bold text-xs" style={{ textAlign: isArabic ? 'right' : 'left', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
@@ -718,7 +718,7 @@ export default function HomePage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16" id="auth-panel">
           <div className="spotlight-red relative rounded-2xl bento-card p-8 sm:p-12 max-w-md mx-auto">
             <div className="text-center mb-6">
-              <MonoLabel className="text-silver-500 mb-2 block">
+              <MonoLabel className="text-gray-500 mb-2 block">
                 {isSignUp ? (isArabic ? 'حساب جديد' : 'CREATE ACCOUNT') : (isArabic ? 'الدخول للمنصة' : 'OPERATOR LOGIN')}
               </MonoLabel>
               <h3 className="text-2xl font-black text-white tracking-tightest" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
@@ -773,7 +773,7 @@ export default function HomePage() {
             </button>
 
             {isSignUp && (
-              <p className="mt-4 text-silver-500 text-xs text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              <p className="mt-4 text-gray-500 text-xs text-center" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic ? 'رد بـ "تم" على أول بريد → افتح الوحدة الإضافية' : 'Reply "Got it" to first email → unlock bonus module'}
               </p>
             )}
@@ -785,7 +785,7 @@ export default function HomePage() {
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 mb-10">
               <div>
                 <Logo size="md" className="mb-4" />
-                <p className="text-silver-500 text-sm leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                <p className="text-gray-500 text-sm leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                   {isArabic
                     ? 'نظام تسويق الذكاء الاصطناعي السيادي — مبني من قِبَل المشغلين، للمشغلين.'
                     : 'Sovereign AI Marketing OS — Built by operators, for operators who refuse to rent their business.'}
@@ -801,12 +801,12 @@ export default function HomePage() {
                     { to: '/privacy', en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
                     { to: '/terms', en: 'Terms of Service', ar: 'شروط الخدمة' },
                   ].map((link) => (
-                    <Link key={link.to} to={link.to} className="block text-silver-500 hover:text-gold-400 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    <Link key={link.to} to={link.to} className="block text-gray-500 hover:text-gold-400 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                       {isArabic ? link.ar : link.en}
                     </Link>
                   ))}
                   <a href="https://docs.marketersassets.com" target="_blank" rel="noopener noreferrer"
-                    className="block text-silver-500 hover:text-gold-400 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                    className="block text-gray-500 hover:text-gold-400 text-sm transition" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                     {isArabic ? 'التوثيق' : 'Documentation'}
                   </a>
                 </div>
@@ -815,7 +815,7 @@ export default function HomePage() {
                 <h4 className="text-white font-bold mb-4 text-sm tracking-tight" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                   {isArabic ? 'تواصل معنا' : 'Contact'}
                 </h4>
-                <div className="space-y-2 text-silver-500 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                <div className="space-y-2 text-gray-500 text-sm" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                   <p>{isArabic ? 'البريد: ' : 'Email: '}<a href="mailto:info@marketersassets.com" className="text-gold-400 hover:text-gold-300 transition">info@marketersassets.com</a></p>
                   <p>{isArabic ? 'الدعم: ' : 'Support: '}<a href="mailto:support@marketersassets.com" className="text-gold-400 hover:text-gold-300 transition">support@marketersassets.com</a></p>
                   <p>{isArabic ? 'وقت الاستجابة: 24 ساعة' : 'Response time: 24 hours'}</p>
@@ -825,7 +825,7 @@ export default function HomePage() {
 
             <div className="border-t border-white/[0.06] pt-8 space-y-6">
               <div className="bg-red-900/10 border border-red-500/20 p-4 rounded-xl max-w-4xl mx-auto">
-                <p className="text-silver-400 text-xs leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+                <p className="text-gray-400 text-xs leading-relaxed" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                   <strong className="text-red-400 text-sm">{isArabic ? 'إخلاء مسؤولية الأرباح: ' : 'EARNINGS DISCLAIMER: '}</strong>
                   {isArabic
                     ? 'النتائج ليست نموذجية. ستختلف النتائج الفردية وتعتمد على جهدك واستراتيجيتك وظروف السوق. لا يتم تقديم أي مطالبات أو ضمانات دخل.'
@@ -833,7 +833,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="text-center space-y-2">
-                <p className="text-silver-600 text-sm">
+                <p className="text-gray-600 text-sm">
                   {isArabic ? '© 2026 MarketersAssets.com — جميع الحقوق محفوظة.' : '© 2026 MarketersAssets.com — All rights reserved.'}
                 </p>
                 <p className="text-gold-500/70 text-sm font-bold" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
