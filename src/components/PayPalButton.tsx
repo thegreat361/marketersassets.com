@@ -16,7 +16,47 @@ interface PayPalButtonProps {
 declare global {
   interface Window {
     paypal?: any
+    paypalScriptLoading?: boolean
+    paypalScriptLoaded?: boolean
+    paypalScriptCallbacks?: Array<() => void>
   }
+}
+
+function loadPayPalScript(vault: boolean): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (window.paypalScriptLoaded) {
+      resolve()
+      return
+    }
+    if (window.paypalScriptLoading) {
+      window.paypalScriptCallbacks = window.paypalScriptCallbacks || []
+      window.paypalScriptCallbacks.push(resolve)
+      return
+    }
+    window.paypalScriptLoading = true
+    window.paypalScriptCallbacks = window.paypalScriptCallbacks || []
+
+    const existing = document.getElementById('paypal-sdk')
+    if (existing) existing.remove()
+
+    const vaultParam = vault ? '&vault=true&intent=subscription' : '&intent=capture'
+    const script = document.createElement('script')
+    script.id = 'paypal-sdk'
+    script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD${vaultParam}`
+    script.async = true
+    script.onload = () => {
+      window.paypalScriptLoaded = true
+      window.paypalScriptLoading = false
+      resolve()
+      ;(window.paypalScriptCallbacks || []).forEach(cb => cb())
+      window.paypalScriptCallbacks = []
+    }
+    script.onerror = () => {
+      window.paypalScriptLoading = false
+      reject(new Error('Failed to load PayPal.'))
+    }
+    document.body.appendChild(script)
+  })
 }
 
 export default function PayPalButton({ planId, label = 'Get Started', className = '' }: PayPalButtonProps) {
@@ -33,137 +73,115 @@ export default function PayPalButton({ planId, label = 'Get Started', className 
     if (rendered.current) return
     rendered.current = true
 
-    const scriptId = 'paypal-sdk'
-    const intent = isSubscription ? 'subscription' : 'capture'
-    const vault = isSubscription ? '&vault=true&intent=subscription' : '&intent=capture'
+    loadPayPalScript(isSubscription)
+      .then(() => {
+        if (!window.paypal || !containerRef.current) return
+        setLoading(false)
 
-    const init = () => {
-      if (!window.paypal || !containerRef.current) return
-      setLoading(false)
-
-      if (isSubscription) {
-        window.paypal.Buttons({
-          style: {
-            layout: 'vertical',
-            color: 'gold',
-            shape: 'rect',
-            label: 'subscribe',
-            height: 48,
-          },
-          createSubscription: async () => {
-            const { data: { session } } = await supabase.auth.getSession()
-            const userId = session?.user?.id || null
-
-            const res = await fetch(`${EDGE_FN_BASE}/create-order`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-              },
-              body: JSON.stringify({ planId, userId }),
-            })
-
-            const data = await res.json()
-            if (!res.ok || !data.subscriptionId) throw new Error(data.error || 'Failed to create subscription')
-            return data.subscriptionId
-          },
-          onApprove: async (data: any) => {
-            const { data: { session } } = await supabase.auth.getSession()
-            const userId = session?.user?.id || null
-
-            const res = await fetch(`${EDGE_FN_BASE}/activate-subscription`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-              },
-              body: JSON.stringify({ subscriptionId: data.subscriptionID, userId }),
-            })
-
-            const result = await res.json()
-            if (result.success || result.status === 'pending') {
-              setSuccess(true)
-              setTimeout(() => navigate('/success'), 1500)
-            } else {
-              setError('Subscription activation failed. Please contact support.')
-            }
-          },
-          onError: (err: any) => {
-            console.error('PayPal error', err)
-            setError('Payment failed. Please try again.')
-          },
-          onCancel: () => {
-            setError('Payment cancelled.')
-          },
-        }).render(containerRef.current)
-      } else {
-        window.paypal.Buttons({
-          style: {
-            layout: 'vertical',
-            color: 'gold',
-            shape: 'rect',
-            label: 'pay',
-            height: 48,
-          },
-          createOrder: async () => {
-            const { data: { session } } = await supabase.auth.getSession()
-            const userId = session?.user?.id || null
-
-            const res = await fetch(`${EDGE_FN_BASE}/create-order`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-              },
-              body: JSON.stringify({ planId, userId }),
-            })
-
-            const data = await res.json()
-            if (!res.ok || !data.orderId) throw new Error(data.error || 'Failed to create order')
-            return data.orderId
-          },
-          onApprove: async (_data: any) => {
-            const { data: { session } } = await supabase.auth.getSession()
-            const userId = session?.user?.id || null
-
-            const res = await fetch(`${EDGE_FN_BASE}/capture-order`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-              },
-              body: JSON.stringify({ paypalOrderId: _data.orderID, userId }),
-            })
-
-            const result = await res.json()
-            if (result.success) {
-              setSuccess(true)
-              setTimeout(() => navigate('/success'), 1500)
-            } else {
-              setError('Payment capture failed. Please contact support.')
-            }
-          },
-          onError: (err: any) => {
-            console.error('PayPal error', err)
-            setError('Payment failed. Please try again.')
-          },
-          onCancel: () => {
-            setError('Payment cancelled.')
-          },
-        }).render(containerRef.current)
-      }
-    }
-
-    const existingScript = document.getElementById(scriptId)
-    if (existingScript) existingScript.remove()
-
-    const script = document.createElement('script')
-    script.id = scriptId
-    script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD${vault}`
-    script.async = true
-    script.onload = init
-    script.onerror = () => setError('Failed to load PayPal.')
-    document.body.appendChild(script)
+        if (isSubscription) {
+          window.paypal.Buttons({
+            style: {
+              layout: 'vertical',
+              color: 'gold',
+              shape: 'rect',
+              label: 'subscribe',
+              height: 45,
+            },
+            createSubscription: async () => {
+              const { data: { session } } = await supabase.auth.getSession()
+              const userId = session?.user?.id || null
+              const res = await fetch(`${EDGE_FN_BASE}/create-order`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+                },
+                body: JSON.stringify({ planId, userId }),
+              })
+              const data = await res.json()
+              if (!res.ok || !data.subscriptionId) throw new Error(data.error || 'Failed to create subscription')
+              return data.subscriptionId
+            },
+            onApprove: async (data: any) => {
+              const { data: { session } } = await supabase.auth.getSession()
+              const userId = session?.user?.id || null
+              const res = await fetch(`${EDGE_FN_BASE}/activate-subscription`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+                },
+                body: JSON.stringify({ subscriptionId: data.subscriptionID, userId }),
+              })
+              const result = await res.json()
+              if (result.success || result.status === 'pending') {
+                setSuccess(true)
+                setTimeout(() => navigate('/success'), 1500)
+              } else {
+                setError('Subscription activation failed. Please contact support.')
+              }
+            },
+            onError: (err: any) => {
+              console.error('PayPal error', err)
+              setError('Payment failed. Please try again.')
+            },
+            onCancel: () => setError('Payment cancelled.'),
+          }).render(containerRef.current)
+        } else {
+          window.paypal.Buttons({
+            style: {
+              layout: 'vertical',
+              color: 'gold',
+              shape: 'rect',
+              label: 'pay',
+              height: 45,
+            },
+            createOrder: async () => {
+              const { data: { session } } = await supabase.auth.getSession()
+              const userId = session?.user?.id || null
+              const res = await fetch(`${EDGE_FN_BASE}/create-order`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+                },
+                body: JSON.stringify({ planId, userId }),
+              })
+              const data = await res.json()
+              if (!res.ok || !data.orderId) throw new Error(data.error || 'Failed to create order')
+              return data.orderId
+            },
+            onApprove: async (_data: any) => {
+              const { data: { session } } = await supabase.auth.getSession()
+              const userId = session?.user?.id || null
+              const res = await fetch(`${EDGE_FN_BASE}/capture-order`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+                },
+                body: JSON.stringify({ paypalOrderId: _data.orderID, userId }),
+              })
+              const result = await res.json()
+              if (result.success) {
+                setSuccess(true)
+                setTimeout(() => navigate('/success'), 1500)
+              } else {
+                setError('Payment capture failed. Please contact support.')
+              }
+            },
+            onError: (err: any) => {
+              console.error('PayPal error', err)
+              setError('Payment failed. Please try again.')
+            },
+            onCancel: () => setError('Payment cancelled.'),
+          }).render(containerRef.current)
+        }
+      })
+      .catch(err => {
+        setLoading(false)
+        setError(err.message || 'Failed to load PayPal.')
+      })
   }, [planId])
 
   if (success) {
