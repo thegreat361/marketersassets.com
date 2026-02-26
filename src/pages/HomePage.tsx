@@ -8,6 +8,20 @@ import ClawAssistant from '../components/ClawAssistant'
 import PayPalButton from '../components/PayPalButton'
 import { useLanguage } from '../context/LanguageContext'
 
+function PlanButton({ to, children, color = 'gold' }: { to: string; children: React.ReactNode; color?: 'gold' | 'red' }) {
+  const base = color === 'red'
+    ? 'bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white'
+    : 'bg-gradient-to-r from-[#B8860B] to-[#d4a832] hover:from-[#d4a832] hover:to-[#e8c040] text-black'
+  return (
+    <Link
+      to={to}
+      className={`block w-full py-3 px-6 rounded-lg font-black text-center text-sm transition tracking-wide ${base}`}
+    >
+      {children}
+    </Link>
+  )
+}
+
 function CardButton({ href, children, color = 'gold' }: { href: string; children: React.ReactNode; color?: 'gold' | 'red' }) {
   const borderClass = color === 'red'
     ? 'border-red-500/50 text-red-400 hover:border-red-500'
@@ -553,11 +567,10 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'دعم قياسي' : 'Standard Support'}</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'}</li>
             </ul>
-            <div className="mt-auto space-y-2">
-              <PayPalButton planId="starter" label="Get Started — $120/mo" />
-              <CardButton href="mailto:info@marketersassets.com?subject=Starter Plan - Card Payment">
-                {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-              </CardButton>
+            <div className="mt-auto">
+              <PlanButton to="/plans/starter">
+                {isArabic ? 'اختر الخطة المبتدئة — $120/mo' : 'Get Started — $120/mo'}
+              </PlanButton>
             </div>
           </div>
 
@@ -581,11 +594,10 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'قائمة انتظار تصيير أولوية' : 'Priority Rendering Queue'}</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'}</li>
             </ul>
-            <div className="mt-auto space-y-2">
-              <PayPalButton planId="pro" label="Get Started — $179/mo" />
-              <CardButton href="mailto:info@marketersassets.com?subject=Pro Plan - Card Payment">
-                {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-              </CardButton>
+            <div className="mt-auto">
+              <PlanButton to="/plans/pro">
+                {isArabic ? 'اختر الخطة الاحترافية — $179/mo' : 'Get Started — $179/mo'}
+              </PlanButton>
             </div>
           </div>
 
@@ -609,11 +621,10 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'الخزينة (أمان ضد التجسس)' : 'The Vault (Anti-Spyware Security)'}</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>{isArabic ? 'مستخدم واحد (غير مقيد)' : 'Single User (Unrestricted)'}</li>
             </ul>
-            <div className="mt-auto space-y-2">
-              <PayPalButton planId="elite" label="Get Started — $220/mo" />
-              <CardButton href="mailto:info@marketersassets.com?subject=Elite Plan - Card Payment">
-                {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-              </CardButton>
+            <div className="mt-auto">
+              <PlanButton to="/plans/elite">
+                {isArabic ? 'اختر خطة النخبة — $220/mo' : 'Get Started — $220/mo'}
+              </PlanButton>
             </div>
           </div>
 
@@ -634,11 +645,10 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'معماري حساب مخصص' : 'Dedicated Account Architect'}</li>
               <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>{isArabic ? 'مقاعد مستخدمين غير محدودة' : 'Unlimited User Seats'}</li>
             </ul>
-            <div className="mt-auto space-y-2">
-              <PayPalButton planId="agency" label="Get Started — $500/mo" />
-              <CardButton href="mailto:info@marketersassets.com?subject=Agency Plan - Card Payment" color="red">
-                {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-              </CardButton>
+            <div className="mt-auto">
+              <PlanButton to="/plans/agency" color="red">
+                {isArabic ? 'اختر خطة الوكالة — $500/mo' : 'Get Started — $500/mo'}
+              </PlanButton>
             </div>
           </div>
         </div>
@@ -753,10 +763,9 @@ export default function HomePage() {
             </p>
 
             <div className="text-center mb-6 max-w-sm mx-auto space-y-2">
-              <PayPalButton planId="elite" label="Get Instant Access — $220/mo" />
-              <CardButton href="mailto:info@marketersassets.com?subject=Elite Plan - Card Payment">
-                {isArabic ? 'الدفع ببطاقة' : 'Pay by Card'}
-              </CardButton>
+              <PlanButton to="/plans/elite">
+                {isArabic ? 'احصل على وصول فوري — $220/mo' : 'Get Instant Access — $220/mo'}
+              </PlanButton>
               <p className="text-gray-500 text-xs mt-2" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                 {isArabic ? 'الخطة الأكثر شعبية — قم بالترقية أو التبديل في أي وقت' : 'Most popular plan — upgrade or switch anytime'}
               </p>
