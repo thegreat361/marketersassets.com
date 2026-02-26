@@ -247,6 +247,8 @@ function calcBreakEven(price: number, monthlySpend: number): number {
   return Math.ceil(price / monthlySpend)
 }
 
+const WHALE_SIGNALS = ['DUBAI', 'UAE', 'HOUSE', 'FAMILY OFFICE', 'PRIVATE', 'AGENCY', 'MIGRATION', 'ENTERPRISE', 'FORTRESS']
+
 let msgCounter = 0
 function mkMsg(sender: Message['sender'], text: string, isHtml = false): Message {
   return { id: ++msgCounter, sender, text, isHtml }
@@ -332,8 +334,42 @@ export default function ClawLanding() {
 
   const isAr = lang.current === 'ar'
 
+  const isWhaleProfile = useCallback((spend: number, team: number, textUpper: string): boolean => {
+    return spend >= 1000 || team >= 5 || WHALE_SIGNALS.some(s => textUpper.includes(s))
+  }, [])
+
+  const triggerFirefly = useCallback(() => {
+    typeMsg('CLAW', isAr
+      ? 'الملف الشخصي يستوفي معايير <strong style="color:#10b981">بروتوكول FIREFLY — الحوت</strong>.'
+      : 'Profile qualifies for <strong style="color:#10b981">WHATSAPP PIGGY BANK FIREFLY</strong> protocol.', 400, true)
+    typeMsg('CLAW', isAr
+      ? 'كشف مستوى الحوت. تعطّل الدفع الاعتيادي. تتطلب هجرة المهندس المباشرة.'
+      : 'Whale-tier detected. Standard checkout disabled. You require direct Architect migration.', 1200)
+    typeMsg('CLAW', isAr
+      ? `أجب بـ <span style="color:#f59e0b;font-weight:bold">'FIREFLY'</span> للتواصل مع المهندس عبر واتساب.`
+      : `Reply <span style="color:#f59e0b;font-weight:bold">'FIREFLY'</span> to engage the Architect on WhatsApp.`, 2200, true)
+    setStep(99)
+  }, [typeMsg, isAr])
+
   const handleStep = useCallback((val: string) => {
     const lower = val.toLowerCase().trim()
+    const upper = val.toUpperCase()
+
+    if (step === 99) {
+      if (upper.includes('FIREFLY')) {
+        typeMsg('CLAW', isAr
+          ? 'بروتوكول FIREFLY مُفعَّل. جارٍ التحويل إلى واتساب الآمن...'
+          : 'FIREFLY PROTOCOL ENGAGED. Redirecting to secure WhatsApp channel...')
+        setTimeout(() => {
+          window.location.href = 'https://wa.me/971000000000?text=ACTIVATE_FIREFLY_AUDIT'
+        }, 1500)
+      } else {
+        typeMsg('CLAW', isAr
+          ? 'هذا المسار يتطلب بروتوكول FIREFLY. أجب بـ FIREFLY للمتابعة.'
+          : 'This pathway requires FIREFLY protocol. Reply FIREFLY to proceed.')
+      }
+      return
+    }
 
     if (step === 0) {
       const spend = parseFloat(val.replace(/[$,]/g, '')) || 0
@@ -387,6 +423,13 @@ export default function ClawLanding() {
     } else if (step === 4) {
       setUserData(prev => ({ ...prev, goal: val }))
       const { spend, team } = userData
+
+      if (isWhaleProfile(spend, team, upper)) {
+        typeMsg('CLAW', isAr ? 'جاري تحليل ملفك الشخصي...' : 'Profiling complete. Scanning tier classification...', 400)
+        setTimeout(() => triggerFirefly(), 1400)
+        return
+      }
+
       const pkg = matchPackage(spend, team, lower)
       const breakEven = calcBreakEven(pkg.price, spend)
       const annual = spend * 12
@@ -399,15 +442,12 @@ export default function ClawLanding() {
       setSelectedPkg(pkg)
 
       typeMsg('CLAW', isAr ? 'جاري تحليل ملفك الشخصي...' : 'Profiling complete. Cross-referencing sovereign packages...', 400)
-
       typeMsg('CLAW', isAr
         ? 'أنظمة SaaS تُقيّدك لأن العقد ينتهي صلاحيتها. نحن نُسلِّم الكود. أنت تملك البنية التحتية. الأمر مختلف بشكل جوهري.'
         : 'SaaS locks you in because contracts expire. We deliver the code. You own the infrastructure. That\'s a fundamentally different category.', 1200)
-
       typeMsg('CLAW', isAr
         ? 'المشغلون الذين انضموا في الربع الأول وصلوا إلى التعادل خلال 3 أشهر. البعض في 6 أسابيع.'
         : 'Operators who joined in Q1 broke even in under 3 months. Some in 6 weeks.', 2400)
-
       typeMsg('CLAW', isAr ? 'تسعير الشراكة المبكرة ينتهي هذا الربع.' : 'Early partner pricing closes this quarter. The Architect has confirmed no extensions.', 3400)
 
       const matchHtml = `
@@ -443,8 +483,8 @@ export default function ClawLanding() {
       }
 
     } else {
-      const isObjection = lower.includes('expensive') || lower.includes('expensive') || lower.includes('cost') || lower.includes('غال')
-      const isTimingObjection = lower.includes('later') || lower.includes('think') || lower.includes('later') || lower.includes('لاحق')
+      const isObjection = lower.includes('expensive') || lower.includes('cost') || lower.includes('غال')
+      const isTimingObjection = lower.includes('later') || lower.includes('think') || lower.includes('لاحق')
       if (isObjection) {
         typeMsg('CLAW', isAr
           ? `$${userData.spend}/شهر × 12 = $${(userData.spend * 12).toLocaleString()} هذا العام وحده. التكلفة الوحيدة المرتفعة هي الاستمرار في الدفع بدون امتلاك أي شيء.`
@@ -457,7 +497,7 @@ export default function ClawLanding() {
         typeMsg('CLAW', isAr ? 'سجّلت ذلك. هل تريد المتابعة بالحزمة الموصى بها؟' : 'Noted. Shall I proceed with the recommended package?')
       }
     }
-  }, [step, userData, typeMsg, addMsg, isAr])
+  }, [step, userData, typeMsg, addMsg, isAr, isWhaleProfile, triggerFirefly])
 
   const handleSend = () => {
     const val = input.trim()
