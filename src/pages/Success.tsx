@@ -13,6 +13,15 @@ export default function Success() {
       confetti({ particleCount: 100, spread: 60, origin: { y: 0.7 } })
     }, 2000)
 
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-17935161487/KVjPCIbTi_8bEI-xk-hC',
+        value: 1.0,
+        currency: 'AUD',
+        transaction_id: ''
+      })
+    }
+
     return () => clearInterval(interval)
   }, [])
 
