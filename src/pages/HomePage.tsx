@@ -5,6 +5,7 @@ import { Search, Zap, Radio, Shield, ChevronRight } from 'lucide-react'
 import Footer from '../components/Footer'
 import Logo from '../components/Logo'
 import ClawAssistant from '../components/ClawAssistant'
+import PayPalButton from '../components/PayPalButton'
 
 function InstitutionalDirective() {
   const btnRef = useRef<HTMLAnchorElement>(null)
@@ -134,12 +135,6 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
-
-  const handlePurchase = (planId: string) => {
-    // Redirect to affiliate dashboard for all plans
-    // Affiliates should log in first, then access /affiliate
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
 
   async function handleAuth(e: React.FormEvent) {
     e.preventDefault()
@@ -412,9 +407,9 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Standard Support</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>1 User Seat</li>
             </ul>
-            <a href="#" className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
-              Get Started
-            </a>
+            <div className="mt-auto">
+              <PayPalButton planId="starter" label="Get Started — $120/mo" />
+            </div>
           </div>
 
           {/* Pro */}
@@ -434,9 +429,9 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Priority Rendering Queue</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>1 User Seat</li>
             </ul>
-            <a href="#" className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
-              Get Started
-            </a>
+            <div className="mt-auto">
+              <PayPalButton planId="pro" label="Get Started — $179/mo" />
+            </div>
           </div>
 
           {/* Elite */}
@@ -456,9 +451,9 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>The Vault (Anti-Spyware Security)</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Single User (Unrestricted)</li>
             </ul>
-            <a href="#" className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
-              Get Started
-            </a>
+            <div className="mt-auto">
+              <PayPalButton planId="elite" label="Get Started — $220/mo" />
+            </div>
           </div>
 
           {/* Agency */}
@@ -475,9 +470,9 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Dedicated Account Architect</li>
               <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Unlimited User Seats</li>
             </ul>
-            <a href="#" className="mt-auto w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block text-sm">
-              Get Started
-            </a>
+            <div className="mt-auto">
+              <PayPalButton planId="agency" label="Get Started — $500/mo" />
+            </div>
           </div>
         </div>
 
@@ -494,51 +489,42 @@ export default function HomePage() {
               <div className="text-4xl font-black text-gold-500 mb-3">$499</div>
               <div className="text-white font-bold mb-3">Source Code Package</div>
               <ul className="space-y-2 text-sm text-gray-300 mb-6">
-                <li>✓ Complete source code download</li>
-                <li>✓ All assets and files included</li>
-                <li>✓ Legal ownership deed document</li>
-                <li>✓ Deploy on any server forever</li>
+                <li>&#10003; Complete source code download</li>
+                <li>&#10003; All assets and files included</li>
+                <li>&#10003; Legal ownership deed document</li>
+                <li>&#10003; Deploy on any server forever</li>
               </ul>
-              <a
-                href="#"
-                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
-              >
-                Buy Now
-              </a>
+              <div className="mt-auto">
+                <PayPalButton planId="source_code" label="Buy Now — $499" />
+              </div>
             </div>
 
             <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
               <div className="text-4xl font-black text-gold-500 mb-3">$999</div>
               <div className="text-white font-bold mb-3">Hosted + Ownership</div>
               <ul className="space-y-2 text-sm text-gray-300 mb-6">
-                <li>✓ Everything in source code package</li>
-                <li>✓ 12 months of managed hosting</li>
-                <li>✓ Custom domain configuration</li>
-                <li>✓ SSL security and CDN included</li>
+                <li>&#10003; Everything in source code package</li>
+                <li>&#10003; 12 months of managed hosting</li>
+                <li>&#10003; Custom domain configuration</li>
+                <li>&#10003; SSL security and CDN included</li>
               </ul>
-              <a
-                href="#"
-                className="mt-auto w-full bg-gold-500 hover:bg-gold-400 text-black font-bold py-3 px-6 rounded-lg transition text-center block"
-              >
-                Buy Now
-              </a>
+              <div className="mt-auto">
+                <PayPalButton planId="hosted_ownership" label="Buy Now — $999" />
+              </div>
             </div>
 
             <div className="bg-gradient-to-br from-gold-900/30 to-black border-2 border-gold-500 p-6 rounded-xl flex flex-col">
               <div className="text-4xl font-black text-gold-500 mb-3">$1,999</div>
               <div className="text-white font-bold mb-3">Lifetime Enterprise</div>
               <ul className="space-y-2 text-sm text-gray-300 mb-6">
-                <li>✓ Everything in hosted package</li>
-                <li>✓ Lifetime software updates</li>
-                <li>✓ Priority customer support</li>
-                <li>✓ Full migration assistance</li>
+                <li>&#10003; Everything in hosted package</li>
+                <li>&#10003; Lifetime software updates</li>
+                <li>&#10003; Priority customer support</li>
+                <li>&#10003; Full migration assistance</li>
               </ul>
-              <a
-                href="#"
-                className="mt-auto w-full bg-gold-600 hover:bg-gold-500 text-white font-bold py-3 px-6 rounded-lg transition text-center block"
-              >
-                Buy Now
-              </a>
+              <div className="mt-auto">
+                <PayPalButton planId="lifetime_enterprise" label="Buy Now — $1,999" />
+              </div>
             </div>
           </div>
 
@@ -556,13 +542,9 @@ export default function HomePage() {
               Join the operators who are building sovereign marketing empires. Get immediate access to all 34 modules and start generating unlimited marketing assets today.
             </p>
 
-            <div className="text-center mb-6">
-              <a
-                href="#"
-                className="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white font-black py-5 px-12 rounded-xl uppercase tracking-wider text-lg transition-all duration-200 shadow-lg shadow-red-900/40 hover:shadow-red-900/60 hover:scale-105"
-              >
-                Get Instant Access <ChevronRight size={22} />
-              </a>
+            <div className="text-center mb-6 max-w-sm mx-auto">
+              <PayPalButton planId="elite" label="Get Instant Access — $220/mo" />
+              <p className="text-gray-500 text-xs mt-2">Most popular plan — upgrade or switch anytime</p>
             </div>
 
             <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-200 font-medium mb-8">
