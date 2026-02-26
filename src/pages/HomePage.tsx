@@ -248,10 +248,6 @@ export default function HomePage() {
             <div className="text-gold-500 font-black text-2xl">∞</div>
             <div className="text-gray-400 text-sm">Generations</div>
           </div>
-          <div className="bg-black/50 border border-red-500/30 px-6 py-3 rounded-lg">
-            <div className="text-red-500 font-black text-2xl">$149</div>
-            <div className="text-gray-400 text-sm">One-Time</div>
-          </div>
         </div>
 
         <div className="max-w-md mx-auto bg-black/50 border border-gold-500 p-8 rounded-xl backdrop-blur">
@@ -407,8 +403,11 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Standard Support</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>1 User Seat</li>
             </ul>
-            <div className="mt-auto">
+            <div className="mt-auto space-y-2">
               <PayPalButton planId="starter" label="Get Started — $120/mo" />
+              <a href="mailto:info@marketersassets.com?subject=Starter Plan - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                Pay by Card
+              </a>
             </div>
           </div>
 
@@ -429,8 +428,11 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Priority Rendering Queue</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>1 User Seat</li>
             </ul>
-            <div className="mt-auto">
+            <div className="mt-auto space-y-2">
               <PayPalButton planId="pro" label="Get Started — $179/mo" />
+              <a href="mailto:info@marketersassets.com?subject=Pro Plan - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                Pay by Card
+              </a>
             </div>
           </div>
 
@@ -451,8 +453,11 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>The Vault (Anti-Spyware Security)</li>
               <li className="flex items-start gap-2"><span className="text-gold-500 mt-0.5">&#10003;</span>Single User (Unrestricted)</li>
             </ul>
-            <div className="mt-auto">
+            <div className="mt-auto space-y-2">
               <PayPalButton planId="elite" label="Get Started — $220/mo" />
+              <a href="mailto:info@marketersassets.com?subject=Elite Plan - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                Pay by Card
+              </a>
             </div>
           </div>
 
@@ -470,8 +475,11 @@ export default function HomePage() {
               <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Dedicated Account Architect</li>
               <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">&#10003;</span>Unlimited User Seats</li>
             </ul>
-            <div className="mt-auto">
+            <div className="mt-auto space-y-2">
               <PayPalButton planId="agency" label="Get Started — $500/mo" />
+              <a href="mailto:info@marketersassets.com?subject=Agency Plan - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-red-500/50 text-red-400 font-bold text-center text-sm hover:bg-black/80 hover:border-red-500 transition tracking-wide">
+                Pay by Card
+              </a>
             </div>
           </div>
         </div>
@@ -494,8 +502,11 @@ export default function HomePage() {
                 <li>&#10003; Legal ownership deed document</li>
                 <li>&#10003; Deploy on any server forever</li>
               </ul>
-              <div className="mt-auto">
+              <div className="mt-auto space-y-2">
                 <PayPalButton planId="source_code" label="Buy Now — $499" />
+                <a href="mailto:info@marketersassets.com?subject=Source Code Package - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                  Pay by Card
+                </a>
               </div>
             </div>
 
@@ -508,8 +519,11 @@ export default function HomePage() {
                 <li>&#10003; Custom domain configuration</li>
                 <li>&#10003; SSL security and CDN included</li>
               </ul>
-              <div className="mt-auto">
+              <div className="mt-auto space-y-2">
                 <PayPalButton planId="hosted_ownership" label="Buy Now — $999" />
+                <a href="mailto:info@marketersassets.com?subject=Hosted + Ownership - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                  Pay by Card
+                </a>
               </div>
             </div>
 
@@ -522,8 +536,11 @@ export default function HomePage() {
                 <li>&#10003; Priority customer support</li>
                 <li>&#10003; Full migration assistance</li>
               </ul>
-              <div className="mt-auto">
+              <div className="mt-auto space-y-2">
                 <PayPalButton planId="lifetime_enterprise" label="Buy Now — $1,999" />
+                <a href="mailto:info@marketersassets.com?subject=Lifetime Enterprise - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                  Pay by Card
+                </a>
               </div>
             </div>
           </div>
@@ -542,8 +559,11 @@ export default function HomePage() {
               Join the operators who are building sovereign marketing empires. Get immediate access to all 34 modules and start generating unlimited marketing assets today.
             </p>
 
-            <div className="text-center mb-6 max-w-sm mx-auto">
+            <div className="text-center mb-6 max-w-sm mx-auto space-y-2">
               <PayPalButton planId="elite" label="Get Instant Access — $220/mo" />
+              <a href="mailto:info@marketersassets.com?subject=Elite Plan - Card Payment" className="block w-full py-3 px-6 rounded-lg bg-black border border-gold-500/50 text-gold-400 font-bold text-center text-sm hover:bg-black/80 hover:border-gold-500 transition tracking-wide">
+                Pay by Card
+              </a>
               <p className="text-gray-500 text-xs mt-2">Most popular plan — upgrade or switch anytime</p>
             </div>
 
