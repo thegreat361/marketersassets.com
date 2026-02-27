@@ -40,11 +40,11 @@ export default function PlanCheckout() {
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Logo size="lg" />
           <Link
-            to="/"
+            to="/plans"
             className="flex items-center gap-2 text-gray-400 hover:text-gold-400 text-sm font-bold transition"
           >
             <ArrowLeft size={15} />
-            {isArabic ? 'العودة' : 'Back to Plans'}
+            {isArabic ? 'العودة للخطط' : 'Back to Plans'}
           </Link>
         </div>
       </nav>
