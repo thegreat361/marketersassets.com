@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, Shield, ChevronRight, ArrowLeft, Zap, Crown, Star, Building2 } from 'lucide-react'
 import Logo from '../components/Logo'
@@ -5,6 +6,9 @@ import Footer from '../components/Footer'
 import ClawAssistant from '../components/ClawAssistant'
 import { PLANS } from '../data/plans'
 import { useLanguage } from '../context/LanguageContext'
+
+declare function gtag(...args: unknown[]): void
+declare function gtag_report_conversion(url?: string): boolean
 
 const PLAN_ICONS = {
   starter: Zap,
@@ -30,6 +34,12 @@ const COMPARISON = [
 
 export default function PlansPage() {
   const { isArabic } = useLanguage()
+
+  useEffect(() => {
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion', { send_to: 'AW-17813267647/64mvCNfCiOIbEL_Jg65C' })
+    }
+  }, [])
 
   return (
     <div className="min-h-screen bg-black" dir={isArabic ? 'rtl' : 'ltr'}>
@@ -252,8 +262,11 @@ export default function PlansPage() {
               {isArabic ? 'الضمان' : 'The Guarantee'}
             </div>
             <h3 className="text-white font-black text-2xl sm:text-3xl mb-3">
-              {isArabic ? 'ضمان الاحتفاظ بالأصول' : 'Keep The Assets Guarantee'}
+              {isArabic ? 'خيارات حزمة التطبيقات' : 'App Bundle Options'}
             </h3>
+            <p className="text-gold-400 text-sm font-bold mb-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
+              {isArabic ? 'ضمان الاحتفاظ بالأصول' : 'Keep The Assets Guarantee'}
+            </p>
             <p className="text-gray-400 leading-relaxed mb-6" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'اشترك اليوم. إذا لم تكن راضياً خلال 30 يوماً، احصل على استرداد كامل — واحتفظ بكل الأصول التي أنشأتها.'

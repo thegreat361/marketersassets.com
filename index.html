@@ -38,6 +38,21 @@
       gtag('js', new Date());
       gtag('config', 'AW-17813267647');
     </script>
+    <!-- Subscribe conversion tracking -->
+    <script>
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-17813267647/64mvCNfCiOIbEL_Jg65C',
+        'event_callback': callback
+      });
+      return false;
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
