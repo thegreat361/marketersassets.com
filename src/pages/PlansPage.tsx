@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Check, Shield, ChevronRight, ArrowLeft, Zap, Crown, Star, Building2 } from 'lucide-react'
 import Logo from '../components/Logo'
 import Footer from '../components/Footer'
+import ClawAssistant from '../components/ClawAssistant'
 import { PLANS } from '../data/plans'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -281,6 +282,7 @@ export default function PlansPage() {
       </section>
 
       <Footer />
+      <ClawAssistant />
     </div>
   )
 }
