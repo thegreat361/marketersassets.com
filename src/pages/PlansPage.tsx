@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Check, Shield, ChevronRight, ArrowLeft, Zap, Crown, Star, Building2 } from 'lucide-react'
 import Logo from '../components/Logo'
 import Footer from '../components/Footer'
@@ -34,6 +34,13 @@ const COMPARISON = [
 
 export default function PlansPage() {
   const { isArabic } = useLanguage()
+  const location = useLocation()
+
+  const isAdTraffic = useMemo(() => {
+    const params = new URLSearchParams(location.search)
+    const adParams = ['utm_source', 'utm_medium', 'utm_campaign', 'gclid', 'fbclid', 'ref', 'ad', 'src']
+    return adParams.some(p => params.has(p))
+  }, [location.search])
 
   useEffect(() => {
     if (typeof gtag === 'function') {
@@ -293,7 +300,7 @@ export default function PlansPage() {
       </section>
 
       <Footer />
-      <ClawAssistant />
+      <ClawAssistant autoOpen={isAdTraffic} mdpMode={isAdTraffic} />
     </div>
   )
 }

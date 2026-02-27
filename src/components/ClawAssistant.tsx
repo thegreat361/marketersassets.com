@@ -29,7 +29,6 @@ const AUDIT_RESPONSES: Record<string, { tag: string; lines: string[] }> = {
   spend: {
     tag: '[AUDIT]',
     lines: [],
-    // handled dynamically
   },
   help: {
     tag: '[CLAW]',
@@ -86,6 +85,53 @@ const AUDIT_RESPONSES: Record<string, { tag: string; lines: string[] }> = {
   },
 }
 
+const MILLION_DOLLAR_PROTOCOL: Entry[][] = [
+  [
+    { tag: '[CLAW]', text: 'WELCOME.' },
+    { tag: '', text: 'I am CLAW — the intelligence engine behind Marketers Assets.' },
+    { tag: '', text: 'You arrived here for a reason. Let me run the Million Dollar Protocol on you.' },
+    { tag: '[PROTOCOL]', text: 'INITIATING QUALIFICATION SEQUENCE...' },
+  ],
+  [
+    { tag: '[Q-1]', text: 'QUESTION 1 OF 5:' },
+    { tag: '', text: 'What is your current monthly spend on marketing tools?' },
+    { tag: '', text: '(Type a dollar amount — e.g. $500, $2000, or 0 if you\'re starting fresh)' },
+  ],
+]
+
+const MDP_QUESTIONS = [
+  {
+    key: 'spend',
+    tag: '[Q-1]',
+    question: 'What is your current monthly spend on marketing tools?',
+    hint: '(Type a dollar amount — e.g. $500, $2000, or 0 if you\'re starting fresh)',
+  },
+  {
+    key: 'goal',
+    tag: '[Q-2]',
+    question: 'What is your PRIMARY business goal right now?',
+    hint: '(e.g. generate leads, scale ads, build brand, launch product, grow agency)',
+  },
+  {
+    key: 'size',
+    tag: '[Q-3]',
+    question: 'How large is your current operation?',
+    hint: '(Solo operator / Small team 2-10 / Agency 10+ / Enterprise)',
+  },
+  {
+    key: 'pain',
+    tag: '[Q-4]',
+    question: 'What is your biggest marketing pain point today?',
+    hint: '(e.g. content creation, ad performance, lead generation, client management)',
+  },
+  {
+    key: 'timeline',
+    tag: '[Q-5]',
+    question: 'What is your activation timeline?',
+    hint: '(Ready now / Within 7 days / This month / Just researching)',
+  },
+]
+
 function parseSpend(input: string): number | null {
   const match = input.replace(/[$,]/g, '').match(/\d+/)
   return match ? parseInt(match[0], 10) : null
@@ -112,6 +158,49 @@ function getAuditLines(spend: number): string[] {
       ? `VERDICT: REDIRECT $${savingsAnnual.toLocaleString()}/yr TO GROWTH.`
       : `VERDICT: CONSOLIDATE. ONE PLATFORM. FULL OWNERSHIP.`,
     `One Activation. One House. Forever.`,
+  ]
+}
+
+function getMdpRecommendation(answers: Record<string, string>): Entry[] {
+  const spend = parseSpend(answers.spend || '0') || 0
+  const goal = (answers.goal || '').toLowerCase()
+  const size = (answers.size || '').toLowerCase()
+  const timeline = (answers.timeline || '').toLowerCase()
+
+  let plan = 'STARTER'
+  let planDetail = '$120/mo'
+  let reason = 'An efficient entry point to consolidate your stack.'
+
+  if (size.includes('agency') || size.includes('10')) {
+    plan = 'AGENCY'
+    planDetail = '$500/mo'
+    reason = 'White-label sub-accounts and unlimited seats — built for scale.'
+  } else if (spend > 500 || goal.includes('scale') || goal.includes('launch') || size.includes('team')) {
+    plan = 'ELITE'
+    planDetail = '$220/mo'
+    reason = 'Full predictive engine, Vault security, and custom domain — maximum leverage.'
+  } else if (spend > 200 || goal.includes('lead') || goal.includes('crm') || goal.includes('client')) {
+    plan = 'PRO'
+    planDetail = '$179/mo'
+    reason = 'Sovereign CRM and lead pipeline — close more, retain more.'
+  }
+
+  const urgency = timeline.includes('now') || timeline.includes('7') || timeline.includes('week')
+    ? 'Your timeline signals readiness. Strike while the infrastructure is aligned.'
+    : 'When the time comes — the system will be here.'
+
+  return [
+    { tag: '[ANALYSIS]', text: 'PROTOCOL COMPLETE. PROCESSING RESPONSES...' },
+    { tag: '', text: '─────────────────────────────' },
+    { tag: '[VERDICT]', text: `RECOMMENDED PLAN: ${plan} — ${planDetail}` },
+    { tag: '', text: reason },
+    { tag: '', text: '─────────────────────────────' },
+    spend > 0
+      ? { tag: '[SAVINGS]', text: `At your current $${spend}/mo burn — you save $${Math.max(0, spend * 12 - (plan === 'STARTER' ? 1440 : plan === 'PRO' ? 2148 : plan === 'ELITE' ? 2640 : 6000)).toLocaleString()} annually by consolidating here.` }
+      : { tag: '[SAVINGS]', text: 'Starting from zero — this is where sovereign operators begin.' },
+    { tag: '', text: urgency },
+    { tag: '[CLAW]', text: 'Scroll up and select your plan. The House awaits.' },
+    { tag: '', text: 'One Activation. One House. Forever.' },
   ]
 }
 
@@ -153,33 +242,71 @@ const BOOT_SEQUENCE: Entry[] = [
   { tag: '[CLAW]', text: 'OR TYPE A COMMAND. SLOTS: 07 ACTIVE.' },
 ]
 
-export default function ClawAssistant() {
+interface ClawAssistantProps {
+  autoOpen?: boolean
+  mdpMode?: boolean
+}
+
+export default function ClawAssistant({ autoOpen = false, mdpMode = false }: ClawAssistantProps) {
   const [open, setOpen] = useState(false)
   const [entries, setEntries] = useState<Entry[]>([])
   const [input, setInput] = useState('')
   const [booted, setBooted] = useState(false)
+  const [mdpStep, setMdpStep] = useState(0)
+  const [mdpAnswers, setMdpAnswers] = useState<Record<string, string>>({})
+  const [mdpActive, setMdpActive] = useState(false)
   const feedRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
+    if (autoOpen && !open) {
+      const timer = setTimeout(() => setOpen(true), 800)
+      return () => clearTimeout(timer)
+    }
+  }, [autoOpen])
+
+  useEffect(() => {
     if (open && !booted) {
-      let i = 0
-      const tick = () => {
-        if (i < BOOT_SEQUENCE.length) {
-          const entry = BOOT_SEQUENCE[i]
-          setEntries(prev => [...prev, entry])
-          i++
-          setTimeout(tick, 340)
-        } else {
-          setBooted(true)
+      if (mdpMode) {
+        setMdpActive(true)
+        let delay = 300
+        const allEntries: Entry[] = []
+
+        MILLION_DOLLAR_PROTOCOL[0].forEach((entry, i) => {
+          setTimeout(() => {
+            setEntries(prev => [...prev, entry])
+          }, delay + i * 380)
+        })
+        delay += MILLION_DOLLAR_PROTOCOL[0].length * 380 + 400
+
+        MILLION_DOLLAR_PROTOCOL[1].forEach((entry, i) => {
+          setTimeout(() => {
+            setEntries(prev => [...prev, entry])
+          }, delay + i * 340)
+        })
+
+        const totalDelay = delay + MILLION_DOLLAR_PROTOCOL[1].length * 340
+        setTimeout(() => setBooted(true), totalDelay + 200)
+        return () => {}
+      } else {
+        let i = 0
+        const tick = () => {
+          if (i < BOOT_SEQUENCE.length) {
+            const entry = BOOT_SEQUENCE[i]
+            setEntries(prev => [...prev, entry])
+            i++
+            setTimeout(tick, 340)
+          } else {
+            setBooted(true)
+          }
         }
+        setTimeout(tick, 200)
       }
-      setTimeout(tick, 200)
     }
     if (open) {
       setTimeout(() => inputRef.current?.focus(), 50)
     }
-  }, [open, booted])
+  }, [open, booted, mdpMode])
 
   useEffect(() => {
     if (feedRef.current) {
@@ -187,12 +314,45 @@ export default function ClawAssistant() {
     }
   }, [entries])
 
+  const advanceMdp = (answer: string) => {
+    const currentQ = MDP_QUESTIONS[mdpStep]
+    const newAnswers = { ...mdpAnswers, [currentQ.key]: answer }
+    setMdpAnswers(newAnswers)
+
+    const nextStep = mdpStep + 1
+
+    if (nextStep < MDP_QUESTIONS.length) {
+      setMdpStep(nextStep)
+      const nextQ = MDP_QUESTIONS[nextStep]
+      setTimeout(() => {
+        setEntries(prev => [
+          ...prev,
+          { tag: nextQ.tag, text: `QUESTION ${nextStep + 1} OF ${MDP_QUESTIONS.length}:` },
+          { tag: '', text: nextQ.question },
+          { tag: '', text: nextQ.hint },
+        ])
+      }, 300)
+    } else {
+      setMdpStep(nextStep)
+      setMdpActive(false)
+      setTimeout(() => {
+        const recommendation = getMdpRecommendation(newAnswers)
+        setEntries(prev => [...prev, ...recommendation])
+      }, 300)
+    }
+  }
+
   const send = () => {
     const text = input.trim()
     if (!text) return
     setInput('')
 
     setEntries(prev => [...prev, { tag: '>', text }])
+
+    if (mdpActive && mdpStep < MDP_QUESTIONS.length) {
+      advanceMdp(text)
+      return
+    }
 
     setTimeout(() => {
       const replies = getReply(text)
@@ -205,6 +365,13 @@ export default function ClawAssistant() {
       e.preventDefault()
       send()
     }
+  }
+
+  const getPlaceholder = () => {
+    if (mdpActive && mdpStep < MDP_QUESTIONS.length) {
+      return `answer question ${mdpStep + 1}...`
+    }
+    return 'enter spend or command...'
   }
 
   return (
@@ -248,7 +415,9 @@ export default function ClawAssistant() {
             }}
           >
             <span>CORE_SYSTEM // TERMINAL_ACCESS</span>
-            <span style={{ color: '#f59e0b', letterSpacing: 2 }}>ENCRYPTION: ACTIVE</span>
+            <span style={{ color: '#f59e0b', letterSpacing: 2 }}>
+              {mdpActive ? 'MILLION_DOLLAR_PROTOCOL: ACTIVE' : 'ENCRYPTION: ACTIVE'}
+            </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <span>SLOTS: 07</span>
               <button
@@ -299,6 +468,11 @@ export default function ClawAssistant() {
                       : e.tag === '[FORTRESS]' ? '#ef4444'
                       : e.tag === '[DEED]' ? '#f59e0b'
                       : e.tag === '[SYSTEM]' ? '#a1a1aa'
+                      : e.tag === '[PROTOCOL]' ? '#ef4444'
+                      : e.tag === '[ANALYSIS]' ? '#ef4444'
+                      : e.tag === '[VERDICT]' ? '#22c55e'
+                      : e.tag === '[SAVINGS]' ? '#22c55e'
+                      : e.tag.startsWith('[Q-') ? '#38bdf8'
                       : '#f59e0b',
                   }}>
                     {e.tag}
@@ -328,7 +502,7 @@ export default function ClawAssistant() {
               onKeyDown={handleKey}
               spellCheck={false}
               autoComplete="off"
-              placeholder="enter spend or command..."
+              placeholder={getPlaceholder()}
               style={{
                 background: 'transparent',
                 border: 'none',
