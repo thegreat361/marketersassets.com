@@ -264,9 +264,7 @@ export default function PlansPage() {
             <h3 className="text-white font-black text-2xl sm:text-3xl mb-3">
               {isArabic ? 'خيارات حزمة التطبيقات' : 'App Bundle Options'}
             </h3>
-            <p className="text-gold-400 text-sm font-bold mb-1" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
-              {isArabic ? 'ضمان الاحتفاظ بالأصول' : 'Keep The Assets Guarantee'}
-            </p>
+
             <p className="text-gray-400 leading-relaxed mb-6" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'اشترك اليوم. إذا لم تكن راضياً خلال 30 يوماً، احصل على استرداد كامل — واحتفظ بكل الأصول التي أنشأتها.'
