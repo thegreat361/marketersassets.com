@@ -88,47 +88,45 @@ const AUDIT_RESPONSES: Record<string, { tag: string; lines: string[] }> = {
 const MILLION_DOLLAR_PROTOCOL: Entry[][] = [
   [
     { tag: '[CLAW]', text: 'WELCOME.' },
-    { tag: '', text: 'I am CLAW — the intelligence engine behind Marketers Assets.' },
-    { tag: '', text: 'You arrived here for a reason. Let me run the Million Dollar Protocol on you.' },
-    { tag: '[PROTOCOL]', text: 'INITIATING QUALIFICATION SEQUENCE...' },
+    { tag: '', text: 'I\'m CLAW. I help operators find the right plan.' },
+    { tag: '', text: 'Quick question before you scroll —' },
   ],
   [
-    { tag: '[Q-1]', text: 'QUESTION 1 OF 5:' },
-    { tag: '', text: 'What is your current monthly spend on marketing tools?' },
-    { tag: '', text: '(Type a dollar amount — e.g. $500, $2000, or 0 if you\'re starting fresh)' },
+    { tag: '[Q-1]', text: 'What are you currently spending on marketing tools each month?' },
+    { tag: '', text: '(Type a number — e.g. 500, 2000, or 0)' },
   ],
 ]
 
 const MDP_QUESTIONS = [
   {
     key: 'spend',
-    tag: '[Q-1]',
-    question: 'What is your current monthly spend on marketing tools?',
-    hint: '(Type a dollar amount — e.g. $500, $2000, or 0 if you\'re starting fresh)',
+    tag: '[CLAW]',
+    question: 'What are you currently spending on marketing tools each month?',
+    hint: '(Type a number — e.g. 500, 2000, or 0)',
   },
   {
     key: 'goal',
-    tag: '[Q-2]',
-    question: 'What is your PRIMARY business goal right now?',
-    hint: '(e.g. generate leads, scale ads, build brand, launch product, grow agency)',
+    tag: '[CLAW]',
+    question: 'What\'s the main thing you\'re trying to grow right now?',
+    hint: '(leads, ad performance, content output, brand, agency clients — whatever\'s top of mind)',
   },
   {
     key: 'size',
-    tag: '[Q-3]',
-    question: 'How large is your current operation?',
-    hint: '(Solo operator / Small team 2-10 / Agency 10+ / Enterprise)',
+    tag: '[CLAW]',
+    question: 'Are you running solo, with a small team, or managing an agency?',
+    hint: '',
   },
   {
     key: 'pain',
-    tag: '[Q-4]',
-    question: 'What is your biggest marketing pain point today?',
-    hint: '(e.g. content creation, ad performance, lead generation, client management)',
+    tag: '[CLAW]',
+    question: 'What\'s the one thing eating the most time or money in your marketing right now?',
+    hint: '',
   },
   {
     key: 'timeline',
-    tag: '[Q-5]',
-    question: 'What is your activation timeline?',
-    hint: '(Ready now / Within 7 days / This month / Just researching)',
+    tag: '[CLAW]',
+    question: 'If the right plan showed up today — would you move on it?',
+    hint: '(yes / probably / still deciding)',
   },
 ]
 
@@ -189,18 +187,21 @@ function getMdpRecommendation(answers: Record<string, string>): Entry[] {
     ? 'Your timeline signals readiness. Strike while the infrastructure is aligned.'
     : 'When the time comes — the system will be here.'
 
+  const annualSavings = spend > 0
+    ? Math.max(0, spend * 12 - (plan === 'STARTER' ? 1440 : plan === 'PRO' ? 2148 : plan === 'ELITE' ? 2640 : 6000))
+    : 0
+
   return [
-    { tag: '[ANALYSIS]', text: 'PROTOCOL COMPLETE. PROCESSING RESPONSES...' },
-    { tag: '', text: '─────────────────────────────' },
-    { tag: '[VERDICT]', text: `RECOMMENDED PLAN: ${plan} — ${planDetail}` },
+    { tag: '[CLAW]', text: `Based on what you told me — ${plan} is the right fit.` },
     { tag: '', text: reason },
-    { tag: '', text: '─────────────────────────────' },
-    spend > 0
-      ? { tag: '[SAVINGS]', text: `At your current $${spend}/mo burn — you save $${Math.max(0, spend * 12 - (plan === 'STARTER' ? 1440 : plan === 'PRO' ? 2148 : plan === 'ELITE' ? 2640 : 6000)).toLocaleString()} annually by consolidating here.` }
-      : { tag: '[SAVINGS]', text: 'Starting from zero — this is where sovereign operators begin.' },
+    ...(spend > 0 ? [
+      { tag: '', text: `You\'re currently burning $${(spend * 12).toLocaleString()} a year on tools. ${plan} consolidates everything at ${planDetail}.` },
+      ...(annualSavings > 0 ? [{ tag: '', text: `That\'s $${annualSavings.toLocaleString()} back in your pocket annually.` }] : []),
+    ] : [
+      { tag: '', text: 'This is where you build the foundation. No bloat. No subscriptions you don\'t use.' },
+    ]),
     { tag: '', text: urgency },
-    { tag: '[CLAW]', text: 'Scroll up and select your plan. The House awaits.' },
-    { tag: '', text: 'One Activation. One House. Forever.' },
+    { tag: '[CLAW]', text: `Scroll up and activate ${plan}. Or ask me anything.` },
   ]
 }
 
@@ -327,9 +328,8 @@ export default function ClawAssistant({ autoOpen = false, mdpMode = false }: Cla
       setTimeout(() => {
         setEntries(prev => [
           ...prev,
-          { tag: nextQ.tag, text: `QUESTION ${nextStep + 1} OF ${MDP_QUESTIONS.length}:` },
-          { tag: '', text: nextQ.question },
-          { tag: '', text: nextQ.hint },
+          { tag: nextQ.tag, text: nextQ.question },
+          ...(nextQ.hint ? [{ tag: '', text: nextQ.hint }] : []),
         ])
       }, 300)
     } else {
@@ -416,7 +416,7 @@ export default function ClawAssistant({ autoOpen = false, mdpMode = false }: Cla
           >
             <span>CORE_SYSTEM // TERMINAL_ACCESS</span>
             <span style={{ color: '#f59e0b', letterSpacing: 2 }}>
-              {mdpActive ? 'MILLION_DOLLAR_PROTOCOL: ACTIVE' : 'ENCRYPTION: ACTIVE'}
+              ENCRYPTION: ACTIVE
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <span>SLOTS: 07</span>
