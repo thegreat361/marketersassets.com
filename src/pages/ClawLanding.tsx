@@ -77,17 +77,17 @@ const PLANS: PlanCard[] = [
 ]
 
 const EMERGING_TOOLS = [
-  { key: 'napkin', name: 'Napkin AI', label: 'Text-to-Visuals', monthly: 15, fiveYear: 900 },
-  { key: 'suno', name: 'Suno', label: 'Music/Audio Gen', monthly: 24, fiveYear: 1440 },
-  { key: 'thumbfast', name: 'Thumbfast', label: 'Thumbnail Engine', monthly: 20, fiveYear: 1200 },
-  { key: 'chartgen', name: 'Chart Gen AI', label: 'Data Visualization', monthly: 15, fiveYear: 900 },
-  { key: 'flow', name: 'Flow', label: 'AI Dictation', monthly: 15, fiveYear: 900 },
-  { key: 'voicenotes', name: 'Voicenotes AI', label: 'Transcription/Memory', monthly: 15, fiveYear: 150 },
-  { key: 'artlist', name: 'Artlist', label: 'Music Licensing', monthly: 25, fiveYear: 1500 },
-  { key: 'grok', name: 'Grok', label: 'AI Assistant', monthly: 30, fiveYear: 1800 },
-  { key: 'hubspot', name: 'HubSpot', label: 'CRM', monthly: 90, fiveYear: 5400 },
-  { key: 'canva', name: 'Canva', label: 'Design', monthly: 15, fiveYear: 900 },
-  { key: 'chatgpt', name: 'ChatGPT', label: 'AI Assistant', monthly: 20, fiveYear: 1200 },
+  { key: 'visualai', name: 'Visual AI Tool', label: 'Text-to-Visuals', monthly: 15, fiveYear: 900 },
+  { key: 'musicgen', name: 'Music Generator', label: 'Music/Audio Gen', monthly: 24, fiveYear: 1440 },
+  { key: 'thumbengine', name: 'Thumbnail Engine', label: 'Thumbnail Creation', monthly: 20, fiveYear: 1200 },
+  { key: 'chartai', name: 'Chart AI', label: 'Data Visualization', monthly: 15, fiveYear: 900 },
+  { key: 'dictation', name: 'AI Dictation Tool', label: 'AI Dictation', monthly: 15, fiveYear: 900 },
+  { key: 'transcriber', name: 'Transcription Tool', label: 'Transcription/Memory', monthly: 15, fiveYear: 150 },
+  { key: 'musiclicense', name: 'Music Library', label: 'Music Licensing', monthly: 25, fiveYear: 1500 },
+  { key: 'aiassist', name: 'AI Assistant', label: 'AI Assistant', monthly: 30, fiveYear: 1800 },
+  { key: 'crmtool', name: 'CRM Platform', label: 'CRM', monthly: 90, fiveYear: 5400 },
+  { key: 'designtool', name: 'Design Platform', label: 'Design', monthly: 15, fiveYear: 900 },
+  { key: 'chatai', name: 'Chat AI Tool', label: 'AI Assistant', monthly: 20, fiveYear: 1200 },
 ]
 
 const WHALE_KEYWORDS = [
@@ -112,7 +112,7 @@ const MDP_QUESTIONS = [
     key: 'tools',
     lines: [
       { tag: '[Q-2]', text: 'Which tools are you paying for right now?' },
-      { tag: '', text: '(e.g. Napkin, Suno, Voicenotes, Artlist, ChatGPT, HubSpot, Canva...)' },
+      { tag: '', text: '(e.g. CRM tool, design platform, AI assistant, music generator...)' },
       { tag: '', text: 'Or type "skip" to continue.' },
     ],
   },
@@ -619,7 +619,7 @@ export default function ClawLanding() {
     if (step >= 0 && step < MDP_QUESTIONS.length) {
       const keys = [
         'monthly spend in $...',
-        'Napkin, Suno, Voicenotes, ChatGPT... or "skip"',
+        'CRM, design tool, AI chat, music gen... or "skip"',
         'leads, content, ads, Dubai operation...',
         'solo / small team / agency...',
         'Dubai setup, family office, data sovereignty... or "skip"',
