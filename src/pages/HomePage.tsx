@@ -525,70 +525,143 @@ export default function HomePage() {
                 tier: isArabic ? 'المبتدئ' : 'Starter', price: '$120', slug: 'starter',
                 tagEn: 'The Creative Engine for solo architects.',
                 tagAr: 'محرك الإبداع للمعماريين المستقلين.',
-                features: [
-                  [isArabic ? 'مولد صور AI (فائق الدقة)' : 'AI Image Generator (Ultra-HD)'],
-                  [isArabic ? 'منشئ فيديو AI' : 'AI Video Creator'],
-                  [isArabic ? 'كاتب نصوص AI' : 'AI Script Writer'],
-                  [isArabic ? 'صوت TTS السيادي' : 'Sovereign Voice TTS'],
-                  [isArabic ? 'ذكاء اصطناعي غير مقيد' : 'Uncensored AI Chat'],
-                  [isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'],
+                badge: null, badgeRed: false,
+                features: isArabic ? [
+                  'مولد صور AI (فائق الدقة)',
+                  'منشئ فيديو AI',
+                  'كاتب نصوص AI',
+                  'تحويل النص لصوت السيادي',
+                  'ذكاء اصطناعي غير مقيد',
+                  'أتمتة بروتوكول الشبح',
+                  'دعم قياسي',
+                  'مقعد مستخدم واحد',
+                ] : [
+                  'AI Image Generator (Ultra-HD)',
+                  'AI Video Creator',
+                  'AI Script Writer',
+                  'Sovereign Voice TTS',
+                  'Uncensored AI Chat',
+                  'Ghost Protocol Automation',
+                  'Standard Support',
+                  '1 User Seat',
                 ],
               },
               {
                 tier: isArabic ? 'الاحترافي' : 'Pro', price: '$179', slug: 'pro',
-                tagEn: 'Full creative suite with on-site CRM.',
-                tagAr: 'الحزمة الإبداعية الكاملة مع CRM.',
-                features: [
-                  [isArabic ? 'كل شيء في المبتدئ' : 'Everything in Starter'],
-                  [isArabic ? 'نظام CRM السيادي' : 'Sovereign CRM'],
-                  [isArabic ? 'تتبع العملاء وخط الأنابيب' : 'Lead Capture & Pipeline'],
-                  [isArabic ? 'أتمتة التسويق' : 'Marketing Automation'],
-                  [isArabic ? 'منصة إطلاق الإعلانات (Meta, Google, TikTok)' : 'Ad Launcher (Meta, Google, TikTok)'],
-                  [isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'],
+                tagEn: 'Full creative suite with on-site CRM integration.',
+                tagAr: 'الحزمة الإبداعية الكاملة مع تكامل CRM.',
+                badge: isArabic ? 'أفضل قيمة' : 'VALUE KING', badgeRed: true,
+                features: isArabic ? [
+                  'كل شيء في الخطة المبتدئة',
+                  'نظام CRM السيادي',
+                  'تتبع العملاء وخط الأنابيب',
+                  'أتمتة التسويق',
+                  'منصة إطلاق الإعلانات (Meta, Google, TikTok)',
+                  'مدير المكتب AI',
+                  'قائمة انتظار تصيير أولوية',
+                  'مقعد مستخدم واحد',
+                ] : [
+                  'Everything in Starter',
+                  'Sovereign CRM',
+                  'Lead Capture & Pipeline Tracking',
+                  'Marketing Automation',
+                  'Ad Launcher (Meta, Google, TikTok)',
+                  'AI Office Manager',
+                  'Priority Rendering Queue',
+                  '1 User Seat',
                 ],
               },
               {
                 tier: isArabic ? 'النخبة' : 'Elite', price: '$220', slug: 'elite',
                 tagEn: 'The complete Sovereign OS for power users.',
-                tagAr: 'نظام التشغيل السيادي الكامل.',
+                tagAr: 'نظام التشغيل السيادي الكامل للمستخدمين المتقدمين.',
+                badge: isArabic ? 'الأكثر شعبية' : 'MOST POPULAR', badgeRed: false,
                 featured: true,
-                features: [
-                  [isArabic ? 'كل شيء في الاحترافي' : 'Everything in Pro'],
-                  [isArabic ? 'محرك محتوى تنبؤي' : 'Predictive Content Engine'],
-                  [isArabic ? 'توليد الموسيقى والصوت بالذكاء الاصطناعي' : 'AI Music & Audio Generator'],
-                  [isArabic ? 'مخططات بصرية من النص' : 'Text-to-Visual Charts'],
-                  [isArabic ? 'الخزينة — أمان ضد التجسس' : 'The Vault — Anti-Spyware Security'],
-                  [isArabic ? 'مستخدم واحد (غير مقيد)' : 'Single User (Unrestricted)'],
+                features: isArabic ? [
+                  'كل شيء في الخطة الاحترافية',
+                  'محرك محتوى تنبؤي',
+                  'الخزينة — أمان ضد التجسس',
+                  'تكامل نطاق مخصص',
+                  'توليد الموسيقى والصوت بالذكاء الاصطناعي',
+                  'مخططات بصرية من النص',
+                  'مستخدم واحد (غير مقيد)',
+                ] : [
+                  'Everything in Pro',
+                  'Predictive Content Engine',
+                  'The Vault — Anti-Spyware Security',
+                  'Custom Domain Integration',
+                  'AI Music & Audio Generator',
+                  'Text-to-Visual Charts',
+                  'Single User (Unrestricted)',
                 ],
               },
               {
                 tier: isArabic ? 'الوكالة' : 'Agency', price: '$500', slug: 'agency',
                 tagEn: 'Institutional scale for multi-client Houses.',
                 tagAr: 'نطاق مؤسسي للبيوت متعددة العملاء.',
-                features: [
-                  [isArabic ? 'كل شيء في النخبة' : 'Everything in Elite'],
-                  [isArabic ? 'حسابات فرعية ذات علامة بيضاء' : 'White-Label Sub-Accounts'],
-                  [isArabic ? 'أدوات تعاون الفريق' : 'Team Collaboration Tools'],
-                  [isArabic ? 'إعلانات تلقائية — 100 إعلان على 6 منصات بنقرة' : 'Ad Autopilot — 100 ads, 6 platforms, 1 click'],
-                  [isArabic ? 'منشئ الفيديو التفاعلي' : 'Reaction Video Forge'],
-                  [isArabic ? 'مقاعد مستخدمين غير محدودة' : 'Unlimited User Seats'],
+                badge: null, badgeRed: false,
+                features: isArabic ? [
+                  'كل شيء في خطة النخبة',
+                  'حسابات فرعية ذات علامة بيضاء',
+                  'أدوات تعاون الفريق',
+                  'وصول API للبناء المخصص',
+                  'إعلانات تلقائية — 100 إعلان على 6 منصات',
+                  'منشئ الفيديو التفاعلي',
+                  'معماري حساب مخصص',
+                  'مقاعد مستخدمين غير محدودة',
+                ] : [
+                  'Everything in Elite',
+                  'White-Label Sub-Accounts',
+                  'Team Collaboration Tools',
+                  'API Access for Custom Builds',
+                  'Ad Autopilot — 100 ads, 6 platforms, 1 click',
+                  'Reaction Video Forge',
+                  'Dedicated Account Architect',
+                  'Unlimited User Seats',
                 ],
               },
             ].map((plan) => (
               <div key={plan.slug}
                 className="bento-card p-6 flex flex-col relative"
-                style={plan.featured ? { border: '1px solid rgba(184,134,11,0.2)', background: 'linear-gradient(160deg, rgba(184,134,11,0.03) 0%, rgba(0,0,0,0) 60%)' } : undefined}
+                style={
+                  plan.featured
+                    ? { border: '1px solid rgba(184,134,11,0.3)', background: 'linear-gradient(160deg, rgba(184,134,11,0.05) 0%, rgba(0,0,0,0) 60%)' }
+                    : plan.slug === 'agency'
+                    ? { border: '1px solid rgba(239,68,68,0.2)', background: 'linear-gradient(160deg, rgba(239,68,68,0.03) 0%, rgba(0,0,0,0) 60%)' }
+                    : undefined
+                }
               >
+                {plan.badge && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span
+                      className="text-xs font-black tracking-widest px-3 py-1 rounded-full whitespace-nowrap"
+                      style={plan.badgeRed
+                        ? { background: '#dc2626', color: '#fff' }
+                        : { background: '#B8860B', color: '#000' }
+                      }
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
+                )}
                 <MonoLabel className="text-gray-600">{plan.tier}</MonoLabel>
-                <div className="text-4xl font-black mt-2 mb-0.5 tracking-tightest" style={{ color: plan.featured ? '#B8860B' : '#fff' }}>{plan.price}</div>
+                <div
+                  className="text-4xl font-black mt-2 mb-0.5 tracking-tightest"
+                  style={{ color: plan.featured ? '#B8860B' : plan.slug === 'agency' ? '#ef4444' : '#fff' }}
+                >
+                  {plan.price}
+                </div>
                 <div className="text-gray-700 text-xs mb-3">{isArabic ? 'دولار / شهرياً' : 'USD / month'}</div>
                 <p className="text-xs mb-5 leading-relaxed" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
                   {isArabic ? plan.tagAr : plan.tagEn}
                 </p>
                 <ul className="space-y-2 flex-1 mb-6">
-                  {plan.features.map(([feat], fi) => (
+                  {plan.features.map((feat, fi) => (
                     <li key={fi} className="flex items-start gap-2">
-                      <span className="text-gray-700 text-xs mt-0.5 flex-shrink-0">—</span>
+                      <span
+                        className="text-xs mt-0.5 flex-shrink-0"
+                        style={{ color: plan.featured ? 'rgba(184,134,11,0.6)' : plan.slug === 'agency' ? 'rgba(239,68,68,0.5)' : '#374151' }}
+                      >—</span>
                       <span className="text-gray-500 text-xs leading-snug" style={{ fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>{feat}</span>
                     </li>
                   ))}
@@ -596,14 +669,33 @@ export default function HomePage() {
                 <a
                   href="mailto:architect@marketersassets.com"
                   className="block w-full py-3 px-6 rounded-sm text-center text-xs transition-all duration-200"
-                  style={{
+                  style={plan.slug === 'agency' ? {
+                    border: '1px solid rgba(239,68,68,0.3)',
+                    color: 'rgba(239,68,68,0.7)',
+                    letterSpacing: '0.1em',
+                    fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit',
+                  } : {
                     border: '1px solid rgba(184,134,11,0.2)',
                     color: 'rgba(184,134,11,0.6)',
                     letterSpacing: '0.1em',
                     fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit',
                   }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.5)'; (e.currentTarget as HTMLElement).style.color = '#B8860B'; (e.currentTarget as HTMLElement).style.background = 'rgba(184,134,11,0.05)' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(184,134,11,0.2)'; (e.currentTarget as HTMLElement).style.color = 'rgba(184,134,11,0.6)'; (e.currentTarget as HTMLElement).style.background = 'transparent' }}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLElement
+                    if (plan.slug === 'agency') {
+                      el.style.borderColor = 'rgba(239,68,68,0.6)'; el.style.color = '#ef4444'; el.style.background = 'rgba(239,68,68,0.05)'
+                    } else {
+                      el.style.borderColor = 'rgba(184,134,11,0.5)'; el.style.color = '#B8860B'; el.style.background = 'rgba(184,134,11,0.05)'
+                    }
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLElement
+                    if (plan.slug === 'agency') {
+                      el.style.borderColor = 'rgba(239,68,68,0.3)'; el.style.color = 'rgba(239,68,68,0.7)'; el.style.background = 'transparent'
+                    } else {
+                      el.style.borderColor = 'rgba(184,134,11,0.2)'; el.style.color = 'rgba(184,134,11,0.6)'; el.style.background = 'transparent'
+                    }
+                  }}
                 >
                   {isArabic ? 'طلب مراجعة التوافق' : 'REQUEST ALIGNMENT REVIEW'}
                 </a>
