@@ -112,7 +112,7 @@ function InstitutionalDirective({ isArabic }: { isArabic: boolean }) {
             <div className="h-px flex-1" style={{ background: 'linear-gradient(to right, transparent, rgba(184,134,11,0.35))' }} />
             <div className="flex items-center gap-2 px-4 py-1.5 rounded-full" style={{ background: 'rgba(184,134,11,0.05)', border: '1px solid rgba(184,134,11,0.18)' }}>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
-              <span className="mono-label" style={{ color: '#B8860B' }}>
+              <span className="mono-label whitespace-nowrap" style={{ color: '#B8860B' }}>
                 {isArabic ? 'بدعوة فقط · عام الأسرة 2026' : 'By Invitation Only · Year of the Family 2026'}
               </span>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B8860B' }} />
@@ -145,10 +145,11 @@ function InstitutionalDirective({ isArabic }: { isArabic: boolean }) {
             </>
           ) : (
             <>
-              <h4 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-tight"
-                style={{ fontFamily: '"Playfair Display", Georgia, serif', letterSpacing: '0.1em', color: '#e8d5a3' }}>
-                AN INSTITUTIONAL DIRECTIVE<br />
-                <span style={{ color: '#B8860B', fontSize: '0.72em', letterSpacing: '0.18em' }}>FOR THE REGION'S DISTINGUISHED HOUSES</span>
+              <h4 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-8 text-center leading-snug"
+                style={{ fontFamily: '"Playfair Display", Georgia, serif', letterSpacing: '0.06em', color: '#e8d5a3' }}>
+                <span className="block sm:inline">AN INSTITUTIONAL DIRECTIVE</span>
+                <span className="hidden sm:inline"> · </span>
+                <span className="block sm:inline" style={{ color: '#B8860B', fontSize: '0.72em', letterSpacing: '0.14em' }}>FOR THE REGION'S DISTINGUISHED HOUSES</span>
               </h4>
               <div className="w-16 h-px mx-auto mb-8" style={{ background: 'linear-gradient(to right, transparent, #B8860B, transparent)' }} />
               <p className="text-center max-w-xl mx-auto mb-4 leading-relaxed text-base sm:text-lg" style={{ color: '#b8a98c', fontFamily: '"Playfair Display", Georgia, serif', fontStyle: 'italic' }}>
