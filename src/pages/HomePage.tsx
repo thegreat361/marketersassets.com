@@ -275,7 +275,7 @@ export default function HomePage() {
             <p className="text-lg sm:text-xl mb-3 max-w-2xl mx-auto leading-relaxed reveal reveal-delay-2" style={{ color: '#6b7280', letterSpacing: '-0.01em', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
               {isArabic
                 ? 'منصة سيادية واحدة. 34 وحدة مقيدة. سند ملكية كامل. لا اشتراكات. لا إلغاء.'
-                : 'One sovereign platform. 34 restricted modules. Full ownership deed. No subscriptions. No revocation.'}
+                : 'One sovereign platform. 41 AI modules. Full ownership deed. No subscriptions. No revocation.'}
             </p>
 
             <p className="text-sm mb-10 max-w-xl mx-auto reveal reveal-delay-3" style={{ color: 'rgba(184,134,11,0.6)', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
@@ -312,9 +312,9 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-16">
-              <StatBadge value="34" label={isArabic ? 'وحدة ذكاء' : 'AI MODULES'} isArabic={isArabic} />
-              <StatBadge value="7" label={isArabic ? 'ركائز أساسية' : 'CORE PILLARS'} isArabic={isArabic} />
-              <StatBadge value="6+" label={isArabic ? 'منصة إعلان' : 'AD PLATFORMS'} isArabic={isArabic} />
+              <StatBadge value="41" label={isArabic ? 'وحدة ذكاء' : 'AI MODULES'} isArabic={isArabic} />
+              <StatBadge value="6" label={isArabic ? 'ركائز أساسية' : 'CORE PILLARS'} isArabic={isArabic} />
+              <StatBadge value="6" label={isArabic ? 'منصة إعلان' : 'AD PLATFORMS'} isArabic={isArabic} />
               <StatBadge value="∞" label={isArabic ? 'توليد' : 'GENERATIONS'} isArabic={isArabic} />
             </div>
 
@@ -508,7 +508,7 @@ export default function HomePage() {
           <p className="text-center mb-3 max-w-xl mx-auto text-sm" style={{ color: '#4b5563', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}>
             {isArabic
               ? 'جميع التكوينات تتضمن توليداً غير محدود عبر جميع الوحدات الـ 34'
-              : 'All configurations include unlimited generations across all 34 AI modules'}
+              : 'All configurations include unlimited generations across all 41 AI modules'}
           </p>
 
           <div className="bento-card p-4 text-center mb-10 max-w-2xl mx-auto">
@@ -526,11 +526,11 @@ export default function HomePage() {
                 tagEn: 'The Creative Engine for solo architects.',
                 tagAr: 'محرك الإبداع للمعماريين المستقلين.',
                 features: [
-                  [isArabic ? 'مولد صور بذكاء اصطناعي' : 'AI Image Generator (Ultra-HD)'],
-                  [isArabic ? 'منشئ فيديو بذكاء اصطناعي' : 'AI Video Creator'],
-                  [isArabic ? 'كاتب نصوص بذكاء اصطناعي' : 'AI Script Writer'],
-                  [isArabic ? 'بروتوكولات غير محدودة' : 'Unlimited Ghost Protocols'],
-                  [isArabic ? 'دعم قياسي' : 'Standard Support'],
+                  [isArabic ? 'مولد صور AI — يستبدل Midjourney' : 'AI Image Generator — replaces Midjourney'],
+                  [isArabic ? 'منشئ فيديو AI — يستبدل Runway' : 'AI Video Creator — replaces Runway'],
+                  [isArabic ? 'كاتب نصوص AI — يستبدل Jasper' : 'AI Script Writer — replaces Jasper'],
+                  [isArabic ? 'صوت TTS السيادي — يستبدل ElevenLabs' : 'Sovereign Voice TTS — replaces ElevenLabs'],
+                  [isArabic ? 'ذكاء اصطناعي غير مقيد — يستبدل ChatGPT' : 'Uncensored AI Chat — replaces ChatGPT Plus'],
                   [isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'],
                 ],
               },
@@ -540,10 +540,10 @@ export default function HomePage() {
                 tagAr: 'الحزمة الإبداعية الكاملة مع CRM.',
                 features: [
                   [isArabic ? 'كل شيء في المبتدئ' : 'Everything in Starter'],
-                  [isArabic ? 'نظام CRM سيادي' : 'Built-in Sovereign CRM'],
-                  [isArabic ? 'تتبع العملاء' : 'Lead Capture & Pipeline'],
-                  [isArabic ? 'أتمتة التسويق' : 'Marketing Automation'],
-                  [isArabic ? 'قائمة انتظار أولوية' : 'Priority Rendering Queue'],
+                  [isArabic ? 'نظام CRM سيادي — يستبدل HubSpot' : 'Sovereign CRM — replaces HubSpot'],
+                  [isArabic ? 'تتبع العملاء — يستبدل Pipedrive' : 'Lead Pipeline — replaces Pipedrive'],
+                  [isArabic ? 'أتمتة التسويق — يستبدل ActiveCampaign' : 'Marketing Automation — replaces ActiveCampaign'],
+                  [isArabic ? 'منصة إطلاق الإعلانات — Meta, Google, TikTok' : 'Ad Launcher — Meta, Google, TikTok'],
                   [isArabic ? 'مقعد مستخدم واحد' : '1 User Seat'],
                 ],
               },
@@ -554,10 +554,10 @@ export default function HomePage() {
                 featured: true,
                 features: [
                   [isArabic ? 'كل شيء في الاحترافي' : 'Everything in Pro'],
-                  [isArabic ? 'ذكاء نشط غير محدود' : 'Unlimited Active Intelligence'],
-                  [isArabic ? 'محرك محتوى تنبؤي' : 'Predictive Content Engine'],
-                  [isArabic ? 'تكامل نطاق مخصص' : 'Custom Domain Integration'],
-                  [isArabic ? 'الخزينة (أمان ضد التجسس)' : 'The Vault (Anti-Spyware)'],
+                  [isArabic ? 'محرك محتوى تنبؤي — يستبدل Persado' : 'Predictive Content Engine — replaces Persado'],
+                  [isArabic ? 'توليد موسيقى وصوت — يستبدل Suno, Artlist' : 'AI Music & Audio Gen — replaces Suno, Artlist'],
+                  [isArabic ? 'مخططات نصية — يستبدل Napkin AI' : 'Text-to-Visual Charts — replaces Napkin AI'],
+                  [isArabic ? 'الخزينة (أمان ضد التجسس)' : 'The Vault (Anti-Spyware Security)'],
                   [isArabic ? 'مستخدم واحد (غير مقيد)' : 'Single User (Unrestricted)'],
                 ],
               },
@@ -567,10 +567,10 @@ export default function HomePage() {
                 tagAr: 'نطاق مؤسسي للبيوت متعددة العملاء.',
                 features: [
                   [isArabic ? 'كل شيء في النخبة' : 'Everything in Elite'],
-                  [isArabic ? 'حسابات فرعية ذات علامة بيضاء' : 'White-Label Sub-Accounts'],
-                  [isArabic ? 'أدوات تعاون الفريق' : 'Team Collaboration Tools'],
-                  [isArabic ? 'وصول API' : 'API Access for Custom Builds'],
-                  [isArabic ? 'معماري حساب مخصص' : 'Dedicated Account Architect'],
+                  [isArabic ? 'حسابات فرعية ذات علامة بيضاء' : 'White-Label Sub-Accounts (unlimited clients)'],
+                  [isArabic ? 'تعاون الفريق — يستبدل Notion, Slack AI' : 'Team Collaboration — replaces Notion, Slack AI'],
+                  [isArabic ? 'إعلانات تلقائية — 100 إعلان على 6 منصات' : 'Ad Autopilot — 100 ads, 6 platforms in 1 click'],
+                  [isArabic ? 'فيديو تفاعلي — يستبدل Descript' : 'Reaction Video Forge — replaces Descript'],
                   [isArabic ? 'مقاعد غير محدودة' : 'Unlimited User Seats'],
                 ],
               },
@@ -730,7 +730,7 @@ export default function HomePage() {
                 </thead>
                 <tbody style={{ borderTop: '1px solid rgba(255,255,255,0.02)' }}>
                   {[
-                    { en: ['6–10 fragmented subs', '34 modules. One ownership deed.'], ar: ['6–10 اشتراكات مجزأة', '34 وحدة. سند ملكية واحد.'] },
+                    { en: ['6–10 fragmented subs', '41 modules. One ownership deed.'], ar: ['6–10 اشتراكات مجزأة', '41 وحدة. سند ملكية واحد.'] },
                     { en: ['Limits + fees + censorship', 'Unlimited. Unrestricted.'], ar: ['حدود + رسوم + رقابة', 'غير محدود. غير مقيد.'] },
                     { en: ['$500–$1,500/mo forever', '$499+ one-time. $0 after.'], ar: ['500–1,500 دولار/شهر إلى الأبد', '499+ دولار مرة. ثم صفر.'] },
                     { en: ['$6k–$18k/year, no equity', '$0/year after. You own the asset.'], ar: ['6–18 ألف دولار/سنة، لا ملكية', '0 دولار/سنة. أنت تملك الأصل.'] },
