@@ -87,7 +87,7 @@ function AlignmentModal({ tierName, tierPrice, onClose }: AlignmentModalProps) {
     setTimeout(() => {
       setLoading(false)
       setSubmitted(true)
-      speak('Alignment successful. I have generated your Sovereign Deed. You are no longer a renter. You are an owner.')
+      speakWithMaleVoice('Alignment successful. I have generated your Sovereign Deed. You are no longer a renter. You are an owner.')
     }, 2500)
   }
 
@@ -246,9 +246,42 @@ function speak(text: string) {
   if (!window.speechSynthesis) return
   window.speechSynthesis.cancel()
   const msg = new SpeechSynthesisUtterance(text)
-  msg.pitch = 0.85
-  msg.rate = 1.0
+  msg.pitch = 0.75
+  msg.rate = 0.95
+
+  const voices = window.speechSynthesis.getVoices()
+  const maleVoice = voices.find(v =>
+    /male|man|guy|david|james|mark|daniel|alex|google uk english male|microsoft david/i.test(v.name)
+  ) || voices.find(v => v.lang === 'en-US' && v.name.toLowerCase().includes('male'))
+  if (maleVoice) msg.voice = maleVoice
+
   window.speechSynthesis.speak(msg)
+}
+
+function speakWithMaleVoice(text: string, onEnd?: () => void) {
+  if (!window.speechSynthesis) { onEnd?.(); return }
+  window.speechSynthesis.cancel()
+
+  const trySpeak = () => {
+    const voices = window.speechSynthesis.getVoices()
+    const msg = new SpeechSynthesisUtterance(text)
+    msg.pitch = 0.75
+    msg.rate = 0.95
+
+    const maleVoice = voices.find(v =>
+      /male|david|james|mark|daniel|alex|google uk english male|microsoft david/i.test(v.name)
+    ) || voices.find(v => v.lang === 'en-US')
+    if (maleVoice) msg.voice = maleVoice
+
+    if (onEnd) msg.onend = onEnd
+    window.speechSynthesis.speak(msg)
+  }
+
+  if (window.speechSynthesis.getVoices().length === 0) {
+    window.speechSynthesis.onvoiceschanged = () => { trySpeak() }
+  } else {
+    trySpeak()
+  }
 }
 
 export default function ClawLanding() {
@@ -277,13 +310,10 @@ export default function ClawLanding() {
     setCaption(text)
     setWaveActive(true)
     animateWave(true)
-    speak(text)
-
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.onend = () => {
+    speakWithMaleVoice(text, () => {
       setWaveActive(false)
       animateWave(false)
-    }
+    })
     setVslStep(s => s + 1)
   }, [vslStep, animateWave])
 
@@ -302,7 +332,7 @@ export default function ClawLanding() {
   }, [])
 
   const openModal = (name: string, price: string) => {
-    speak(`Alignment initiated for the ${name} tier at ${price}. Provide your credentials.`)
+    speakWithMaleVoice(`Alignment initiated for the ${name} tier at ${price}. Provide your credentials.`)
     setModal({ name, price })
   }
 
@@ -354,10 +384,10 @@ export default function ClawLanding() {
               style={{ transition: 'transform 0.2s' }}
             >
               <img
-                src="https://i.pravatar.cc/300?u=sovereign"
+                src="https://i.pravatar.cc/300?img=12"
                 alt="Sovereign AI"
                 className="w-36 h-36 rounded-full avatar-glow"
-                style={{ display: 'block', transition: 'transform 0.2s' }}
+                style={{ display: 'block', transition: 'transform 0.2s', objectFit: 'cover' }}
               />
             </div>
             <div className="flex items-end gap-1.5 mt-3" style={{ height: 64 }}>
