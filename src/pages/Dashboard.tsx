@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket, AudioLines, Users } from 'lucide-react'
+import { Search, Zap, Radio, Shield, LogOut, Trophy, Menu, X, MessageCircle, Share2, Copy, Check, Smartphone, Flame, Video, Play, Square, Crown, Star, BookOpen, Gem, Image, Mic, Film, Rocket, AudioLines, Users, Bot } from 'lucide-react'
 import { QRCodeCanvas } from 'qrcode.react'
 import ReactPlayer from 'react-player'
 import { v4 as uuidv4 } from 'uuid'
@@ -15,6 +15,7 @@ import AdLauncherPillar from '../components/pillars/AdLauncherPillar'
 import SovereignVocalPillar from '../components/pillars/SovereignVocalPillar'
 import AdAutopilotPillar from '../components/pillars/AdAutopilotPillar'
 import CRMPillar from '../components/pillars/CRMPillar'
+import AIOfficeManager from '../components/AIOfficeManager'
 
 export default function Dashboard() {
   const { profile, signOut } = useAuth()
@@ -228,6 +229,19 @@ export default function Dashboard() {
         'Email Direct',
         'Status Funnel',
         'Niche Tagging'
+      ]
+    },
+    aioffice: {
+      icon: Bot,
+      modules: [
+        'Global Language Detection',
+        'Auto Lead Capture',
+        'Sentiment Analysis',
+        'Pipeline Management',
+        'AI-Suggested Replies',
+        '30+ World Languages',
+        'Caller ID Tagging',
+        'Status Funnel'
       ]
     }
   }
@@ -1070,8 +1084,9 @@ export default function Dashboard() {
             {selectedPillar === 'sovereignvocal' && <SovereignVocalPillar />}
             {selectedPillar === 'adautopilot' && <AdAutopilotPillar />}
             {selectedPillar === 'crm' && <CRMPillar />}
+            {selectedPillar === 'aioffice' && <AIOfficeManager />}
 
-            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && selectedPillar !== 'adautopilot' && selectedPillar !== 'crm' && (
+            {selectedPillar !== 'fortress' && selectedPillar !== 'assetvault' && selectedPillar !== 'distribution' && selectedPillar !== 'uncensored' && selectedPillar !== 'reaction' && selectedPillar !== 'royal' && selectedPillar !== 'imagegen' && selectedPillar !== 'voicetts' && selectedPillar !== 'videoeditor' && selectedPillar !== 'adlauncher' && selectedPillar !== 'sovereignvocal' && selectedPillar !== 'adautopilot' && selectedPillar !== 'crm' && selectedPillar !== 'aioffice' && (
               <div className="bg-black/50 border border-purple-500/20 p-8 sm:p-12 rounded-2xl text-center">
                 <PillarIcon size={48} className="sm:hidden mx-auto mb-4 text-gold-500" />
                 <PillarIcon size={64} className="hidden sm:block mx-auto mb-6 text-gold-500" />
