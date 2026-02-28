@@ -4,6 +4,7 @@ import { Check, Shield, ChevronRight, ArrowLeft, Zap, Crown, Star, Building2 } f
 import Logo from '../components/Logo'
 import Footer from '../components/Footer'
 import ClawAssistant from '../components/ClawAssistant'
+import AffiliatePromoCard from '../components/AffiliatePromoCard'
 import { PLANS } from '../data/plans'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -175,7 +176,7 @@ export default function PlansPage() {
                       </div>
                     </div>
 
-                    <ul className="space-y-2.5 mb-8 flex-1">
+                    <ul className="space-y-2.5 mb-6 flex-1">
                       {(isArabic ? plan.featuresAr : plan.features).map((feature, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm">
                           <Check size={14} className={`flex-shrink-0 mt-0.5 ${isRed ? 'text-red-400' : 'text-gold-500'}`} />
@@ -185,6 +186,10 @@ export default function PlansPage() {
                         </li>
                       ))}
                     </ul>
+
+                    <div className="mb-6">
+                      <AffiliatePromoCard tier={plan.id as 'starter' | 'pro' | 'elite' | 'agency'} />
+                    </div>
 
                     <Link
                       to={`/plans/${plan.slug}`}
