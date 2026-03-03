@@ -524,11 +524,88 @@ const T: Record<Lang, Translations> = {
   },
 }
 
-const TIER_PRICES = ['$120/mo', '$179/mo', '$220/mo', '$500/mo']
+const TIER_PRICES = ['$120', '$179', '$220', '$500']
 const OWNERSHIP_PRICES = ['$499', '$999', '$1,999']
 const TIER_HIGHLIGHT = [false, true, false, false]
 const TIER_SLUGS = ['starter', 'pro', 'elite', 'agency']
 const OWNERSHIP_SLUGS = ['source-code', 'hosted-ownership', 'lifetime-enterprise']
+const TIER_BADGES = ['VALUE KING', 'MOST POPULAR', '', '']
+
+const TIER_FULL_FEATURES: string[][] = [
+  [
+    'AI Image Generator (Ultra-HD)',
+    'AI Video Creator',
+    'AI Script Writer',
+    'Sovereign Voice TTS',
+    'Uncensored AI Chat',
+    'Ghost Protocol Automation',
+    'Standard Support',
+    '1 User Seat',
+  ],
+  [
+    'Everything in Starter',
+    'Sovereign CRM',
+    'Lead Capture & Pipeline Tracking',
+    'Marketing Automation',
+    'Ad Launcher (Meta, Google, TikTok)',
+    'AI Office Manager',
+    'Priority Rendering Queue',
+    '1 User Seat',
+  ],
+  [
+    'Everything in Pro',
+    'Predictive Content Engine',
+    'The Vault — Anti-Spyware Security',
+    'Custom Domain Integration',
+    'AI Music & Audio Generator',
+    'Text-to-Visual Charts',
+    'Single User (Unrestricted)',
+  ],
+  [
+    'Everything in Elite',
+    'White-Label Sub-Accounts',
+    'Team Collaboration Tools',
+    'API Access for Custom Builds',
+    'Ad Autopilot — 100 ads, 6 platforms, 1 click',
+    'Reaction Video Forge',
+    'Dedicated Account Architect',
+    'Unlimited User Seats',
+  ],
+]
+
+const TIER_SUBTITLES = [
+  'The Creative Engine for solo architects.',
+  'Full creative suite with on-site CRM integration.',
+  'The complete Sovereign OS for power users.',
+  'Institutional scale for multi-client Houses.',
+]
+
+const OWNERSHIP_FULL_FEATURES: string[][] = [
+  [
+    'Complete source code download',
+    'All assets and files included',
+    'Legal ownership deed document',
+    'Deploy on any server forever',
+  ],
+  [
+    'Everything in source code',
+    '12 months managed hosting',
+    'Custom domain configuration',
+    'SSL + CDN included',
+  ],
+  [
+    'Everything in hosted',
+    'Lifetime software updates',
+    'Priority support',
+    'Full migration assistance',
+  ],
+]
+
+const OWNERSHIP_SUBTITLES = [
+  'Source Code Package',
+  'Hosted + Ownership',
+  'Lifetime Enterprise',
+]
 
 function generateSerial() {
   return `SR-MA-${Math.floor(100000 + Math.random() * 900000)}`
@@ -865,72 +942,175 @@ export default function ClawLanding() {
 
         <div className="w-full max-w-5xl px-5 pb-24">
 
+          <div className="text-center mb-10">
+            <h2
+              className="font-black uppercase tracking-tight"
+              style={{ fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', color: '#fff', marginBottom: '0.5rem' }}
+            >
+              Choose Your Access Tier
+            </h2>
+            <p style={{ fontSize: 11, color: '#555', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+              All configurations include unlimited generations across all 41 AI modules
+            </p>
+            <p style={{ fontSize: 10, color: '#3a3a3a', marginTop: '0.5rem', fontStyle: 'italic', maxWidth: 480, margin: '0.5rem auto 0' }}>
+              These are entry indicators only. Final access, ownership deeds, and terms issued exclusively via private Architect Review. Not available for general purchase.
+            </p>
+          </div>
+
           <p style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.25em', color: '#555', marginBottom: '1.25rem', fontWeight: 700 }}>
             {t.sectionSubs}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
             {t.tiers.map((tier, idx) => (
               <div
                 key={TIER_SLUGS[idx]}
-                className="tier-card cursor-pointer relative"
+                className="tier-card relative flex flex-col"
                 style={{
-                  background: TIER_HIGHLIGHT[idx] ? 'rgba(217,119,6,0.08)' : 'rgba(255,255,255,0.03)',
-                  border: TIER_HIGHLIGHT[idx] ? '2px solid #d97706' : '1px solid rgba(255,255,255,0.08)',
+                  background: TIER_HIGHLIGHT[idx] ? 'rgba(217,119,6,0.08)' : idx === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.02)',
+                  border: TIER_HIGHLIGHT[idx] ? '2px solid #d97706' : '1px solid rgba(255,255,255,0.07)',
                   borderRadius: '1.5rem',
-                  padding: '1.25rem',
+                  padding: '1.5rem',
                 }}
-                onClick={() => openModal(tier.name, TIER_PRICES[idx])}
               >
-                {TIER_HIGHLIGHT[idx] && (
+                {TIER_BADGES[idx] && (
                   <span
                     className="absolute font-black uppercase"
-                    style={{ top: -12, left: '1.25rem', background: '#d97706', color: '#fff', fontSize: 8, letterSpacing: '0.1em', padding: '3px 10px', borderRadius: 999 }}
+                    style={{
+                      top: -12,
+                      left: '1.25rem',
+                      background: idx === 0 ? '#1a5c1a' : '#d97706',
+                      color: '#fff',
+                      fontSize: 8,
+                      letterSpacing: '0.12em',
+                      padding: '3px 10px',
+                      borderRadius: 999,
+                    }}
                   >
-                    {t.badge}
+                    {TIER_BADGES[idx]}
                   </span>
                 )}
                 <h3
-                  className="font-black text-xs uppercase italic"
+                  className="font-black text-sm uppercase italic mb-0.5"
                   style={{ color: TIER_HIGHLIGHT[idx] ? '#fbbf24' : '#fff' }}
                 >
                   {tier.name}
                 </h3>
-                <div className="font-bold my-1" style={{ fontSize: 22, color: TIER_HIGHLIGHT[idx] ? '#fbbf24' : '#fff' }}>
-                  {TIER_PRICES[idx]}
+                <div className="flex items-baseline gap-1 my-1">
+                  <span className="font-black" style={{ fontSize: 26, color: TIER_HIGHLIGHT[idx] ? '#fbbf24' : '#fff' }}>
+                    {TIER_PRICES[idx]}
+                  </span>
+                  <span style={{ fontSize: 10, color: '#555' }}>USD / month</span>
                 </div>
-                <ul className="space-y-1 mt-3">
-                  {tier.features.map(f => (
-                    <li key={f} style={{ fontSize: 9, color: TIER_HIGHLIGHT[idx] ? '#9ca3af' : '#555' }}>
-                      • {f}
+                <p style={{ fontSize: 10, color: TIER_HIGHLIGHT[idx] ? '#9ca3af' : '#444', marginBottom: '1rem', fontStyle: 'italic' }}>
+                  {TIER_SUBTITLES[idx]}
+                </p>
+                <ul className="space-y-2 flex-1 mb-4">
+                  {TIER_FULL_FEATURES[idx].map(f => (
+                    <li key={f} className="flex items-start gap-2" style={{ fontSize: 10, color: TIER_HIGHLIGHT[idx] ? '#9ca3af' : '#555' }}>
+                      <span style={{ color: TIER_HIGHLIGHT[idx] ? '#d97706' : '#333', marginTop: 1, flexShrink: 0 }}>—</span>
+                      {f}
                     </li>
                   ))}
                 </ul>
+                <button
+                  onClick={() => openModal(tier.name, TIER_PRICES[idx] + '/mo')}
+                  style={{
+                    background: TIER_HIGHLIGHT[idx] ? '#d97706' : 'transparent',
+                    border: TIER_HIGHLIGHT[idx] ? 'none' : '1px solid rgba(255,255,255,0.15)',
+                    borderRadius: '0.75rem',
+                    padding: '11px',
+                    color: TIER_HIGHLIGHT[idx] ? '#fff' : '#888',
+                    fontSize: 9,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    fontWeight: 900,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    width: '100%',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={e => {
+                    if (!TIER_HIGHLIGHT[idx]) {
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.35)'
+                      ;(e.currentTarget as HTMLButtonElement).style.color = '#fff'
+                    }
+                  }}
+                  onMouseLeave={e => {
+                    if (!TIER_HIGHLIGHT[idx]) {
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.15)'
+                      ;(e.currentTarget as HTMLButtonElement).style.color = '#888'
+                    }
+                  }}
+                >
+                  BUY NOW
+                </button>
               </div>
             ))}
           </div>
 
-          <p style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.25em', color: '#555', marginBottom: '1.25rem', fontWeight: 700 }}>
-            {t.sectionOwn}
-          </p>
+          <div className="mb-6">
+            <p style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.25em', color: '#555', marginBottom: '0.25rem', fontWeight: 700 }}>
+              {t.sectionOwn}
+            </p>
+            <p style={{ fontSize: 10, color: '#333', fontStyle: 'italic', marginBottom: '1.25rem' }}>
+              Pay once → source code + deed → self-host forever → no platform fees. True ownership, not access.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-            {t.ownership.map((tier, idx) => (
+            {OWNERSHIP_SUBTITLES.map((subtitle, idx) => (
               <div
                 key={OWNERSHIP_SLUGS[idx]}
-                className="tier-card cursor-pointer"
-                style={{ background: '#0f0f0f', border: '1px solid #1f1f1f', borderRadius: '1.5rem', padding: '1.5rem' }}
-                onClick={() => openModal(tier.name, OWNERSHIP_PRICES[idx])}
+                className="tier-card flex flex-col"
+                style={{ background: '#0a0a0a', border: '1px solid #1a1a1a', borderRadius: '1.5rem', padding: '1.5rem' }}
                 onMouseEnter={e => ((e.currentTarget as HTMLDivElement).style.borderColor = '#b8860b')}
-                onMouseLeave={e => ((e.currentTarget as HTMLDivElement).style.borderColor = '#1f1f1f')}
+                onMouseLeave={e => ((e.currentTarget as HTMLDivElement).style.borderColor = '#1a1a1a')}
               >
-                <h3 className="font-black text-xs uppercase italic" style={{ color: '#d97706' }}>
-                  {tier.name}
+                <h3 className="font-black text-sm uppercase italic mb-0.5" style={{ color: '#d97706' }}>
+                  {subtitle}
                 </h3>
-                <div className="font-bold my-1" style={{ fontSize: 22, color: '#d97706' }}>
-                  {OWNERSHIP_PRICES[idx]}
+                <div className="flex items-baseline gap-1 my-1 mb-3">
+                  <span className="font-black" style={{ fontSize: 26, color: '#d97706' }}>
+                    {OWNERSHIP_PRICES[idx]}
+                  </span>
                 </div>
-                <p style={{ fontSize: 10, color: '#555' }}>{tier.desc}</p>
+                <ul className="space-y-2 flex-1 mb-4">
+                  {OWNERSHIP_FULL_FEATURES[idx].map(f => (
+                    <li key={f} className="flex items-start gap-2" style={{ fontSize: 10, color: '#444' }}>
+                      <span style={{ color: '#5a3a00', marginTop: 1, flexShrink: 0 }}>—</span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  onClick={() => openModal(subtitle, OWNERSHIP_PRICES[idx])}
+                  style={{
+                    background: 'transparent',
+                    border: '1px solid rgba(180,130,0,0.3)',
+                    borderRadius: '0.75rem',
+                    padding: '11px',
+                    color: '#9a7000',
+                    fontSize: 9,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    fontWeight: 900,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    width: '100%',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLButtonElement).style.borderColor = '#d97706'
+                    ;(e.currentTarget as HTMLButtonElement).style.color = '#d97706'
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(180,130,0,0.3)'
+                    ;(e.currentTarget as HTMLButtonElement).style.color = '#9a7000'
+                  }}
+                >
+                  BUY NOW
+                </button>
               </div>
             ))}
           </div>
