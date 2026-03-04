@@ -39,7 +39,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/support" element={<Support />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms-and-conditions" element={<TermsOfService />} />
+        <Route path="/terms" element={<TermsOfService />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/verify/:assetId" element={<AssetVerification />} />
         <Route path="/test-admin" element={<TestAdmin />} />
