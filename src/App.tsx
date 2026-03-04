@@ -5,7 +5,6 @@ import Success from './pages/Success'
 import Support from './pages/Support'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
-import RefundPolicy from './pages/RefundPolicy'
 import AssetVerification from './pages/AssetVerification'
 import TestAdmin from './pages/TestAdmin'
 import AffiliateDashboard from './pages/AffiliateDashboard'
@@ -39,8 +38,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/support" element={<Support />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms-and-conditions" element={<TermsOfService />} />
-        <Route path="/refund-policy" element={<RefundPolicy />} />
+        <Route path="/terms" element={<TermsOfService />} />
         <Route path="/verify/:assetId" element={<AssetVerification />} />
         <Route path="/test-admin" element={<TestAdmin />} />
         <Route path="/alignment-review" element={<AlignmentReview />} />
