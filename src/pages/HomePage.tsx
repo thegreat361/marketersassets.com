@@ -947,7 +947,7 @@ export default function HomePage() {
                   {[
                     { to: '/support', en: 'Support Center', ar: 'مركز الدعم' },
                     { to: '/privacy', en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
-                    { to: '/terms', en: 'Terms of Service', ar: 'شروط الخدمة' },
+                    { to: '/terms-and-conditions', en: 'Terms of Service', ar: 'شروط الخدمة' },
                   ].map((link) => (
                     <Link key={link.to} to={link.to} className="block text-sm transition" style={{ color: '#374151', fontFamily: isArabic ? '"Tajawal", sans-serif' : 'inherit' }}
                       onMouseEnter={e => (e.currentTarget.style.color = 'rgba(184,134,11,0.7)')}

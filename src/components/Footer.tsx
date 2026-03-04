@@ -45,9 +45,12 @@ export default function Footer() {
               <li><Link to="/privacy" className="text-sm transition" style={{ color: '#1f2937' }}
                 onMouseOver={e => (e.currentTarget.style.color = 'rgba(184,134,11,0.6)')}
                 onMouseOut={e => (e.currentTarget.style.color = '#1f2937')}>Privacy Policy</Link></li>
-              <li><Link to="/terms" className="text-sm transition" style={{ color: '#1f2937' }}
+              <li><Link to="/terms-and-conditions" className="text-sm transition" style={{ color: '#1f2937' }}
                 onMouseOver={e => (e.currentTarget.style.color = 'rgba(184,134,11,0.6)')}
                 onMouseOut={e => (e.currentTarget.style.color = '#1f2937')}>Terms of Service</Link></li>
+              <li><Link to="/refund-policy" className="text-sm transition" style={{ color: '#1f2937' }}
+                onMouseOver={e => (e.currentTarget.style.color = 'rgba(184,134,11,0.6)')}
+                onMouseOut={e => (e.currentTarget.style.color = '#1f2937')}>Refund Policy</Link></li>
             </ul>
           </div>
 
